@@ -1,0 +1,258 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public enum CardType
+{
+    Building,   // 建造物生成カードの際に選ぶ
+    Magic       // 魔法カードの際に選ぶ
+}
+
+/// <summary>
+/// カードの基礎スクリプトです
+/// Inspector上で建造物カードか魔法カードか選んで使用してください
+/// </summary>
+public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
+{
+    [Header("カード種別")]
+    public CardType cardType = CardType.Building;
+
+    public Transform cardParent;            // ドロップ先
+    private Transform originalParent;       // このカードの元の親
+    private Vector3 originalPosition;       // このカードの元の位置
+    private bool isDropped;                 // ドロップ成功フラグ
+    private CanvasGroup canvasGroup;
+    private bool isCardPlayed;              // カードを使っているかのフラグ
+
+    [Header("参照（未設定ならタグから自動取得）")]
+    public Transform playerCanvas;
+    public Transform zoomPoint;
+
+    [Header("ズーム演出設定")]
+    public float zoomScale = 1.5f;          // 拡大率
+    public float zoomMoveTime = 0.3f;       // 中央へ移動する時間
+    public float zoomHoldTime = 0.5f;       // 中央で止めておく時間
+
+    [Header("魔法カード専用設定")]
+    public GameObject magicEffectPrefab; // ICardEffectを実装したコンポーネント付きのPrefab
+
+    private Vector3 originalScale;
+    // private Quaternion originalRotation;
+
+    void Awake()
+    {
+        canvasGroup = GetComponent<CanvasGroup>();
+        originalScale = transform.localScale;           // 最初に今の大きさを記録する
+
+        if (zoomPoint == null)
+        {
+            GameObject zoomObj = GameObject.FindWithTag("ZoomPoint");
+            if (zoomObj != null)
+            {
+                zoomPoint = zoomObj.transform;
+            }
+            else
+            {
+                Debug.LogWarning("[CardDrag] Tag 'ZoomPoint' が付いたオブジェクトが見つかりませんでした。");
+            }
+
+        }
+
+        if (playerCanvas == null)
+        {
+            GameObject handObj = GameObject.FindWithTag("PlayerCanvas");
+            if (handObj != null)
+            {
+                playerCanvas = handObj.transform;
+            }
+            else
+            {
+                Debug.LogWarning("[CardDrag] Tag 'PlayerCanvas' が付いたオブジェクトが見つかりませんでした。");
+            }
+        }
+    }
+
+    /// <summary>
+    /// ドラッグされ始めたときの処理です
+    /// </summary>
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        originalPosition = transform.position;                  // 今の位置を元の位置にする
+        originalParent = transform.parent;                      // 今の親を元の親にする
+        isDropped = false;
+
+        transform.SetParent(playerCanvas, true);                // カードの親をキャンバスに変更する
+        canvasGroup.blocksRaycasts = false;                     // 当たり判定を消す
+
+        // 手札から抜けた時、残ったカードを詰め直す
+        HandLayout handLayout = originalParent.GetComponent<HandLayout>();
+        if (handLayout != null)
+        {
+            handLayout.ArrangeCards();
+        }
+    }
+
+    /// <summary>
+    /// ドラッグ中の処理です
+    /// </summary>
+    public void OnDrag(PointerEventData eventData)
+    {
+        transform.position = eventData.position;                // 今のマウスの位置をカードの位置にする
+    }
+
+    /// <summary>
+    /// ドラッグを終えたときの処理です
+    /// </summary>
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        canvasGroup.blocksRaycasts = true;                      // 当たり判定を入れる
+
+        Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
+
+        if (isDropped)
+        {
+            StartCoroutine(PlayMagicEffect());
+        }
+
+        else
+        {
+            ReturnToOriginalPosition();
+        }
+    }
+
+    /// <summary>
+    /// 段々と移動していくための処理です
+    /// </summary>
+    /// <param name="fromePos">最初の位置</param>
+    /// <param name="toPos">目標の位置</param>
+    /// <param name="fromScale">最初の拡大値</param>
+    /// <param name="toScale">目標の拡大値</param>
+    /// <param name="duration">何秒かけるか</param>
+    /// <returns></returns>
+    private IEnumerator MoveAndScale(Vector3 fromePos, Vector3 toPos, Vector3 fromScale, Vector3 toScale, float duration)
+    {
+        // frome から to へと移動していく
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float ratio = Mathf.Clamp01(t / duration);
+            transform.position = Vector3.Lerp(fromePos, toPos, ratio);
+            transform.localScale = Vector3.Lerp(fromScale, toScale, ratio);
+            yield return null;
+        }
+        transform.position = toPos;
+        transform.localScale = toScale;
+    }
+
+    /// <summary>
+    /// カードを置く場所がなかったときに元の場所に戻す処理です
+    /// </summary>
+    private void ReturnToOriginalPosition()
+    {
+        transform.SetParent(originalParent, false);             // カードの親を元の親に戻す
+        transform.position = originalPosition;                  // カードの位置を元の位置に戻す
+
+        // 手札に戻ったとき、再配置する
+        HandLayout handLayout = originalParent.GetComponent<HandLayout>();
+        if (handLayout != null)
+        {
+            handLayout.ArrangeCards();
+        }
+    }
+
+    /// <summary>
+    /// 置く場所があったとき、置かれた処理をするためのものです
+    /// 必ず置く場所側でこの処理を呼び出してください
+    /// </summary>
+    /// <param name="dropParent">置く場所の親</param>
+    public void NotifyDropped(Transform dropParent)
+    {
+        cardParent = dropParent;
+        isDropped = true;
+    }
+
+    /// <summary>
+    /// 魔法カードの演出と発動処理をする為のものです
+    /// </summary>
+    private IEnumerator PlayMagicEffect()
+    {
+        Debug.Log($"[CardDrag] PlayMagicEffect開始 cardParent={cardParent.name}, position={cardParent.position}");
+        // 最初にズームして見せる
+        yield return StartCoroutine(MoveAndScale(transform.position, zoomPoint.position, transform.localScale,
+                                                 originalScale * zoomScale, zoomMoveTime));
+
+        yield return new WaitForSeconds(zoomHoldTime);
+
+        DropPlace field = cardParent.GetComponent<DropPlace>();     // 置いたところからDropPlaceを読み取り、fieldに格納する
+
+        Vector3 effectSpawnPos = cardParent.position;               // エフェクトを始める地点・回転を設定する
+        Quaternion effectSpawnRot = cardParent.rotation;
+        Debug.Log($"[CardDrag] effectSpawnPos={effectSpawnPos}");
+
+        GameObject effectObj = null;                                // エラー防止のためnullで初期設定
+        ICardEffect effect = null;
+
+        if (magicEffectPrefab != null)
+        {
+            effectObj = Instantiate(magicEffectPrefab, effectSpawnPos, effectSpawnRot);     // nullのままでなければ、effectObjのクローンを作る
+            effect = effectObj.GetComponent<ICardEffect>();
+        }
+
+        GameObject cardObj = gameObject;
+        Transform casterTransform = transform;
+
+        if (effect != null)
+        {
+            MonoBehaviour effectRunner = effect as MonoBehaviour;                           // 変数 effect を MonoBehaviour として effectRunner に格納する
+            if (effectRunner != null)
+            {
+                effectRunner.StartCoroutine(RunEffectAndCleanup(effect, effectObj, cardObj, casterTransform, field));
+            }
+            else
+            {
+                Debug.LogWarning("[CardDrag] effect が MonoBehaviour を継承していません");
+                if (effectObj != null)
+                {
+                    Destroy(effectObj);
+                }
+                Destroy(cardObj);
+            }
+        }
+        else
+        {
+            if (magicEffectPrefab != null)
+            {
+                Debug.LogWarning($"[CardDrag]{magicEffectPrefab.name} に ICardEffect を実装したコンポーネントがありません");
+            }
+            if (effectObj != null)
+            {
+                Destroy(effectObj);
+            }
+            Destroy(cardObj);
+        }
+        gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// 魔法の発動・破棄を行う
+    /// 効果の完了を待ってから演出オブジェクトとカード本体をまとめて破棄する処理です
+    /// 必ず「生きているオブジェクト(effectRunner)」側で実行させること
+    /// </summary>
+    private IEnumerator RunEffectAndCleanup(ICardEffect effect, GameObject effectObj, GameObject cardObj, Transform caster, DropPlace field)
+    {
+        // 魔法の効果を発動する
+        yield return effect.Activate(caster, field);
+
+        // 発動後にエフェクトとカードを破棄する
+        if (effectObj != null)
+        {
+            Destroy(effectObj);
+        }
+        if (cardObj != null)
+        {
+            Destroy(cardObj);
+        }
+    }
+}

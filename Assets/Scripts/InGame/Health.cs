@@ -1,0 +1,69 @@
+using UnityEngine;
+using UnityEngine.UI;
+public class Health : MonoBehaviour
+{
+    //体力設定
+    [Header("Maximum_Health")]
+    public int maxHP = 100;
+
+    // HPゲージ
+    [Header("HPgauge")]
+    [SerializeField]
+    private Image hpBar;
+
+    //現在体力
+    public int currentHP;
+
+    private void Awake()
+    {
+        // 最大HPを現在HPに設定
+        currentHP = maxHP;
+
+        // HPゲージを更新
+        UpdateHPBar();
+    }
+
+
+    /// <summary>
+    /// Attackスクリプトから呼び出されダメージを受ける
+    /// </summary>
+    public void Damage(int damage)
+    {
+        // ダメージ分HPを減らす
+        currentHP -= damage;
+
+        // currentHPと0を比べて、大きい方を返すので体力が0未満にならない
+        currentHP = Mathf.Max(currentHP, 0);
+
+        // HPゲージを更新
+        UpdateHPBar();
+
+        //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
+        Debug.Log($"{name} HP : {currentHP}");
+
+        //体力が０の場合消去する
+        if (currentHP == 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+    /// <summary>
+    /// HPゲージを更新する
+    /// </summary>
+    private void UpdateHPBar()
+    {
+        // HPバーが設定されていなければ何もしない
+        if (hpBar == null)
+            return;
+
+        // 最大HPが0以下なら何もしない
+        if (maxHP <= 0)
+            return;
+
+        // HPの割合を計算
+        float hpRate = (float)currentHP / maxHP;
+
+        // HPゲージに割合を設定
+        hpBar.fillAmount = hpRate;
+    }
+}
