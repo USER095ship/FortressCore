@@ -17,7 +17,7 @@ public class Search : MonoBehaviour
 
     [Header("Main_Tower")]
     [SerializeField]
-    private Transform tower;
+    private Transform mainTower;
 
 
     //定義
@@ -65,7 +65,7 @@ public class Search : MonoBehaviour
         if (target != null)
         {
             // 現在のターゲットがタワーではない場合
-            if (target != tower)
+            if (target != mainTower)
             {
                 // 敵をターゲット中なので索敵しない
                 return;
@@ -207,7 +207,7 @@ public class Search : MonoBehaviour
         else
         {
             // タワーが設定されているか確認
-            if (tower == null)
+            if (mainTower == null)
             {
                 Debug.LogError(
                     "TowerがSearch.csのInspectorに設定されていません。"
@@ -217,7 +217,7 @@ public class Search : MonoBehaviour
             }
 
             // タワーをターゲットにする
-            target = tower;
+            target = mainTower;
 
             // Movementにタワーを設定
             movement.SetTarget(target);

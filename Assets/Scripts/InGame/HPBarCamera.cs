@@ -23,10 +23,10 @@ public class HPBarCamera : MonoBehaviour
         Vector3 cameraRotation =
             mainCamera.transform.eulerAngles;
 
-        //x,y,zの角度を指定して、回転を作る、今回はy軸の回転だけ取得して左右方向だけカメラに合わせる
+        //x,y,zの角度を指定して、回転を作る、今回はx軸、y軸の回転だけ取得して左右方向だけカメラに合わせる
         transform.rotation =
             Quaternion.Euler(
-                0f,
+                cameraRotation.x,
                 cameraRotation.y,
                 0f
             );

@@ -402,7 +402,7 @@ MonoBehaviour:
     m_Bits: 384
   boxHalfExtents: {x: 1, y: 1, z: 2}
   attackRangeOffset: 2
-  damage: 100
+  damage: 30
   attackInterval: 1
 --- !u!195 &524520027477306282
 NavMeshAgent:
@@ -455,7 +455,7 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 384
-  tower: {fileID: 4799354694303247804, guid: b0b2a33af16fa0349b5861e8f1555321, type: 3}
+  mainTower: {fileID: 4799354694303247804, guid: b0b2a33af16fa0349b5861e8f1555321, type: 3}
   searchInterval: 0.2
 --- !u!114 &1078666875332505765
 MonoBehaviour:
