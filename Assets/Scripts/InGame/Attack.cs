@@ -56,6 +56,28 @@ public class Attack : MonoBehaviour
     // 攻撃用タイマー
     private float attackTimer = 0f;
 
+    // 攻撃アニメーションを再生するAnimator
+    private Animator animator;
+
+    //============================
+    // 初期化
+    //============================
+
+    private void Awake()
+    {
+        // 子オブジェクトを含めてAnimatorを取得
+        animator = GetComponentInChildren<Animator>();
+
+        // Animatorが見つからなかった場合
+        if (animator == null)
+        {
+            Debug.LogError(
+                $"{name} の子オブジェクトにAnimatorがありません。"
+            );
+        }
+    }
+
+
 
     //============================
     // ターゲット設定
@@ -68,6 +90,49 @@ public class Attack : MonoBehaviour
     {
         target = newTarget;
     }
+
+    // Animation Eventから呼び出す
+    // 実際の攻撃タイミング
+    public void AnimationAttack()
+    {
+        ActualAttack();
+    }
+
+    //========================================
+    // 攻撃処理
+    //========================================
+
+    private void Update()
+    {
+        // ターゲットがいなければ何もしない
+        if (target == null)
+            return;
+
+
+        // 攻撃タイマーを進める
+        attackTimer += Time.deltaTime;
+
+
+        // 攻撃範囲外なら何もしない
+        if (!InRange())
+            return;
+
+
+        // 攻撃間隔に達していなければ何もしない
+        if (attackTimer < attackInterval)
+            return;
+
+
+        // タイマーをリセット
+        attackTimer = 0f;
+
+        // 攻撃アニメーションを再生
+        PlayAttackAnimation();
+
+        // 攻撃する
+        //ActualAttack();
+    }
+
 
 
     //==================
@@ -126,38 +191,20 @@ public class Attack : MonoBehaviour
     }
 
 
-    //========================================
-    // 攻撃処理
-    //========================================
 
-    private void Update()
+    /// <summary>
+    /// 攻撃アニメーションを再生
+    /// </summary>
+    private void PlayAttackAnimation()
     {
-        // ターゲットがいなければ何もしない
-        if (target == null)
+        // Animatorがなければ何もしない
+        if (animator == null)
             return;
 
-
-        // 攻撃タイマーを進める
-        attackTimer += Time.deltaTime;
-
-
-        // 攻撃範囲外なら何もしない
-        if (!InRange())
-            return;
-
-
-        // 攻撃間隔に達していなければ何もしない
-        if (attackTimer < attackInterval)
-            return;
-
-
-        // タイマーをリセット
-        attackTimer = 0f;
-
-
-        // 攻撃する
-        ActualAttack();
+        // AttackというTriggerをONにする
+        animator.SetTrigger("Attack");
     }
+
 
 
     /// <summary>
