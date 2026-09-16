@@ -23,6 +23,11 @@ public class Movement : MonoBehaviour
     {
         //このGameObjectに付いているNavMeshAgentコンポーネントを取得して、agentに入れる
         agent = GetComponent<NavMeshAgent>();
+
+        // NavMeshAgent自身による自動回転をOFFにする
+        //
+        // これによって、Unitの向きはMovement.csだけが管理する
+        agent.updateRotation = false;
     }
 
     //Start
