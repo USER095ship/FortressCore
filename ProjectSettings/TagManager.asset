@@ -18,8 +18,8 @@ TagManager:
   - Ally
   - Enemy
   - Tower
-  - 
-  - 
+  - AllyTower
+  - EnemyTower
   - 
   - 
   - 
