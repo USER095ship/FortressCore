@@ -14,7 +14,7 @@ public class TowerEffect : MonoBehaviour, ICardEffect
     [Header("Œü‚«‚Ì’²®")]
     public Vector3 rotationOffset = Vector3.zero;
 
-    public IEnumerator Activate(Transform caster, DropPlace field)
+    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
         if(towerPrefab == null)
         {

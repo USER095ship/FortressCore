@@ -9,7 +9,7 @@ public class SoldierEffect : MonoBehaviour, ICardEffect
     [Header("åƒÇ—èoÇ∑ï∫ém")]
     public GameObject soldierPrefab;
 
-    public IEnumerator Activate(Transform caster, DropPlace field)
+    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
         if(soldierPrefab == null)
         {

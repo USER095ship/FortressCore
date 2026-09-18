@@ -112,7 +112,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
         if (isDropped)
         {
-            StartCoroutine(PlayMagicEffect());
+            Vector2 dropScreenPosition = eventData.position;
+            StartCoroutine(PlayMagicEffect(dropScreenPosition));
         }
 
         else
@@ -176,7 +177,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// <summary>
     /// 魔法カードの演出と発動処理をする為のものです
     /// </summary>
-    private IEnumerator PlayMagicEffect()
+    private IEnumerator PlayMagicEffect(Vector2 dropScreenPosition)
     {
         Debug.Log($"[CardDrag] PlayMagicEffect開始 cardParent={cardParent.name}, position={cardParent.position}");
         // 最初にズームして見せる
@@ -186,6 +187,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         yield return new WaitForSeconds(zoomHoldTime);
 
         DropPlace field = cardParent.GetComponent<DropPlace>();     // 置いたところからDropPlaceを読み取り、fieldに格納する
+
+        Vector3 dropWorldPos = ScreenPointToFieldPosition(dropScreenPosition, cardParent);
 
         Vector3 effectSpawnPos = cardParent.position;               // エフェクトを始める地点・回転を設定する
         Quaternion effectSpawnRot = cardParent.rotation;
@@ -208,7 +211,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             MonoBehaviour effectRunner = effect as MonoBehaviour;                           // 変数 effect を MonoBehaviour として effectRunner に格納する
             if (effectRunner != null)
             {
-                effectRunner.StartCoroutine(RunEffectAndCleanup(effect, effectObj, cardObj, casterTransform, field));
+                effectRunner.StartCoroutine(RunEffectAndCleanup(effect, effectObj, cardObj, casterTransform, field, dropWorldPos));
             }
             else
             {
@@ -236,14 +239,30 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
+    /// スクリーン上のマウス座標を、指定したField上のワールド座標に変換する
+    /// </summary>
+    private Vector3 ScreenPointToFieldPosition(Vector2 screenPos, Transform field)
+    {
+        Ray ray = Camera.main.ScreenPointToRay(screenPos);
+        Plane fieldPlane = new Plane(field.up, field.position);
+
+        if(fieldPlane.Raycast(ray, out float enter))
+        {
+            return ray.GetPoint(enter);
+        }
+
+        return field.position;
+    }
+
+    /// <summary>
     /// 魔法の発動・破棄を行う
     /// 効果の完了を待ってから演出オブジェクトとカード本体をまとめて破棄する処理です
     /// 必ず「生きているオブジェクト(effectRunner)」側で実行させること
     /// </summary>
-    private IEnumerator RunEffectAndCleanup(ICardEffect effect, GameObject effectObj, GameObject cardObj, Transform caster, DropPlace field)
+    private IEnumerator RunEffectAndCleanup(ICardEffect effect, GameObject effectObj, GameObject cardObj, Transform caster, DropPlace field, Vector3 targetPosition)
     {
         // 魔法の効果を発動する
-        yield return effect.Activate(caster, field);
+        yield return effect.Activate(caster, field, targetPosition);
 
         // 発動後にエフェクトとカードを破棄する
         if (effectObj != null)
@@ -255,4 +274,5 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             Destroy(cardObj);
         }
     }
+
 }

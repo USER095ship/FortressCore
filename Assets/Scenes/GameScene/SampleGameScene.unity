@@ -1940,7 +1940,7 @@ GameObject:
   - component: {fileID: 1738114984}
   - component: {fileID: 1738114983}
   - component: {fileID: 1738114982}
-  - component: {fileID: 1738114981}
+  - component: {fileID: 1738114986}
   m_Layer: 8
   m_Name: MainAllyTower
   m_TagString: Untagged
@@ -1948,21 +1948,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1738114981
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1738114980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13db182f0076b744fbe8b3afb9c7f5e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 1000
-  hpBar: {fileID: 2081470548}
-  currentHP: 0
 --- !u!65 &1738114982
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2056,6 +2041,22 @@ Transform:
   - {fileID: 2147052538}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1738114986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738114980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc8046d46e1f644d8a4669e43c5a11b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoreTower
+  maxHP: 100
+  hpBar: {fileID: 2081470548}
+  currentHP: 0
+  owner: 0
 --- !u!1001 &1831908831
 PrefabInstance:
   m_ObjectHideFlags: 0

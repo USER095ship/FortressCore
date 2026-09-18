@@ -27,7 +27,7 @@ public class Health : MonoBehaviour
     /// <summary>
     /// Attackスクリプトから呼び出されダメージを受ける
     /// </summary>
-    public void Damage(int damage)
+    public virtual void Damage(int damage)
     {
         // ダメージ分HPを減らす
         currentHP -= damage;

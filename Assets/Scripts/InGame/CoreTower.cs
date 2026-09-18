@@ -13,30 +13,32 @@ public class CoreTower : Health
 
     private bool isDestroyed = false;
 
-    public void Damage(int damage)
+    public override void Damage(int damage)
     {
-        if(isDestroyed)
+        if (isDestroyed)
         {
             return;
         }
 
-        if(GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
         {
             return;
         }
+
+        base.Damage(damage);
 
         Debug.Log("[" + owner + "] コアタワーの残りHP：" + currentHP);
 
-        if(currentHP <= 0)
+        if (currentHP <= 0)
         {
             currentHP = 0;
             DestroyCore();
         }
     }
 
-    private void DestroyCore() 
+    private void DestroyCore()
     {
-        if(isDestroyed)
+        if (isDestroyed)
         {
             return;
         }
@@ -44,7 +46,7 @@ public class CoreTower : Health
 
         Debug.Log("[" + owner + "]コアタワーが破壊されました");
 
-        if(owner == Owner.Player)
+        if (owner == Owner.Player)
         {
             GameManager.Instance.GameOver();
         }
