@@ -62,11 +62,25 @@ public class Movement : MonoBehaviour
         if (attack.InRange())
         {
             agent.isStopped = true;
+
+            Debug.Log(
+           $"{name} : UŒ‚”ÍˆÍ“à‚È‚Ì‚Å’â~"
+       );
         }
         //‚à‚µUŒ‚”ÍˆÍŠO‚È‚çˆÚ“®‚³‚¹‚é
         else
         {
             agent.isStopped = false;
+
+            bool result =
+      agent.SetDestination(target.position);
+
+
+            Debug.Log(
+                $"{name} : " +
+                $"target={target.name}, " +
+                $"SetDestination={result}, " 
+            );
         }
     }
   

@@ -8,6 +8,8 @@ TagManager:
   - PlayerCanvas
   - ZoomPoint
   - Enemy
+  - AllyTower
+  - EnemyTower
   layers:
   - Default
   - TransparentFX

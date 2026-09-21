@@ -15,8 +15,6 @@ public class Search : MonoBehaviour
     //レイヤーをプログラムで扱うための型
     private LayerMask searchTargetLayer;
 
-    [Header("Main_Tower")]
-    [SerializeField]
     private Transform mainTower;
 
 
@@ -35,6 +33,13 @@ public class Search : MonoBehaviour
     //経過時間
     private float timer = 0f;
 
+    // Awake
+    private void Awake()
+    {
+        FindMainTower();
+    }
+
+   
     //Start
     private void Start()
     {
@@ -80,15 +85,42 @@ public class Search : MonoBehaviour
             return;
         }
 
-
-        //===
         // ターゲットがいない場合
-        //===
-
+ 
         SearchTarget();
     }
 
 
+    private void FindMainTower()
+    {
+        if (gameObject.layer == LayerMask.NameToLayer("Ally"))
+        {
+            GameObject towerObject =
+                GameObject.FindGameObjectWithTag("EnemyTower");
+
+            if (towerObject != null)
+            {
+                mainTower = towerObject.transform;
+                return;
+            }
+        }
+
+        if (gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            GameObject towerObject =
+                GameObject.FindGameObjectWithTag("AllyTower");
+
+            if (towerObject != null)
+            {
+                mainTower = towerObject.transform;
+                return;
+            }
+        }
+
+        Debug.LogError(
+            $"{name} : 相手のMain Towerを自動取得できませんでした。"
+        );
+    }
     /// <summary>
     /// タワーに移動中敵を探す
     /// </summary>
@@ -133,14 +165,30 @@ public class Search : MonoBehaviour
             // ターゲットを敵に変更
             target = nearestTarget;
 
+            //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
+            Debug.Log(
+                $"{name} : 敵を発見しました → {target.name}"
+            );
+
             // Movementに敵を設定
             movement.SetTarget(target);
 
             // Attackに敵を設定
             attack.SetTarget(target);
 
+            Debug.Log(
+      $"{name} : Movementにターゲットを渡しました → {target.name}"
+  );
+
             //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
-            Debug.Log($"敵を発見。ターゲットを{target.name}に変更しました");
+            
+        }
+
+        else
+        {
+            Debug.Log(
+                $"{name} : SearchEnemyで敵を発見できませんでした"
+            );
         }
     }
 
@@ -210,7 +258,7 @@ public class Search : MonoBehaviour
             if (mainTower == null)
             {
                 Debug.LogError(
-                    "TowerがSearch.csのInspectorに設定されていません。"
+            $"{name} : 相手のMain Towerを自動取得できませんでした。"
                 );
 
                 return;
