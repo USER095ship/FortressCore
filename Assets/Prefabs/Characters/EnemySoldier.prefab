@@ -321,7 +321,6 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 576
-  mainTower: {fileID: 0}
   searchInterval: 0.2
 --- !u!136 &7555248218552895724
 CapsuleCollider:
@@ -739,7 +738,7 @@ RectTransform:
   m_GameObject: {fileID: 3414259244090073988}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.035, y: 0.03, z: 0.01}
+  m_LocalScale: {x: 0.06, y: 0.03, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5498929687340691018}

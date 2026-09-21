@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6371921075628642910}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: TurretHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 1165934641283160099}
   - component: {fileID: 7590709262753384570}
   - component: {fileID: 1025144874519595632}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119,7 +119,7 @@ GameObject:
   - component: {fileID: 1467320545208338754}
   - component: {fileID: 4615358090486325678}
   - component: {fileID: 5708113652703063598}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: Turret_1_Level_1_Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -210,7 +210,7 @@ GameObject:
   - component: {fileID: 7723480862635071987}
   - component: {fileID: 6479598982655503996}
   - component: {fileID: 5841290371906522869}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,7 +283,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1288410322508426203}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -320,7 +320,7 @@ GameObject:
   - component: {fileID: -5417876609090676343}
   - component: {fileID: 3488141312633937881}
   - component: {fileID: -1729656498655508472}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: Tower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -502,7 +502,7 @@ GameObject:
   - component: {fileID: 559514243401163185}
   - component: {fileID: 1337836328130754371}
   - component: {fileID: 8708556941588007909}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: AllyHPBarCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +518,7 @@ RectTransform:
   m_GameObject: {fileID: 8008629736662068685}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.04375, y: 0.024999999, z: 0.012499999}
+  m_LocalScale: {x: 0.08, y: 0.04, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1165934641283160099}
@@ -526,7 +526,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -12.5, y: 11.25}
+  m_AnchoredPosition: {x: 0, y: 9}
   m_SizeDelta: {x: 100, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &6054327917571241313

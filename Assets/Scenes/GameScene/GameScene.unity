@@ -505,13 +505,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.014575247, y: 0.9803174, z: -0.1802214, w: -0.07928243}
-  m_LocalPosition: {x: 5.0683937, y: 23.411339, z: 47.81343}
+  m_LocalRotation: {x: -0.022625698, y: 0.95667857, z: -0.2797643, w: -0.077370666}
+  m_LocalPosition: {x: 4.78, y: 24.4, z: 46.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 32.601, y: -170.753, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1338,7 +1338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySoldierGenerator
   enemySoldierPrefab: {fileID: 824652770270707233, guid: c11e2d831b63f2f4a9a3b5fff2e76b63, type: 3}
   spawnPoint: {fileID: 1977881988}
-  spawnInterval: 15
+  spawnInterval: 10
 --- !u!4 &1708003287
 Transform:
   m_ObjectHideFlags: 0
