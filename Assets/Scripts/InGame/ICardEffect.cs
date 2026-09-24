@@ -12,5 +12,6 @@ public interface ICardEffect
     /// </summary>
     /// <param name="caster">この魔法を発動したカード(発動元)のTransform</param>
     /// <param name="field">魔法が発動されたField(DropPlace)</param>
-    IEnumerator Activate(Transform caster, DropPlace Field);
+    /// <param name="targetPosition">効果を発生させたいワールド座標</param>
+    IEnumerator Activate(Transform caster, DropPlace Field, Vector3 targetPosition);
 }

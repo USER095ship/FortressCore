@@ -24,7 +24,7 @@ public class FireballEffect : MonoBehaviour, ICardEffect
     public ParticleSystem fireParticle;
     public float effectDuration = 1.5f;
 
-    public IEnumerator Activate(Transform caster, DropPlace field)
+    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
         if(projectilePrefab == null)
         {
@@ -38,9 +38,7 @@ public class FireballEffect : MonoBehaviour, ICardEffect
             yield break;
         }
 
-        targetPosition = field.transform.position;              // 着弾地点をfieldの位置に設定する
-        Vector3 spawnPos = targetPosition + spawnOffset;        // 弾が湧く位置を着弾地点の斜め上の位置にする
-
+        Vector3 spawnPos = targetPosition + spawnOffset;
         GameObject projectileObj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);        // projectilePrefabのクローンを生成する
         FireballProjectile projectile = projectileObj.GetComponent<FireballProjectile>();               // projectileObj から FireballProjectile を取得し projectile に格納する
 

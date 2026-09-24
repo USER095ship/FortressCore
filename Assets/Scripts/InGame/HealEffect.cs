@@ -26,7 +26,7 @@ public class HealEffect : MonoBehaviour, ICardEffect
         if (hasHit) return;
     }
 
-    public IEnumerator Activate(Transform caster, DropPlace field)
+    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
         // “–‚½‚Á‚½ƒtƒ‰ƒO‚ğ“ü‚ê‚é
         hasHit = true;
@@ -43,11 +43,11 @@ public class HealEffect : MonoBehaviour, ICardEffect
             yield break;
         }
 
-        GameObject impact = Instantiate(healEffectPrefab, transform.position, Quaternion.identity);        // healEffectPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
+        GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
         Destroy(impact, 2f);                                                                               // 2•bŒã‚ÉÁ‚·
 
         // ’…’e’n“_ü•Ó‚É‚¢‚é‘ÎÛ‚É Health ‚ª‚Â‚¢‚Ä‚¢‚½‚ç ColliderŒ^‚Ì”z—ñ hits ‚ÉŠi”[‚·‚é
-        Collider[] hits = Physics.OverlapSphere(transform.position, hitRadius);
+        Collider[] hits = Physics.OverlapSphere(targetPosition, hitRadius);
         // hits ‚ÉŠi”[‚³‚ê‚Ä‚¢‚é‘ÎÛ‚Éˆê‚Â‚¸‚Âˆ—‚ğ‚·‚é
         foreach (var collider in hits)
         {
@@ -66,7 +66,7 @@ public class HealEffect : MonoBehaviour, ICardEffect
                     health.currentHP = health.maxHP;
                     Debug.Log("Å‘åHP‚ğ‰z‚µ‚Ä‚Ì‰ñ•œ‚É‚È‚è‚Ü‚µ‚½");
                 }
-                Debug.Log($"{health.name} HP : {health.currentHP}");
+                Debug.Log($"[HealEffect]{health.name} HP : {health.currentHP}");
             }
         }
 

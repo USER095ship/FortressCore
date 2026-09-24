@@ -466,7 +466,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerController
   attackRange: 20
   fireRate: 1
-  damage: 10
+  damage: 20
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13db182f0076b744fbe8b3afb9c7f5e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 100
+  maxHP: 300
   hpBar: {fileID: 5841290371906522869}
   currentHP: 0
 --- !u!1 &8008629736662068685

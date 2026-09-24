@@ -9,7 +9,7 @@ public class SoldierEffect : MonoBehaviour, ICardEffect
     [Header("ŒÄ‚Ño‚·•ºm")]
     public GameObject soldierPrefab;
 
-    public IEnumerator Activate(Transform caster, DropPlace field)
+    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
         if(soldierPrefab == null)
         {
@@ -23,7 +23,7 @@ public class SoldierEffect : MonoBehaviour, ICardEffect
             yield break;
         }
         // soldierPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
-        Instantiate(soldierPrefab, transform.position, Quaternion.identity);
+        Instantiate(soldierPrefab, targetPosition, Quaternion.identity);
     }
 
 }

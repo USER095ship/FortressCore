@@ -10,6 +10,7 @@ TagManager:
   - Enemy
   - AllyTower
   - EnemyTower
+  - Ally
   layers:
   - Default
   - TransparentFX

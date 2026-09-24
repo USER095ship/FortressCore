@@ -52,7 +52,7 @@ GameObject:
   - component: {fileID: 630144645359349478}
   m_Layer: 6
   m_Name: AllySoldier
-  m_TagString: Untagged
+  m_TagString: Ally
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -114,8 +114,8 @@ MonoBehaviour:
     m_Bits: 1152
   boxHalfExtents: {x: 1, y: 1, z: 0.5}
   attackRangeOffset: 2
-  damage: 20
-  attackInterval: 1
+  damage: 50
+  attackInterval: 0.5
 --- !u!114 &4539936439063966848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128,7 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13db182f0076b744fbe8b3afb9c7f5e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 100
+  maxHP: 500
   hpBar: {fileID: 2529573649899842654}
   currentHP: 0
 --- !u!195 &1678423951885749196

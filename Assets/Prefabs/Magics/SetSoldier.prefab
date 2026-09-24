@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 985f7ac55f0b614449fc48d18f2aa576, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoldierEffect
-  soldierPrefab: {fileID: 8000290652477732989, guid: 40c1cd9154957604e9b708e8d7f92917, type: 3}
+  soldierPrefab: {fileID: 186271225993849682, guid: f330333c2357fb24db1ee067a9bc0dcd, type: 3}
