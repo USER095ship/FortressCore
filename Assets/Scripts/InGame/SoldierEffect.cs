@@ -23,7 +23,7 @@ public class SoldierEffect : MonoBehaviour, ICardEffect
             yield break;
         }
         // soldierPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
-        Instantiate(soldierPrefab, transform.position, Quaternion.identity);
+        Instantiate(soldierPrefab, targetPosition, Quaternion.identity);
     }
 
 }

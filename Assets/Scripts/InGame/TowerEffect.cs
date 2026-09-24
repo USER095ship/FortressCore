@@ -28,7 +28,7 @@ public class TowerEffect : MonoBehaviour, ICardEffect
             yield break;
         }
 
-        GameObject tower = Instantiate(towerPrefab, field.transform.position, field.transform.rotation, field.transform);
+        GameObject tower = Instantiate(towerPrefab, targetPosition, field.transform.rotation, field.transform);
 
         tower.transform.localRotation = Quaternion.Euler(rotationOffset);
     }
