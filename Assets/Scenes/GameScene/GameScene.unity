@@ -1819,7 +1819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad86eae633a7e0e439bc53184e937291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreTower
-  maxHP: 1000
+  maxHP: 200
   hpBar: {fileID: 120108663867556941}
   currentHP: 0
   owner: 0

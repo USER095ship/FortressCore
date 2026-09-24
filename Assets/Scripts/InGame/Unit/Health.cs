@@ -50,7 +50,7 @@ public class Health : MonoBehaviour
     /// <summary>
     /// HPゲージを更新する
     /// </summary>
-    private void UpdateHPBar()
+    public void UpdateHPBar()
     {
         // HPバーが設定されていなければ何もしない
         if (hpBar == null)

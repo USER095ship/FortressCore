@@ -51,8 +51,8 @@ public class HealEffect : MonoBehaviour, ICardEffect
         // hits に格納されている対象に一つずつ処理をする
         foreach (var collider in hits)
         {
-            // もし当たったcolliderのタグがEnemyなら以降の処理をスキップする
-            if (collider.CompareTag("Enemy"))
+            // もし当たったcolliderのタグがAlly以外なら以降の処理をスキップする
+            if (!collider.CompareTag("Ally")&& !collider.CompareTag("AllyTower"))
             {
                 continue;
             }
@@ -66,6 +66,7 @@ public class HealEffect : MonoBehaviour, ICardEffect
                     health.currentHP = health.maxHP;
                     Debug.Log("最大HPを越しての回復になりました");
                 }
+                health.UpdateHPBar();
                 Debug.Log($"[HealEffect]{health.name} HP : {health.currentHP}");
             }
         }

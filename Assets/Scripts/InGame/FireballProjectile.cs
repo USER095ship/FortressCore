@@ -75,7 +75,7 @@ public class FireballProjectile : MonoBehaviour
         foreach (var collider in hits)
         {
             // もし当たったcolliderのタグがFriendなら以降の処理をスキップする
-            if(collider.CompareTag("Ally"))
+            if(!collider.CompareTag("Enemy")&&!collider.CompareTag("EnemyTower"))   
             {
                 continue;
             }

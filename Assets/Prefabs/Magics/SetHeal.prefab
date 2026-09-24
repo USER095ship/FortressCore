@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dc4574dade714c4f992aedde7cfe8cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealEffect
-  healPower: 10
+  healPower: 50
   healEffectPrefab: {fileID: 6809944706259094419, guid: 527078bbc1c119d49822ee829f88ba9a, type: 3}
   effectDuration: 1.5
   hitRadius: 5
