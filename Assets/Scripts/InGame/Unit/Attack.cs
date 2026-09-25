@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class Attack : MonoBehaviour
 {
-    //================================
     // 攻撃対象
-    //================================
-
     [Header("Attack_Target_Layer")]
     [SerializeField]
     private LayerMask attackTargetLayer;
@@ -14,10 +11,7 @@ public class Attack : MonoBehaviour
     private Transform target;
 
 
-    //=========================
     // 攻撃範囲
-    //=========================
-
     [Header("Attack_Range")]
     // Boxのサイズを定義するための中心から各面までの距離（半径）
     // 長方形の半分の大きさ
@@ -39,9 +33,6 @@ public class Attack : MonoBehaviour
     private float attackRangeOffset = 2f;
 
 
-    //========================================
-    // 攻撃設定
-    //========================================
 
     [Header("Attack_Settings")]
 
@@ -59,9 +50,7 @@ public class Attack : MonoBehaviour
     // 攻撃アニメーションを再生するAnimator
     private Animator animator;
 
-    //============================
-    // 初期化
-    //============================
+    
 
     private void Awake()
     {
@@ -79,10 +68,6 @@ public class Attack : MonoBehaviour
 
 
 
-    //============================
-    // ターゲット設定
-    //============================
-
     /// <summary>
     /// 攻撃するターゲットを設定
     /// </summary>
@@ -97,10 +82,6 @@ public class Attack : MonoBehaviour
     {
         ActualAttack();
     }
-
-    //========================================
-    // 攻撃処理
-    //========================================
 
     private void Update()
     {
@@ -134,10 +115,6 @@ public class Attack : MonoBehaviour
     }
 
 
-
-    //==================
-    // 攻撃範囲判定
-    //==================
     /// <summary>
     /// 現在のターゲットが攻撃範囲内にいるか確認
     /// </summary>
@@ -148,21 +125,13 @@ public class Attack : MonoBehaviour
             return false;
 
 
-        //========================================
-        // 攻撃範囲の中心を計算
-        //========================================
-
         // Unitの前方にBoxを作る
-
         Vector3 boxCenter = //Boxの中心位置を入れる変数
             transform.position //Unit自身の現在位置
             + transform.forward * attackRangeOffset; //Unitが向いている正面方向*正面方向へどれくらい離すか
 
 
-        //========================================
         // 長方形の中にあるColliderを取得
-        //========================================
-
         Collider[] hits = Physics.OverlapBox(
             boxCenter, //Boxの中心位置を入れる変数
             boxHalfExtents, //Physics.OverlapBoxはBoxの半分の大きさを渡す
@@ -171,10 +140,7 @@ public class Attack : MonoBehaviour
         );
 
 
-        //========================================
         // ターゲットが範囲内にいるか確認
-        //========================================
-
         foreach (Collider hit in hits)
         {
             // 見つかったColliderが
@@ -238,10 +204,7 @@ public class Attack : MonoBehaviour
     }
 
 
-    //========================================
     // 攻撃範囲の可視化
-    //========================================
-
     /// <summary>
     /// GameObjectが選択されているとき
     /// 攻撃範囲をSceneビューに表示

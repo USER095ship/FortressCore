@@ -19,7 +19,7 @@ public class Search : MonoBehaviour
 
 
     //定義
-    private Transform target;
+    private Transform target;　
 
     private Movement movement;
 
@@ -63,9 +63,7 @@ public class Search : MonoBehaviour
         timer = 0f;
 
 
-        //===
         // 現在のターゲットを確認
-        //===
         // ターゲットが存在する場合
         if (target != null)
         {
@@ -86,11 +84,10 @@ public class Search : MonoBehaviour
         }
 
         // ターゲットがいない場合
- 
         SearchTarget();
     }
 
-
+    // 相手メインタワーを探す
     private void FindMainTower()
     {
         if (gameObject.layer == LayerMask.NameToLayer("Ally"))
@@ -175,13 +172,10 @@ public class Search : MonoBehaviour
 
             // Attackに敵を設定
             attack.SetTarget(target);
-
+            //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
             Debug.Log(
       $"{name} : Movementにターゲットを渡しました → {target.name}"
   );
-
-            //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
-            
         }
 
         else
@@ -230,10 +224,7 @@ public class Search : MonoBehaviour
         }
 
 
-        //===
         // 敵を発見した場合
-        //===
-
         if (target != null)
         {
             // Movementに敵を設定
@@ -248,10 +239,7 @@ public class Search : MonoBehaviour
         }
 
 
-        //===
         // 敵を発見できなかった場合
-        //===
-
         else
         {
             // タワーが設定されているか確認
@@ -277,9 +265,7 @@ public class Search : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// GameObjectが選択されているときに索敵範囲のGizmoを描く
-    /// </summary>
+    // GameObjectが選択されているときに索敵範囲のGizmoを描く
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
