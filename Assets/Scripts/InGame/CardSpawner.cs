@@ -30,8 +30,12 @@ public class CardSpawner : MonoBehaviour
     {
         if(cardPool == null || cardPool.Length == 0)
         {
-
+            Debug.LogWarning("[CardSpawner] cardPool‚ª‹ó‚Å‚·");
+            return;
         }
+
+        GameObject chosenPrefab = cardPool[Random.Range(0, cardPool.Length)];
+        SpawnCard(chosenPrefab);
     }
 
     /// <summary>
@@ -50,6 +54,11 @@ public class CardSpawner : MonoBehaviour
         {
             Debug.LogWarning("[CardSpawner] playerHand‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
             return null;
+        }
+
+        if(playerHand.childCount >= maxHandSize)
+        {
+
         }
 
         // èD‚Ìq‚Æ‚µ‚Ä¶¬‚·‚é
