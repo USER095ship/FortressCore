@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2173341080502945875}
   - component: {fileID: 6917907486377751416}
   - component: {fileID: 2225693873336804758}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MainAllyTower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125,7 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13db182f0076b744fbe8b3afb9c7f5e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 1000
+  maxHP: 10000
   hpBar: {fileID: 517612883089625182}
   currentHP: 0
 --- !u!1001 &7585876825406071464
@@ -216,9 +216,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1997017053459721955, guid: c86089b57d48ec14f96d891ea0c7b80b, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6131838410219317418, guid: c86089b57d48ec14f96d891ea0c7b80b, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 9062823988656420212, guid: c86089b57d48ec14f96d891ea0c7b80b, type: 3}
       propertyPath: m_Name
       value: AllyHPBarCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 9062823988656420212, guid: c86089b57d48ec14f96d891ea0c7b80b, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

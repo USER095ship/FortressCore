@@ -15,10 +15,9 @@ public class Search : MonoBehaviour
     //レイヤーをプログラムで扱うための型
     private LayerMask searchTargetLayer;
 
+    // 相手のメインタワー
     private Transform mainTower;
 
-
-    //定義
     private Transform target;　
 
     private Movement movement;
@@ -32,6 +31,8 @@ public class Search : MonoBehaviour
 
     //経過時間
     private float timer = 0f;
+
+    private bool towerTargetLocked = false;
 
     // Awake
     private void Awake()
@@ -63,28 +64,32 @@ public class Search : MonoBehaviour
         timer = 0f;
 
 
-        // 現在のターゲットを確認
-        // ターゲットが存在する場合
-        if (target != null)
+        // ターゲットが存在しない場合
+        // 新しいターゲットを探す
+        if (target == null)
         {
-            // 現在のターゲットがタワーではない場合
-            if (target != mainTower)
-            {
-                // 敵をターゲット中なので索敵しない
-                return;
-            }
-
-            // タワーをターゲット中の場合
-            // ↓
-            // タワーへ向かっている途中でも敵を探す
-
-            SearchEnemy();
-
+            towerTargetLocked = false;
+            SearchTarget();
             return;
         }
 
-        // ターゲットがいない場合
-        SearchTarget();
+        // EnemyTowerを攻撃対象として固定している場合
+        // 他の敵を探さない
+        if (towerTargetLocked)
+        {
+            return;
+        }
+
+
+        // 現在のターゲットが敵ユニットなら
+        // そのまま攻撃・移動を続ける
+        if (target != mainTower)
+        {
+            return;
+        }
+   
+       SearchEnemy();
+        
     }
 
     // 相手メインタワーを探す
@@ -227,6 +232,7 @@ public class Search : MonoBehaviour
         // 敵を発見した場合
         if (target != null)
         {
+         
             // Movementに敵を設定
             movement.SetTarget(target);
 

@@ -399,7 +399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Attack
   attackTargetLayer:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 128
   boxHalfExtents: {x: 1, y: 1, z: 2}
   attackRangeOffset: 2
   damage: 30
@@ -454,8 +454,7 @@ MonoBehaviour:
   searchRange: 10
   searchTargetLayer:
     serializedVersion: 2
-    m_Bits: 384
-  mainTower: {fileID: 4799354694303247804, guid: b0b2a33af16fa0349b5861e8f1555321, type: 3}
+    m_Bits: 128
   searchInterval: 0.2
 --- !u!114 &1078666875332505765
 MonoBehaviour:

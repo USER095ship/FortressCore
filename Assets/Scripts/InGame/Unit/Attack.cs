@@ -7,8 +7,11 @@ public class Attack : MonoBehaviour
     [SerializeField]
     private LayerMask attackTargetLayer;
 
-    // 現在攻撃するターゲット
+    // 現在のターゲット
     private Transform target;
+
+    // 現在再生中の攻撃の対象
+    private Transform attackTarget;
 
 
     // 攻撃範囲
@@ -107,11 +110,14 @@ public class Attack : MonoBehaviour
         // タイマーをリセット
         attackTimer = 0f;
 
+        // 攻撃を開始した瞬間のターゲットを保存
+        attackTarget = target;
+
+
         // 攻撃アニメーションを再生
         PlayAttackAnimation();
 
-        // 攻撃する
-        //ActualAttack();
+       
     }
 
 
@@ -178,11 +184,16 @@ public class Attack : MonoBehaviour
     /// </summary>
     private void ActualAttack()
     {
-        // ターゲットからHealthを取得
+
+        // 攻撃開始時のターゲットが
+        // すでに消滅している場合は攻撃しない
+        if (attackTarget == null)
+            return;
+
+
         Health health = target.GetComponent<Health>();
 
-
-        // Healthがなければ攻撃できない
+        // Healthがない場合も攻撃しない
         if (health == null)
         {
             Debug.LogWarning(
@@ -192,7 +203,6 @@ public class Attack : MonoBehaviour
             return;
         }
 
-
         // HealthのDamage()を呼び出してダメージを与える
         health.Damage(damage);
 
@@ -201,6 +211,9 @@ public class Attack : MonoBehaviour
         Debug.Log(
             $"{name} が {target.name} を攻撃しました。"
         );
+
+        // 今回の攻撃対象をクリア
+        attackTarget = null;
     }
 
 
@@ -233,4 +246,6 @@ public class Attack : MonoBehaviour
             boxHalfExtents * 2f　//Gizmos.DrawWireCubeは2倍してBox全体の大きさを渡す
         );
     }
+
+   
 }

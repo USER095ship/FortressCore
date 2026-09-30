@@ -23,7 +23,7 @@ public class Health : MonoBehaviour
         UpdateHPBar();
     }
 
-
+   
     /// <summary>
     /// Attackスクリプトから呼び出されダメージを受ける
     /// </summary>
