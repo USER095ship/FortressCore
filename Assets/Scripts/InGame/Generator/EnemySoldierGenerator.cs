@@ -6,47 +6,65 @@ public class EnemySoldierGenerator : MonoBehaviour
     [SerializeField]
     private GameObject enemySoldierPrefab;
 
+    [Header("Enemy_Giant_Prefab")]
+    [SerializeField]
+    private GameObject enemyGiantPrefab;
+
     [Header("Spawn_Point")]
     [SerializeField]
     private Transform spawnPoint;
 
-    // ç”Ÿæˆé–“éš”
-    [Header("Spawn_Interval")]
+    // ƒ\ƒ‹ƒWƒƒ[‚Ì¶¬ŠÔŠu
+    [Header("soldier_Spawn_Interval")]
     [SerializeField]
-    private float spawnInterval = 5f;
+    private float soldierSpawnInterval = 10f;
 
-    private float spawnTimer = 0f;
+    private float soldierSpawnTimer = 0f;
 
+    // ‹l‚Ì¶¬ŠÔŠu
+    [Header("giant_Spawn_Interval")]
+    [SerializeField]
+    private float giantSpawnInterval = 35f;
+
+    private float giantSpawnTimer = 0f;
 
     private void Start()
     {
-        // æœ€åˆã«ä¸€ä½“ã ã‘å‡ºã™
         SpawnEnemySoldier();
     }
-
 
     private void Update()
     {
-        spawnTimer += Time.deltaTime;
+        soldierSpawnTimer += Time.deltaTime;
+        giantSpawnTimer += Time.deltaTime;
 
-        // çµŒéæ™‚é–“ã‚’è¶³ã—ã¦ã„ã£ã¦ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«ã‚’è¶…ãˆãŸã‚‰ç”Ÿæˆã™ã‚‹æ–¹å¼
-        if (spawnTimer < spawnInterval)
-            return;
+        // Œo‰ßŠÔ‚ğ‘«‚µ‚Ä‚¢‚Á‚ÄƒCƒ“ƒ^[ƒoƒ‹‚ğ’´‚¦‚½‚ç¶¬‚·‚é•û®
+        if (soldierSpawnTimer > soldierSpawnInterval)
+        {
+            soldierSpawnTimer = 0f;
 
-        spawnTimer = 0f;
+            SpawnEnemySoldier();
+        }
 
-        SpawnEnemySoldier();
+        if (giantSpawnTimer > giantSpawnInterval)
+        {
+            giantSpawnTimer = 0f;
+
+            SpawnEnemyGiant();
+        }
+
+        return;
     }
 
     /// <summary>
-    /// EnemySoldierã‚’ç”Ÿæˆã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
+    /// EnemySoldier‚ğ¶¬‚·‚éƒƒ\ƒbƒh
     /// </summary>
     private void SpawnEnemySoldier()
     {
         if (enemySoldierPrefab == null)
         {
             Debug.LogError(
-                $"{name} : EnemySoldierã®PrefabãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚"
+                $"{name} : EnemySoldier‚ÌPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
             );
 
             return;
@@ -55,13 +73,13 @@ public class EnemySoldierGenerator : MonoBehaviour
         if (spawnPoint == null)
         {
             Debug.LogError(
-                $"{name} : SpawnPointãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚"
+                $"{name} : SpawnPoint‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
             );
 
             return;
         }
 
-        // UnityãŒç”¨æ„ã—ãŸPrefabã‹ã‚‰å®Ÿéš›ã®GameObjectã‚’ä½œã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
+        // Unity‚ª—pˆÓ‚µ‚½Prefab‚©‚çÀÛ‚ÌGameObject‚ğì‚éƒƒ\ƒbƒh
         Instantiate(
             enemySoldierPrefab,
             spawnPoint.position,
@@ -69,7 +87,42 @@ public class EnemySoldierGenerator : MonoBehaviour
         );
 
         Debug.Log(
-            $"{name} : EnemySoldierã‚’ç”Ÿæˆã—ã¾ã—ãŸã€‚"
+            $"{name} : EnemySoldier‚ğ¶¬‚µ‚Ü‚µ‚½B"
+        );
+    }
+
+    /// <summary>
+    ///EnemySoldier‚ğ¶¬‚·‚éƒƒ\ƒbƒh
+    /// </summary>
+        private void SpawnEnemyGiant()
+    {
+        if (enemyGiantPrefab == null)
+        {
+            Debug.LogError(
+                $"{name} : EnemyGiant‚ÌPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
+            );
+
+            return;
+        }
+
+        if (spawnPoint == null)
+        {
+            Debug.LogError(
+                $"{name} : SpawnPoint‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
+            );
+
+            return;
+        }
+
+        // Unity‚ª—pˆÓ‚µ‚½Prefab‚©‚çÀÛ‚ÌGameObject‚ğì‚éƒƒ\ƒbƒh
+        Instantiate(
+            enemyGiantPrefab,
+            spawnPoint.position,
+            spawnPoint.rotation
+        );
+
+        Debug.Log(
+            $"{name} : EnemyGiant‚ğ¶¬‚µ‚Ü‚µ‚½B"
         );
     }
 }

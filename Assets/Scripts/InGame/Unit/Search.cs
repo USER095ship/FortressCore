@@ -32,7 +32,6 @@ public class Search : MonoBehaviour
     //経過時間
     private float timer = 0f;
 
-    private bool towerTargetLocked = false;
 
     // Awake
     private void Awake()
@@ -68,15 +67,7 @@ public class Search : MonoBehaviour
         // 新しいターゲットを探す
         if (target == null)
         {
-            towerTargetLocked = false;
             SearchTarget();
-            return;
-        }
-
-        // EnemyTowerを攻撃対象として固定している場合
-        // 他の敵を探さない
-        if (towerTargetLocked)
-        {
             return;
         }
 
@@ -268,6 +259,8 @@ public class Search : MonoBehaviour
             attack.SetTarget(target);
 
             Debug.Log($"敵がいないため、{target.name}をターゲットにします。");
+
+           
         }
     }
 

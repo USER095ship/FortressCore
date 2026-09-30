@@ -25,7 +25,6 @@ public class Movement : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
 
         // NavMeshAgent©g‚É‚æ‚é©“®‰ñ“]‚ğOFF‚É‚·‚é
-        //
         // ‚±‚ê‚É‚æ‚Á‚ÄAUnit‚ÌŒü‚«‚ÍMovement.cs‚¾‚¯‚ªŠÇ—‚·‚é
         agent.updateRotation = false;
     }
