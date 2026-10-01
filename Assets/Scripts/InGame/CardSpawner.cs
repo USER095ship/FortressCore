@@ -58,7 +58,8 @@ public class CardSpawner : MonoBehaviour
 
         if(playerHand.childCount >= maxHandSize)
         {
-
+            Debug.Log($"[CardSpawner] 手札が上限({maxHandSize}枚)に達しているため生成しませんでした");
+            return null;
         }
 
         // 手札の子として生成する
@@ -70,7 +71,6 @@ public class CardSpawner : MonoBehaviour
         {
             rect.anchoredPosition = Vector2.zero;
             rect.localRotation = Quaternion.identity;
-            rect.localScale = Vector3.one;
         }
 
         // 手札のレイアウトを再計算して、詰まらないように整列させる
@@ -81,5 +81,22 @@ public class CardSpawner : MonoBehaviour
         }
 
         return newCard;
+    }
+
+    /// <summary>
+    /// オートスポーンを止める処理です
+    /// </summary>
+    public void StopAutoSpawn()
+    {
+        CancelInvoke(nameof(AutoSpawnCard));
+    }
+
+    /// <summary>
+    /// オートスポーンを始める処理です
+    /// </summary>
+    public void StartAutoSpawn()
+    {
+        CancelInvoke(nameof(AutoSpawnCard));
+        InvokeRepeating(nameof(AutoSpawnCard), spawnInterval, spawnInterval);
     }
 }
