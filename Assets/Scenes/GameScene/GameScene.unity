@@ -428,6 +428,7 @@ GameObject:
   m_Component:
   - component: {fileID: 310861788}
   - component: {fileID: 310861787}
+  - component: {fileID: 310861789}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -463,6 +464,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &310861789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310861786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dbc07bbd407a5f45b4b3f00e7d778ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardSpawner
+  playerHand: {fileID: 1901132597}
+  autoSpawn: 1
+  cardPool:
+  - {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
+  spawnInterval: 10
+  maxHandSize: 6
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1651,6 +1670,7 @@ GameObject:
   - component: {fileID: 1901132597}
   - component: {fileID: 1901132599}
   - component: {fileID: 1901132598}
+  - component: {fileID: 1901132600}
   m_Layer: 5
   m_Name: PlayerHand_
   m_TagString: Untagged
@@ -1720,6 +1740,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1901132596}
   m_CullTransparentMesh: 1
+--- !u!114 &1901132600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901132596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5a8acc10f9c76347840c3f7deaf66da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandLayout
+  maxHandWidth: 800
+  maxCardSpacing: 120
+  minCardSpacing: 20
+  layoutMoveTime: 0.2
 --- !u!1 &1977881987
 GameObject:
   m_ObjectHideFlags: 0
