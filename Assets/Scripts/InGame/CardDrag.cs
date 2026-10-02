@@ -35,7 +35,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     public float zoomHoldTime = 0.5f;       // 中央で止めておく時間
 
     [Header("魔法カード専用設定")]
-    public GameObject magicEffectPrefab; // ICardEffectを実装したコンポーネント付きのPrefab
+    public GameObject magicEffectPrefab;    // ICardEffectを実装したコンポーネント付きのPrefab
 
     private Vector3 originalScale;
     // private Quaternion originalRotation;
@@ -106,8 +106,6 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.blocksRaycasts = true;                      // 当たり判定を入れる
-
         Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
 
         if (isDropped)
@@ -118,6 +116,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
         else
         {
+            canvasGroup.blocksRaycasts = true;                      // 当たり判定を入れる
             ReturnToOriginalPosition();
         }
     }
