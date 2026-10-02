@@ -570,13 +570,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.022625698, y: 0.95667857, z: -0.2797643, w: -0.077370666}
-  m_LocalPosition: {x: 4.78, y: 24.4, z: 46.54}
+  m_LocalRotation: {x: 0.00736524, y: -0.98270756, z: 0.18062656, w: 0.04007094}
+  m_LocalPosition: {x: 2.06, y: 18.68, z: 46.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 32.601, y: -170.753, z: 0}
+  m_LocalEulerAnglesHint: {x: 20.83, y: -175.33, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1223,7 +1223,7 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   globalLight: {fileID: 410087040}
-  timeSpeed: 49.8
+  timeSpeed: 4.2
 --- !u!4 &1259738916
 Transform:
   m_ObjectHideFlags: 0
@@ -2047,7 +2047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad86eae633a7e0e439bc53184e937291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreTower
-  maxHP: 10000
+  maxHP: 1000
   hpBar: {fileID: 1988751589}
   currentHP: 0
   owner: 1
@@ -2176,7 +2176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad86eae633a7e0e439bc53184e937291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoreTower
-  maxHP: 200
+  maxHP: 1000
   hpBar: {fileID: 120108663867556941}
   currentHP: 0
   owner: 0
