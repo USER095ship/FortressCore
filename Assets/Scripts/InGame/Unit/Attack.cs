@@ -8,10 +8,10 @@ public class Attack : MonoBehaviour
     private LayerMask attackTargetLayer;
 
     // 現在のターゲット
-    private Transform target;
+    protected Transform target;
 
     // 現在再生中の攻撃の対象
-    private Transform attackTarget;
+    protected Transform attackTarget;
 
 
     // 攻撃範囲
@@ -182,7 +182,7 @@ public class Attack : MonoBehaviour
     /// <summary>
     /// ターゲットに攻撃する
     /// </summary>
-    private void ActualAttack()
+    protected virtual void ActualAttack()
     {
 
         // 攻撃開始時のターゲットが
