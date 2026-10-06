@@ -1,33 +1,27 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 
+/// <summary>
+/// 現在の所持金を TextMeshPro に表示し、所持金の管理をするスクリプトです
+/// </summary>
 public class Wallet : MonoBehaviour
 {
     // ゲーム開始時の所持金
     [SerializeField]
-    private int playerMoney = 1000;
+    private int money = 1000;
 
     [SerializeField]
-    private TMP_Text moneyText;
+    private TMP_Text moneyText;         // inspector側でお金のTMPをアタッチ
 
     // 現在の所持金
-    private int currentMoney;
-
-    // カードの最安値を設定
-    // private int minPrice = 0;
-
-
+    public int Money => money;          // 読み取り専用にする
 
     private void Awake()
     {
-        currentMoney = playerMoney;
-
         if(moneyText == null)
         {
             moneyText = GetComponent<TMP_Text>();
         }
-        // ここに現在の所持金を表示するメソッドを呼び出す
 
     }
 
@@ -36,50 +30,44 @@ public class Wallet : MonoBehaviour
         UpdateText();
     }
 
-    private void Update()
+    /// <summary>
+    /// お金を増やす(負の値で減らす)処理です。0未満にはなりません
+    /// </summary>
+    public void AddMoney(int amount)
     {
-        // IncreaceMoney(1);
+        SetMoney(money + amount);
     }
 
-    // moneyが増える場合はこちらを呼んでください
-    public void IncreaceMoney(int money)
+    /// <summary>
+    /// お金を直接設定する処理です。
+    /// </summary>
+    public void SetMoney(int value)
     {
-        currentMoney += money;
-
-        // ここに現在の所持金を表示するメソッドを呼び出す
+        // 0とvalueで比べて大きいほうに設定する
+        money = Mathf.Max(0, value);
         UpdateText();
-
-        Debug.Log($"所持金は {currentMoney} です。");
     }
 
-    // moneyが減る場合はこちらを呼んでください
-    public void DecreaseMoney(int money)
+    /// <summary>
+    /// お金が足りているか確認する処理です。支払いの処理に使用する際はこちらを使用してください
+    /// </summary>
+    /// <returns>お金が足りれば支払ってtrue, 足りなければ何もせず false を返します。</returns>
+    public bool TrySpend(int amount)
     {
-        if ((currentMoney - money) <= 0)
+        if(money < amount)
         {
-
-            Debug.LogError($"所持金が足りない状況です。");
-
-            return;
-
+            return false;
         }
-
-        currentMoney -= money;
-
-        // ここに現在の所持金を表示するメソッドを呼び出す
-        UpdateText();
-
-        Debug.Log($"所持金は {currentMoney} です。");
-
+        SetMoney(money - amount);
+        return true;
     }
 
     // ここに現在の所持金を表示するメソッドを書く
     private void UpdateText()
     {
-        if(moneyText != null)
+        if (moneyText != null)
         {
-            moneyText.text = currentMoney + "G";
+            moneyText.text = money + "G";
         }
     }
-
 }
