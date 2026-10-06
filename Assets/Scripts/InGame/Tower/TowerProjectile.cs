@@ -41,7 +41,7 @@ public class TowerProjectile : MonoBehaviour
     {
         if (target == null || !target.gameObject.activeInHierarchy)
         {
-            MoveTowards(lastKnownPosition);
+            MoveTowards();
 
             // ‚à‚µA’e‚ÌˆÊ’u‚ªUŒ‚”ÍˆÍ“à‚É“ü‚Á‚½‚ç’e‚ğÁ‚·
             if (Vector3.Distance(transform.position, lastKnownPosition) < hitRadius)
@@ -55,7 +55,7 @@ public class TowerProjectile : MonoBehaviour
 
         // ’Ç”ö‚µ‚È‚ª‚çˆÚ“®
         RotateTowards(target.position);
-        MoveTowards(target.position);
+        MoveTowards();
     }
 
     /// <summary>
@@ -76,10 +76,12 @@ public class TowerProjectile : MonoBehaviour
     /// <summary>
     /// ”­Ë‚³‚ê‚½’e‚ª‘Šè‚ğ’Ç‚¤ˆ—‚Å‚·
     /// </summary>
-    private void MoveTowards(Vector3 targetPosition)
+    private void MoveTowards()
     {
         transform.position += transform.forward * speed * Time.deltaTime;
     }
+
+
 
     /// <summary>
     /// ’e‚ª“–‚½‚Á‚½Û‚Ìˆ—‚Å‚·

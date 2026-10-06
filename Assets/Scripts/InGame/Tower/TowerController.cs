@@ -9,7 +9,6 @@ public class TowerController : MonoBehaviour
     [SerializeField] private int damage = 10;
     [SerializeField] private LayerMask enemyLayer;
 
-    [Header("éQè∆")]
     [SerializeField] private Transform turretHead;
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject projectilePrefab;

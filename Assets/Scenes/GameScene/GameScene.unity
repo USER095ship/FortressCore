@@ -432,7 +432,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.86
+      value: 7.68
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -695,9 +695,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1132331857}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1132331856}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       insertIndex: -1
@@ -711,6 +708,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1132331852}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1132331861}
   m_SourcePrefab: {fileID: 100100000, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
 --- !u!1 &310861786
 GameObject:
@@ -1534,7 +1534,12 @@ MonoBehaviour:
   maxHP: 100
   hpBar: {fileID: 663525189}
   currentHP: 0
---- !u!114 &1132331857
+--- !u!4 &1132331859 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
+  m_PrefabInstance: {fileID: 300548501}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1132331861
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1543,21 +1548,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 1132331851}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 761099b17dc7e0449915ae9b80ae019d, type: 3}
+  m_Script: {fileID: 11500000, guid: 03f0311eb2408d4459009497acdd77da, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MageAttack
   attackTargetLayer:
     serializedVersion: 2
     m_Bits: 1152
-  boxHalfExtents: {x: 1, y: 1, z: 2}
-  attackRangeOffset: 2
+  boxHalfExtents: {x: 1, y: 1, z: 4}
+  attackRangeOffset: 5
   damage: 20
   attackInterval: 1
---- !u!4 &1132331859 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
-  m_PrefabInstance: {fileID: 300548501}
-  m_PrefabAsset: {fileID: 0}
+  projectilePrefab: {fileID: 376298435241381620, guid: 5ddb7c8482cd5da408885394d3310f93, type: 3}
 --- !u!1 &1158830534
 GameObject:
   m_ObjectHideFlags: 0

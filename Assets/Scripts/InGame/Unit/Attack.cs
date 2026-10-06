@@ -41,7 +41,7 @@ public class Attack : MonoBehaviour
 
     // 1‰ñ‚ÌUŒ‚‚Å—^‚¦‚éƒ_ƒ[ƒW
     [SerializeField]
-    private int damage = 20;
+    protected int damage = 20;
 
     // UŒ‚ŠÔŠu
     [SerializeField]
