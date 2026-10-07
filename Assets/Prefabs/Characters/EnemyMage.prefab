@@ -538,6 +538,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MageHealth
   maxHP: 50
   hpBar: {fileID: 5491092495495323600}
-  wallet: {fileID: 3201073077834398352, guid: e2bfd70aff90dff4889f51b30d9c6daf, type: 3}
+  wallet: {fileID: 0}
   currentHP: 0
   bounty: 150

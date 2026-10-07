@@ -11,9 +11,6 @@ public class Health : MonoBehaviour
     [SerializeField]
     private Image hpBar;
 
-    [SerializeField]
-    public Wallet walletObject;
-
     protected Wallet wallet;
 
     //現在体力
@@ -27,9 +24,9 @@ public class Health : MonoBehaviour
         // HPゲージを更新
         UpdateHPBar();
 
-        if(walletObject != null)
+        if(wallet == null)
         {
-            wallet = walletObject.GetComponent<Wallet>();
+            wallet = FindFirstObjectByType<Wallet>();
         }
     }
 

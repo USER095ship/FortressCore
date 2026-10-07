@@ -344,7 +344,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoldierHealth
   maxHP: 100
   hpBar: {fileID: 8677213725970616784}
-  wallet: {fileID: 3201073077834398352, guid: e2bfd70aff90dff4889f51b30d9c6daf, type: 3}
+  wallet: {fileID: 0}
   currentHP: 0
   bounty: 50
 --- !u!1 &1299789235437121483
