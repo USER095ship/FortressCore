@@ -1,79 +1,75 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 
+/// <summary>
+/// Œ»İ‚ÌŠ‹à‚ğ TextMeshPro ‚É•\¦‚µAŠ‹à‚ÌŠÇ—‚ğ‚·‚éƒXƒNƒŠƒvƒg‚Å‚·
+/// </summary>
 public class Wallet : MonoBehaviour
 {
-    // ã‚²ãƒ¼ãƒ é–‹å§‹æ™‚ã®æ‰€æŒé‡‘
+    // ƒQ[ƒ€ŠJn‚ÌŠ‹à
     [SerializeField]
-    private int playerMoney = 1000;
+    private int money = 1000;
 
-    // ç¾åœ¨ã®æ‰€æŒé‡‘
-    private int currentMoney;
+    [SerializeField]
+    private TMP_Text moneyText;         // inspector‘¤‚Å‚¨‹à‚ÌTMP‚ğƒAƒ^ƒbƒ`
 
-    // ã‚«ãƒ¼ãƒ‰ã®æœ€å®‰å€¤ã‚’è¨­å®š
-    private intã€€minPrice=0;
-
-
+    // Œ»İ‚ÌŠ‹à
+    public int Money => money;          // “Ç‚İæ‚èê—p‚É‚·‚é
 
     private void Awake()
     {
-        currentMoney=playerMoney;
-
-        // ã“ã“ã«ç¾åœ¨ã®æ‰€æŒé‡‘ã‚’è¡¨ç¤ºã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰ã‚’å‘¼ã³å‡ºã™
-
-    }
-
-    private void Update()
-    {
-        currentMoney++;
-
-        // ã“ã“ã«ç¾åœ¨ã®æ‰€æŒé‡‘ã‚’è¡¨ç¤ºã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰ã‚’å‘¼ã³å‡ºã™
-
-    }
-
-    // moneyãŒå¢—ãˆã‚‹å ´åˆã¯ã“ã¡ã‚‰ã‚’å‘¼ã‚“ã§ãã ã•ã„
-    public void IncreaceMoney(int money )
-    {
-        currentMoney += money;
-
-        // ã“ã“ã«ç¾åœ¨ã®æ‰€æŒé‡‘ã‚’è¡¨ç¤ºã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰ã‚’å‘¼ã³å‡ºã™
-
-
-        Debug.Log($"æ‰€æŒé‡‘ã¯ {money} ã§ã™ã€‚");
-    }
-
-    // moneyãŒæ¸›ã‚‹å ´åˆã¯ã“ã¡ã‚‰ã‚’å‘¼ã‚“ã§ãã ã•ã„
-    public void DecreaseMoney(int money)
-    {
-        if (currentMoney < minPrice)
+        if(moneyText == null)
         {
-
-            Debug.LogError($"æ‰€æŒé‡‘ãŒè¶³ã‚Šãªã„çŠ¶æ³ã§ã™ã€‚");
-
-            return;
-
+            moneyText = GetComponent<TMP_Text>();
         }
 
-        currentMoney -= money;
-
-        if (currentMoney < 0)
-        {
-
-            Debug.LogError($"æ‰€æŒé‡‘ãŒè¶³ã‚Šãªã„çŠ¶æ³ã§ã™ã€‚");
-
-            return;
-
-        }
-
-
-        // ã“ã“ã«ç¾åœ¨ã®æ‰€æŒé‡‘ã‚’è¡¨ç¤ºã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰ã‚’å‘¼ã³å‡ºã™
-
-
-        Debug.Log($"æ‰€æŒé‡‘ã¯ {money} ã§ã™ã€‚");
-
     }
 
-    // ã“ã“ã«ç¾åœ¨ã®æ‰€æŒé‡‘ã‚’è¡¨ç¤ºã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰ã‚’æ›¸ã
+    private void Start()
+    {
+        UpdateText();
+    }
 
+    /// <summary>
+    /// ‚¨‹à‚ğ‘‚â‚·(•‰‚Ì’l‚ÅŒ¸‚ç‚·)ˆ—‚Å‚·B0–¢–‚É‚Í‚È‚è‚Ü‚¹‚ñ
+    /// </summary>
+    public void AddMoney(int amount)
+    {
+        SetMoney(money + amount);
+    }
 
+    /// <summary>
+    /// ‚¨‹à‚ğ’¼Úİ’è‚·‚éˆ—‚Å‚·B
+    /// </summary>
+    public void SetMoney(int value)
+    {
+        // 0‚Ævalue‚Å”ä‚×‚Ä‘å‚«‚¢‚Ù‚¤‚Éİ’è‚·‚é
+        money = Mathf.Max(0, value);
+        UpdateText();
+
+        Debug.Log($"Œ»İ{money}ƒS[ƒ‹ƒh");
+    }
+
+    /// <summary>
+    /// ‚¨‹à‚ª‘«‚è‚Ä‚¢‚é‚©Šm”F‚·‚éˆ—‚Å‚·Bx•¥‚¢‚Ìˆ—‚Ég—p‚·‚éÛ‚Í‚±‚¿‚ç‚ğg—p‚µ‚Ä‚­‚¾‚³‚¢
+    /// </summary>
+    /// <returns>‚¨‹à‚ª‘«‚è‚ê‚Îx•¥‚Á‚Ätrue, ‘«‚è‚È‚¯‚ê‚Î‰½‚à‚¹‚¸ false ‚ğ•Ô‚µ‚Ü‚·B</returns>
+    public bool TrySpend(int amount)
+    {
+        if(money < amount)
+        {
+            return false;
+        }
+        SetMoney(money - amount);
+        return true;
+    }
+
+    // ‚±‚±‚ÉŒ»İ‚ÌŠ‹à‚ğ•\¦‚·‚éƒƒ\ƒbƒh‚ğ‘‚­
+    private void UpdateText()
+    {
+        if (moneyText != null)
+        {
+            moneyText.text = money + "G";
+        }
+    }
 }

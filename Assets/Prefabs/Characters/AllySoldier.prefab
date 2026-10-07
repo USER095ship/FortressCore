@@ -88,7 +88,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: c6a90368ffccc54478786b3eab7e9af7, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -130,6 +130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHP: 200
   hpBar: {fileID: 2529573649899842654}
+  wallet: {fileID: 0}
   currentHP: 0
 --- !u!195 &1678423951885749196
 NavMeshAgent:

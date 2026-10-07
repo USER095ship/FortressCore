@@ -11,6 +11,11 @@ public class Health : MonoBehaviour
     [SerializeField]
     private Image hpBar;
 
+    [SerializeField]
+    public Wallet walletObject;
+
+    protected Wallet wallet;
+
     //現在体力
     public int currentHP;
 
@@ -21,9 +26,19 @@ public class Health : MonoBehaviour
 
         // HPゲージを更新
         UpdateHPBar();
+
+        if(walletObject != null)
+        {
+            wallet = walletObject.GetComponent<Wallet>();
+        }
     }
 
-   
+    protected virtual void Update()
+    {
+
+    }
+
+
     /// <summary>
     /// 攻撃を与えるスクリプトから呼び出されダメージを受ける
     /// </summary>
@@ -41,10 +56,16 @@ public class Health : MonoBehaviour
         //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
         Debug.Log($"{name} HP : {currentHP}");
 
-        //体力が０の場合消去する
-        if (currentHP == 0)
+        //体力が０の場合、敵はマネーを渡して、消去する
+        if (currentHP <= 0)
         {
+
+            if (gameObject.CompareTag("Enemy"))
+            {
+                MoneyDrop();
+            }
             Destroy(gameObject);
+
         }
     }
     /// <summary>
@@ -65,5 +86,11 @@ public class Health : MonoBehaviour
 
         // HPゲージに割合を設定
         hpBar.fillAmount = hpRate;
+    }
+
+
+    protected virtual void MoneyDrop()
+    {
+
     }
 }

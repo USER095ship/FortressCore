@@ -184,11 +184,11 @@ GameObject:
   - component: {fileID: 16345339081958555}
   - component: {fileID: 6258381888500236001}
   - component: {fileID: 8878649289548489020}
-  - component: {fileID: 139696248923802169}
   - component: {fileID: 5484015836135878118}
   - component: {fileID: 7812288786587321332}
   - component: {fileID: 205744627738951622}
   - component: {fileID: 7555248218552895724}
+  - component: {fileID: 2837210121992430456}
   m_Layer: 7
   m_Name: EnemySoldier
   m_TagString: Enemy
@@ -227,7 +227,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: c6a90368ffccc54478786b3eab7e9af7, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -255,21 +255,6 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 20
   attackInterval: 1
---- !u!114 &139696248923802169
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 824652770270707233}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13db182f0076b744fbe8b3afb9c7f5e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 100
-  hpBar: {fileID: 8677213725970616784}
-  currentHP: 0
 --- !u!195 &5484015836135878118
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -345,6 +330,23 @@ CapsuleCollider:
   m_Height: 4.204348
   m_Direction: 1
   m_Center: {x: 0, y: 1.602174, z: 0}
+--- !u!114 &2837210121992430456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 824652770270707233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89434c350079a2d43a0a7ef4b8ede6fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoldierHealth
+  maxHP: 100
+  hpBar: {fileID: 8677213725970616784}
+  wallet: {fileID: 3201073077834398352, guid: e2bfd70aff90dff4889f51b30d9c6daf, type: 3}
+  currentHP: 0
+  bounty: 50
 --- !u!1 &1299789235437121483
 GameObject:
   m_ObjectHideFlags: 0
