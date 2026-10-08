@@ -13,9 +13,23 @@ public class GameManager : MonoBehaviour
         Clear
     }
 
+    [Header("参照")]
+    [SerializeField] private TimeManager timeManager;
+    [SerializeField] private ShopManager shopManager;
+
+    [Header("表示設定")]
+    [SerializeField] private GameObject shopButton;
+    // [SerializeField] private GameObject shopResetButton;
+    [SerializeField] private GameObject startButton;
+    [SerializeField] private GameObject dropPlace;
+    [SerializeField] private GameObject enemyGenerator;
+
     [Header("状態")]
     [SerializeField] private GameState currentState = GameState.Playing;
     public GameState CurrentState => currentState;
+
+    public bool IsDay => timeManager != null && timeManager.CurrentPhase == TimeManager.Phase.Day;
+    public bool IsNight => timeManager != null && timeManager.CurrentPhase == TimeManager.Phase.Night;
 
     public static event Action OnGameOver;
     public static event Action OnGameClear;
@@ -35,9 +49,111 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        // デバッグ用？
+        shopManager.ResetShop();
+        shopButton.SetActive(true);
+        // shopResetButton.SetActive(true);
+        startButton.SetActive(true);
+        dropPlace.SetActive(false);
+        enemyGenerator.SetActive(false);
+
+        // 必要分
         currentState = GameState.Playing;
         Time.timeScale = 1f;
     }
+
+    private void OnEnable()
+    {
+        if (Instance != this || timeManager == null) return;
+
+        timeManager.OnDayStarted += HandleDayStarted;
+        timeManager.OnNightStarted += HandleNightStarted;
+        timeManager.OnNightEnded += HandleNightEnded;
+    }
+
+    private void OnDisable()
+    {
+        if (Instance != this || timeManager == null) return;
+
+        timeManager.OnDayStarted -= HandleDayStarted;
+        timeManager.OnNightStarted -= HandleNightStarted;
+        timeManager.OnNightEnded -= HandleNightEnded;
+    }
+
+    // ===== 昼夜の処理 =====
+
+    private void HandleDayStarted(int day)
+    {
+        if (currentState != GameState.Playing) return;
+        EnterDay(day);
+    }
+
+    private void HandleNightStarted(int day)
+    {
+        if (currentState != GameState.Playing) return;
+        EnterNight(day);
+    }
+
+    private void HandleNightEnded(int day, TimeManager.NightEndReason reason)
+    {
+        if (currentState != GameState.Playing) return;
+        ExitNight(day, reason);
+    }
+
+    /// <summary>
+    /// 昼が始まった時の処理です。
+    /// </summary>
+    private void EnterDay(int day)
+    {
+        shopManager.ResetShop();
+        shopButton.SetActive(true);
+        // shopResetButton.SetActive(true);
+        startButton.SetActive(true);
+        dropPlace.SetActive(false);
+    }
+
+    /// <summary>
+    /// 夜が始まった時の処理です。
+    /// </summary>
+    private void EnterNight(int day)
+    {
+        shopButton.SetActive(false);
+        // shopResetButton.SetActive(false);
+        startButton.SetActive(false);
+        dropPlace.SetActive(true);
+
+        enemyGenerator.SetActive(true);
+    }
+
+    /// <summary>
+    /// 夜が終わった時の処理です。
+    /// </summary>
+    private void ExitNight(int day, TimeManager.NightEndReason reason)
+    {
+        enemyGenerator.SetActive(false);
+    }
+
+    // ===== 外部から呼ぶAPI =====
+
+    /// <summary>
+    /// 昼から夜に遷移する処理です
+    /// </summary>
+    public void RequestStartNight()
+    {
+        if (currentState != GameState.Playing || !IsDay) return;
+        timeManager.StartNight();
+    }
+
+    /// <summary>
+    /// 夜を終わらせる側のタワーが壊れたとき
+    /// </summary>
+    public void NotifyNightTowerDestroyed()
+    {
+        if (currentState != GameState.Playing || !IsNight) return;
+        timeManager.NotifyTowerDestroyed();
+    }
+
+    // ===== ゲームの勝敗処理 =====
 
     public void GameOver()
     {
