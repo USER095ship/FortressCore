@@ -25,7 +25,7 @@ public class OrbitCamera : MonoBehaviour
     {
         if (target == null)
         {
-            Debug.LogWarning("OrbitCamera：Targetが設定されていません。");
+            Debug.LogError("OrbitCamera：Targetが設定されていません。");
             enabled = false;
             return;
         }
@@ -33,6 +33,9 @@ public class OrbitCamera : MonoBehaviour
         // 現在位置から初期角度を計算
         Vector3 offset = transform.position - target.position;
 
+        // XのズレとZのズレから、数学的な角度 ラジアン を計算し
+        // *Mathf.Rad2Degをして「度 0度?360度 」に変換する
+        //「真上」から見ると、z,x
         angle = Mathf.Atan2(offset.z, offset.x) * Mathf.Rad2Deg;
     }
 
@@ -45,15 +48,19 @@ public class OrbitCamera : MonoBehaviour
         // 旋回
         float direction = clockwise ? 1f : -1f;
 
+        // 現在の角度 angle に対して、設定されたスピードで、指定された向きdirection へ、時間の経過に合わせて角度を変化させる
         angle += orbitSpeed * direction * Time.deltaTime;
 
 
         // 円周上の位置を計算
+        // Deg2Radでラジアンに戻す
         float rad = angle * Mathf.Deg2Rad;
 
         Vector3 offset = new Vector3(
+            // 円の横方向 X軸 の比率を計算し、半径をかける
             Mathf.Cos(rad) * orbitRadius,
             height,
+            // 円の縦方向 Z軸 の比率を計算し、半径をかける
             Mathf.Sin(rad) * orbitRadius
         );
 

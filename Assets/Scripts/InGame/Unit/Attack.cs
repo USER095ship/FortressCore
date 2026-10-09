@@ -53,7 +53,11 @@ public class Attack : MonoBehaviour
     // 攻撃アニメーションを再生するAnimator
     private Animator animator;
 
-    
+    // ハッシュ値に変換
+    private static readonly int AttackHash =
+    Animator.StringToHash("Attack");
+
+
 
     private void Awake()
     {
@@ -173,8 +177,8 @@ public class Attack : MonoBehaviour
         if (animator == null)
             return;
 
-        // AttackというTriggerをONにする
-        animator.SetTrigger("Attack");
+        // 中身が"Attack"というTriggerをONにする
+        animator.SetTrigger(AttackHash);
     }
 
 
