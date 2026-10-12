@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class CopySceneController : MonoBehaviour
+public class BaseSceneController : MonoBehaviour
 {
-    [SerializeField] private string sceneName;
+    [SerializeField] 
+    protected string sceneName;
     public void OnClickedNextScene()
     {
         SceneManager.LoadScene(sceneName);

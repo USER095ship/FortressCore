@@ -1,11 +1,4 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class ResultSceneController : MonoBehaviour
+public class ResultSceneController : BaseSceneController
 {
-    [SerializeField] private string sceneName;
-    public void OnClickedNextScene()
-    {
-        SceneManager.LoadScene(sceneName);
-    }
+   
 }
