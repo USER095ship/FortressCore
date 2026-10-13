@@ -537,6 +537,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GiantHealth
   maxHP: 500
   hpBar: {fileID: 7380245279498735058}
-  wallet: {fileID: 0}
   currentHP: 0
   bounty: 150

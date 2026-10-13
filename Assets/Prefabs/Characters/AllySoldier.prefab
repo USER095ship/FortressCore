@@ -130,7 +130,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHP: 200
   hpBar: {fileID: 2529573649899842654}
-  wallet: {fileID: 0}
   currentHP: 0
 --- !u!195 &1678423951885749196
 NavMeshAgent:

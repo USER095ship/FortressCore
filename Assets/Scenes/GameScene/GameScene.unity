@@ -803,6 +803,10 @@ MonoBehaviour:
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
   globalLight: {fileID: 410087040}
+  dayHour: 12
+  nightStartHour: 18
+  dawnHour: 6
+  transitionSeconds: 5
   timeSpeed: 4.2
 --- !u!4 &1259738916
 Transform:
@@ -1292,6 +1296,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
+    - {fileID: 2261027566790508476, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -1588,6 +1593,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2040196186}
+    - target: {fileID: 7436171388169161040, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7436171388169161040, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7834948462698826849, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

@@ -20,8 +20,8 @@ public class GameManager : MonoBehaviour
     public static event Action OnGameOver;
     public static event Action OnGameClear;
 
-    private string GameClearScene = "ResultScene";
-    private string GameOverScene = "ResultScene";
+    //private string GameClearScene = "ResultScene";
+    //private string GameOverScene = "ResultScene";
 
     private void Awake()
     {
@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour
             OnGameOver.Invoke();
         }
 
-        SceneManager.LoadScene(GameOverScene);
+        SceneManager.LoadScene("GameOverScene");
     }
 
     public void GameClear()
@@ -76,6 +76,6 @@ public class GameManager : MonoBehaviour
             OnGameClear.Invoke();
         }
 
-        SceneManager.LoadScene(GameClearScene);
+        SceneManager.LoadScene("GameClearScene");
     }
 }
