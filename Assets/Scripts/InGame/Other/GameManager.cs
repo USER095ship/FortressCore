@@ -131,6 +131,7 @@ public class GameManager : MonoBehaviour
     private void ExitNight(int day, TimeManager.NightEndReason reason)
     {
         enemyGenerator.SetActive(false);
+
     }
 
     // ===== ŠO•”‚©‚çŒÄ‚ÔAPI =====
