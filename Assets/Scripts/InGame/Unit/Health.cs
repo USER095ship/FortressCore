@@ -61,8 +61,7 @@ public class Health : MonoBehaviour
             {
                 MoneyDrop();
             }
-            Destroy(gameObject);
-
+            DestroyMob();
         }
     }
     /// <summary>
@@ -85,7 +84,10 @@ public class Health : MonoBehaviour
         hpBar.fillAmount = hpRate;
     }
 
-
+    public void DestroyMob()
+    {
+        Destroy(gameObject);
+    }
     protected virtual void MoneyDrop()
     {
 
