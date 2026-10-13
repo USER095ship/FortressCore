@@ -131,7 +131,8 @@ public class GameManager : MonoBehaviour
     private void ExitNight(int day, TimeManager.NightEndReason reason)
     {
         enemyGenerator.SetActive(false);
-
+        EnemyDestroy();
+        AllyDestroy();
     }
 
     // ===== 外部から呼ぶAPI =====
@@ -195,4 +196,39 @@ public class GameManager : MonoBehaviour
 
         SceneManager.LoadScene(GameClearScene);
     }
+
+    //  ===== 内部処理 =====
+
+    /// <summary>
+    /// 敵を全て消す処理です。
+    /// </summary>
+    private void EnemyDestroy()
+    {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        foreach(GameObject enemy in enemies)
+        {
+            if(enemy.TryGetComponent<Health>(out var health))
+            {
+                health.DestroyMob();
+            }
+        }
+    }
+
+    /// <summary>
+    /// 味方を全て消す処理です。
+    /// </summary>
+    private void AllyDestroy()
+    {
+        GameObject[] allies = GameObject.FindGameObjectsWithTag("Ally");
+
+        foreach(GameObject ally in allies)
+        {
+            if(ally.TryGetComponent<Health>(out var health))
+            {
+                health.DestroyMob();
+            }
+        }
+    }
+
 }

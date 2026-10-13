@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// ショップ内の1商品の「今の在庫」を保持します
@@ -43,6 +44,14 @@ public class ShopManager : MonoBehaviour
     private void Start()
     {
         shopPanel.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if(Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            Close();
+        }
     }
 
     public void Open()
