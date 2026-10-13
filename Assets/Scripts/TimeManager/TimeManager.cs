@@ -126,7 +126,7 @@ public class TimeManager : MonoBehaviour
             // 夜明け到達 = 時間切れ
             if(hours == dawnHour)
             {
-                // EndNight(NightEndReason.TimeUp);
+                EndNight(NightEndReason.TimeUp);
                 break;
             }
         }
@@ -181,6 +181,7 @@ public class TimeManager : MonoBehaviour
         minutes = 0;
         tempSecond = 0f;
         hours = dayHour;                                                // 昼は時計停止
+        Debug.Log($"夜を終了します。終了理由:[{reason}]");
 
         PlaySky(DawnSequence());
         if(OnDayStarted != null)
@@ -199,6 +200,7 @@ public class TimeManager : MonoBehaviour
         // 60分になったら1時間経過させ、分を0にする
         if (value >= 60)
         {
+            Debug.Log($"現在時間:{Hours}です");
             Hours++;
             minutes = 0;
         }

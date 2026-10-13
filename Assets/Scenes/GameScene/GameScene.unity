@@ -1087,7 +1087,7 @@ MonoBehaviour:
   nightStartHour: 18
   dawnHour: 6
   transitionSeconds: 5
-  timeSpeed: 4.2
+  timeSpeed: 12
 --- !u!4 &1259738916
 Transform:
   m_ObjectHideFlags: 0
