@@ -253,7 +253,7 @@ MonoBehaviour:
     m_Bits: 576
   boxHalfExtents: {x: 1, y: 1, z: 0.5}
   attackRangeOffset: 2
-  damage: 20
+  damage: 25
   attackInterval: 1
 --- !u!195 &5484015836135878118
 NavMeshAgent:
@@ -342,7 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89434c350079a2d43a0a7ef4b8ede6fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoldierHealth
-  maxHP: 100
+  maxHP: 200
   hpBar: {fileID: 8677213725970616784}
   currentHP: 0
   bounty: 50
