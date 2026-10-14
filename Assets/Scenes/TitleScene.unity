@@ -205,7 +205,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5b6da7bcb7ae7c45849a80862f12db4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  timeManager: {fileID: 0}
+  shopManager: {fileID: 0}
+  deckManager: {fileID: 0}
+  shopButton: {fileID: 0}
+  startButton: {fileID: 0}
+  dropPlace: {fileID: 0}
+  enemyGenerator: {fileID: 0}
   currentState: 0
+  startDrawCount: 5
 --- !u!4 &310861788
 Transform:
   m_ObjectHideFlags: 0
@@ -309,13 +317,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0049240473, y: -0.9699594, z: 0.23983097, w: 0.040443562}
+  m_LocalRotation: {x: 0.0036465337, y: -0.961916, z: 0.27029178, w: 0.04057869}
   m_LocalPosition: {x: 2.9368827, y: 27.00523, z: 57.62773}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 27.752, y: -175.067, z: 0.638}
+  m_LocalEulerAnglesHint: {x: 31.352, y: -174.888, z: 1.001}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1542,6 +1550,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32cb493ed4b5ecb41a12a05387169626, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropPlace
+  buildingSpacing: 1.5
+  buildingLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1001 &1674561468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2028,8 +2040,7 @@ MonoBehaviour:
   moneyText: {fileID: 1056694366}
   itemUIPrefab: {fileID: 2639911039111532786, guid: d67b028d10ea22b48a749f81d2acdeba, type: 3}
   container: {fileID: 1118502080837721821}
-  purchasedParent: {fileID: 4605369452532965844}
-  handLayout: {fileID: 2611280527706421857}
+  deckManager: {fileID: 0}
   items:
   - {fileID: 11400000, guid: e10dc56b6b6f27c43b0e01873d28f9e1, type: 2}
   - {fileID: 11400000, guid: 5d7ea2b4cb978924da40883dbc02eea0, type: 2}
@@ -2327,22 +2338,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
---- !u!114 &2611280527706421857 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2231385901520044963, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
-  m_PrefabInstance: {fileID: 2048464361298884431}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5a8acc10f9c76347840c3f7deaf66da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HandLayout
---- !u!224 &4605369452532965844 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7147931930078931035, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
-  m_PrefabInstance: {fileID: 2048464361298884431}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5221291426209342138 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3140091464040604401, guid: 56ce6ec7e1411994e921b35546f553e1, type: 3}
