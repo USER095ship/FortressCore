@@ -722,7 +722,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: -150, y: 170}
-  m_SizeDelta: {x: 1000, y: 250}
+  m_SizeDelta: {x: 1500, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7815011636596804304
 CanvasRenderer:
@@ -1194,6 +1194,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FireballCard
       objectReference: {fileID: 0}
+    - target: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3810584929933544502, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1295,6 +1299,10 @@ PrefabInstance:
     - target: {fileID: 2832728148559567569, guid: 6b5097cbc12bc7c4fa68bc5da780cf83, type: 3}
       propertyPath: m_Name
       value: HealCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 2832728148559567569, guid: 6b5097cbc12bc7c4fa68bc5da780cf83, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3810584929933544502, guid: 6b5097cbc12bc7c4fa68bc5da780cf83, type: 3}
       propertyPath: m_Pivot.x
@@ -1405,6 +1413,10 @@ PrefabInstance:
     - target: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
       propertyPath: m_Name
       value: CharacterCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3810584929933544502, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
       propertyPath: m_Pivot.x
@@ -1587,6 +1599,10 @@ PrefabInstance:
     - target: {fileID: 3109319871397581573, guid: d6155f61c3e5afe43bbb9fa268efd334, type: 3}
       propertyPath: m_Name
       value: TowerCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109319871397581573, guid: d6155f61c3e5afe43bbb9fa268efd334, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

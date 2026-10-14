@@ -73,7 +73,7 @@ public class TimeManager : MonoBehaviour
     public int Minutes
     { get { return minutes; } set { minutes = value; OnMinutesChange(value); } }
 
-    private int hours = 5;
+    private int hours;
     /// <summary>
     /// 時が変わるたびにOnHoursChangeを呼び出す処理です。
     /// </summary>
@@ -86,9 +86,33 @@ public class TimeManager : MonoBehaviour
     { get { return days; } set { days = value; } }
 
     private float tempSecond;
+    private Texture2D currentSky;
+    private Coroutine skyRoutine;
+
+    private void Start()
+    {
+        // 昼の状態で開始
+        hours = dayHour;
+        minutes = 0;
+        currentSky = skyboxDay;
+
+        var sky = RenderSettings.skybox;
+        sky.SetTexture("_Texture1", skyboxDay);
+        sky.SetTexture("_Texture2", skyboxDay);
+        sky.SetFloat("_Blend", 0);
+        globalLight.color = graddientSunriseToDay.Evaluate(1f);
+        RenderSettings.fogColor = globalLight.color;
+
+        if(OnDayStarted != null)
+        {
+            OnDayStarted.Invoke(days);
+        }
+    }
 
     public void Update()
     {
+        // 昼は時計を止める(時間制限なし)
+        if (CurrentPhase != Phase.Night) return;
         // tempSecondに経過時間*timeSpeedを保管します
         tempSecond += Time.deltaTime * timeSpeed;
 
@@ -98,6 +122,71 @@ public class TimeManager : MonoBehaviour
         {
             Minutes += 1;
             tempSecond -= 1f;
+
+            // 夜明け到達 = 時間切れ
+            if(hours == dawnHour)
+            {
+                EndNight(NightEndReason.TimeUp);
+                break;
+            }
+        }
+    }
+
+    // ===== 外部から呼ぶAPI =====
+
+    /// <summary>
+    /// 昼→夜へと遷移する処理です。
+    /// </summary>
+    public void StartNight()
+    {
+        if (CurrentPhase != Phase.Day) return;
+
+        CurrentPhase = Phase.Night;
+        minutes = 0;
+        tempSecond = 0f;
+        hours = nightStartHour;                                         // イベントを飛ばして直接セット(空は下で切り替える)
+
+        PlaySky(Transition(skyboxDay, skyboxSunset, graddientDayToSunset, transitionSeconds, false));
+        if(OnNightStarted != null)
+        {
+            OnNightStarted.Invoke(days);
+        }
+    }
+
+    /// <summary>
+    /// 夜から即座に夜明けにする処理です。時間経過以外で夜が明けるときに呼び出してください(テストだとタワー破壊)
+    /// </summary>
+    public void NotifyTowerDestroyed()
+    {
+        if (CurrentPhase != Phase.Night) return;
+        EndNight(NightEndReason.TowerDestroyed);
+    }
+
+    // ===== 内部処理 =====
+    
+    /// <summary>
+    /// 夜を終える処理です
+    /// </summary>
+    private void EndNight(NightEndReason reason)
+    {
+        CurrentPhase = Phase.Day;
+
+        // 先に夜の終了を通知(モンスター消去・報酬処理など)
+        if(OnNightEnded != null)
+        {
+            OnNightEnded.Invoke(days, reason);
+        }
+
+        days++;
+        minutes = 0;
+        tempSecond = 0f;
+        hours = dayHour;                                                // 昼は時計停止
+        Debug.Log($"夜を終了します。終了理由:[{reason}]");
+
+        PlaySky(DawnSequence());
+        if(OnDayStarted != null)
+        {
+            OnDayStarted.Invoke(days);
         }
     }
 
@@ -111,6 +200,7 @@ public class TimeManager : MonoBehaviour
         // 60分になったら1時間経過させ、分を0にする
         if (value >= 60)
         {
+            Debug.Log($"現在時間:{Hours}です");
             Hours++;
             minutes = 0;
         }
@@ -118,7 +208,6 @@ public class TimeManager : MonoBehaviour
         if (Hours >= 24)
         {
             Hours = 0;
-            Days++;
         }
     }
 
@@ -127,53 +216,71 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     private void OnHoursChange(int value)
     {
-        // 6,8,18,22の時間帯でゆっくりと空の見た目と光の色を変える処理です。
-        if (value == 6)
+        if(value == 22)
         {
-            StartCoroutine(LerpSkybox(skyboxNight, skyboxSunrise, 10f));
-            StartCoroutine(LerpLight(graddientNightToSunrise, 10f));
-        }
-        else if (value == 8)
-        {
-            StartCoroutine(LerpSkybox(skyboxSunrise, skyboxDay, 10f));
-            StartCoroutine(LerpLight(graddientSunriseToDay, 10f));
-        }
-        else if (value == 18)
-        {
-            StartCoroutine(LerpSkybox(skyboxDay, skyboxSunset, 10f));
-            StartCoroutine(LerpLight(graddientDayToSunset, 10f));
-        }
-        else if (value == 22)
-        {
-            StartCoroutine(LerpSkybox(skyboxSunset, skyboxNight, 10f));
-            StartCoroutine(LerpLight(graddientSunsetToNight, 10f));
+            PlaySky(Transition(skyboxSunset, skyboxNight, graddientSunsetToNight, 10f, true));
         }
     }
 
-    // "time" is measured in game seconds, so the sky transition speeds up / slows down with timeSpeed
-    // 空の見た目を滑らかに切り替えるコルーチンです。
-    private IEnumerator LerpSkybox(Texture2D a, Texture2D b, float time)
+    // ===== 空・ライトの切り替え =====
+
+    /// <summary>
+    /// 空を切り替える処理です。
+    /// </summary>
+    private void PlaySky(IEnumerator routine)
     {
-        RenderSettings.skybox.SetTexture("_Texture1", a);
-        RenderSettings.skybox.SetTexture("_Texture2", b);
-        RenderSettings.skybox.SetFloat("_Blend", 0);
-        // 2枚の画像を少しずつ混ぜ合わせながら、片方からもう片方へクロスフェードさせます
-        for (float i = 0; i < time; i += Time.deltaTime * timeSpeed)
-        {
-            RenderSettings.skybox.SetFloat("_Blend", i / time);
-            yield return null;
-        }
-        RenderSettings.skybox.SetTexture("_Texture1", b);
+        // 前の遷移が残っていたら止める(スカイボックスの取り合い防止)
+        if (skyRoutine != null) StopCoroutine(skyRoutine);
+        skyRoutine = StartCoroutine(routine);
     }
 
-    // 光の色を滑らかに切り替えるコルーチンです。
-    private IEnumerator LerpLight(Gradient lightGradient, float time)
+    /// <summary>
+    /// 昼の空へと切り替える処理です
+    /// </summary>
+    private IEnumerator DawnSequence()
     {
-        for (float i = 0; i < time; i += Time.deltaTime * timeSpeed)
+        yield return Transition(currentSky, skyboxSunrise, graddientNightToSunrise, transitionSeconds, false);
+        yield return Transition(skyboxSunrise, skyboxDay, graddientSunriseToDay, transitionSeconds, false);
+    }
+
+    /// <summary>
+    /// 空の切り替えと光源の切り替えを滑らかに行う処理です。
+    /// </summary> 
+    /// <param name="scaleBySpeed">true:ゲーム内時間(timeSpeedに連動) / false:実時間で進む</param>
+    private IEnumerator Transition(Texture2D a, Texture2D b, Gradient gradient, float time, bool scaleBySpeed)
+    {
+        var sky = RenderSettings.skybox;
+        sky.SetTexture("_Texture1", a);
+        sky.SetTexture("_Texture2", b);
+        sky.SetFloat("_Blend", 0);
+
+        float i = 0f;
+        while(i < time)
         {
-            globalLight.color = lightGradient.Evaluate(i / time);
+            float multiplier;
+            if (scaleBySpeed)
+            {
+                multiplier = timeSpeed;
+            }
+            else
+            {
+                multiplier = 1f;
+            }
+
+            i += Time.deltaTime * multiplier;
+
+            float t = i / time;
+            sky.SetFloat("_Blend", t);
+            globalLight.color = gradient.Evaluate(t);
             RenderSettings.fogColor = globalLight.color;
+
             yield return null;
         }
+
+        sky.SetTexture("_Texture1", b);
+        sky.SetFloat("_Blend", 0);
+        globalLight.color = gradient.Evaluate(1f);
+        RenderSettings.fogColor = globalLight.color;
+        currentSky = b;
     }
 }

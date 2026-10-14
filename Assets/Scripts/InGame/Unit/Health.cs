@@ -13,6 +13,8 @@ public class Health : MonoBehaviour
 
     protected Wallet wallet;
 
+    protected DeckManager deckManager;
+
     //åªç›ëÃóÕ
     public int currentHP;
 
@@ -27,6 +29,10 @@ public class Health : MonoBehaviour
         if(wallet == null)
         {
             wallet = FindFirstObjectByType<Wallet>();
+        }
+        if(deckManager == null)
+        {
+            deckManager = FindFirstObjectByType<DeckManager>();
         }
     }
 

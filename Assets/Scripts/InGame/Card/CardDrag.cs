@@ -18,27 +18,29 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     [Header("カード種別")]
     public CardType cardType = CardType.Building;
 
-    public Transform cardParent;            // ドロップ先
-    private Transform originalParent;       // このカードの元の親
-    private Vector3 originalPosition;       // このカードの元の位置
-    private bool isDropped;                 // ドロップ成功フラグ
+    public Transform cardParent;                        // ドロップ先
+    private Transform originalParent;                   // このカードの元の親
+    private Vector3 originalPosition;                   // このカードの元の位置
+    private bool isDropped;                             // ドロップ成功フラグ
     private CanvasGroup canvasGroup;
-    private bool isCardPlayed;              // カードを使っているかのフラグ
 
     [Header("参照（未設定ならタグから自動取得）")]
     public Transform playerCanvas;
     public Transform zoomPoint;
 
     [Header("ズーム演出設定")]
-    public float zoomScale = 1.5f;          // 拡大率
-    public float zoomMoveTime = 0.3f;       // 中央へ移動する時間
-    public float zoomHoldTime = 0.5f;       // 中央で止めておく時間
+    public float zoomScale = 1.5f;                      // 拡大率
+    public float zoomMoveTime = 0.3f;                   // 中央へ移動する時間
+    public float zoomHoldTime = 0.5f;                   // 中央で止めておく時間
 
-    [Header("魔法カード専用設定")]
-    public GameObject magicEffectPrefab; // ICardEffectを実装したコンポーネント付きのPrefab
+    [Header("発動効果")]
+    public GameObject magicEffectPrefab;                // ICardEffectを実装したコンポーネント付きのPrefab
 
+    private bool isPlayingnow = false;
     private Vector3 originalScale;
-    // private Quaternion originalRotation;
+
+    public bool IsDragging { get; private set; }        // 今ドラッグ中か
+    public bool IsConsumed { get; private set; }        // 発動に使われたか
 
     void Awake()
     {
@@ -78,6 +80,10 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (isPlayingnow) return;
+
+        IsDragging = true;
+
         originalPosition = transform.position;                  // 今の位置を元の位置にする
         originalParent = transform.parent;                      // 今の親を元の親にする
         isDropped = false;
@@ -98,6 +104,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     public void OnDrag(PointerEventData eventData)
     {
+        if (isPlayingnow) return;
         transform.position = eventData.position;                // 今のマウスの位置をカードの位置にする
     }
 
@@ -106,18 +113,18 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     public void OnEndDrag(PointerEventData eventData)
     {
-        canvasGroup.blocksRaycasts = true;                      // 当たり判定を入れる
-
-        Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
+        IsDragging = false;
 
         if (isDropped)
         {
+            Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
             Vector2 dropScreenPosition = eventData.position;
             StartCoroutine(PlayMagicEffect(dropScreenPosition));
         }
 
         else
         {
+            canvasGroup.blocksRaycasts = true;                      // 当たり判定を入れる
             ReturnToOriginalPosition();
         }
     }
@@ -179,6 +186,9 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     private IEnumerator PlayMagicEffect(Vector2 dropScreenPosition)
     {
+        isPlayingnow = true;
+        IsConsumed = true;
+
         Debug.Log($"[CardDrag] PlayMagicEffect開始 cardParent={cardParent.name}, position={cardParent.position}");
         // 最初にズームして見せる
         yield return StartCoroutine(MoveAndScale(transform.position, zoomPoint.position, transform.localScale,
@@ -216,6 +226,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             else
             {
                 Debug.LogWarning("[CardDrag] effect が MonoBehaviour を継承していません");
+                if (field != null) field.ReleaseReservation(dropWorldPos);
                 if (effectObj != null)
                 {
                     Destroy(effectObj);
@@ -229,12 +240,15 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             {
                 Debug.LogWarning($"[CardDrag]{magicEffectPrefab.name} に ICardEffect を実装したコンポーネントがありません");
             }
+            if (field != null) field.ReleaseReservation(dropWorldPos);
             if (effectObj != null)
             {
                 Destroy(effectObj);
             }
             Destroy(cardObj);
         }
+
+        isPlayingnow = false;
         gameObject.SetActive(false);
     }
 
@@ -246,7 +260,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         Ray ray = Camera.main.ScreenPointToRay(screenPos);
         Plane fieldPlane = new Plane(field.up, field.position);
 
-        if(fieldPlane.Raycast(ray, out float enter))
+        if (fieldPlane.Raycast(ray, out float enter))
         {
             return ray.GetPoint(enter);
         }
@@ -263,6 +277,10 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     {
         // 魔法の効果を発動する
         yield return effect.Activate(caster, field, targetPosition);
+
+        yield return null;
+        if(field != null) field.ReleaseReservation(targetPosition);
+
 
         // 発動後にエフェクトとカードを破棄する
         if (effectObj != null)

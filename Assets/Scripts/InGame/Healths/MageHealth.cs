@@ -6,9 +6,14 @@ public class MageHealth : Health
     [SerializeField]
     private int bounty = 150;
 
+    // 倒れたときにドローするカード枚数
+    [SerializeField]
+    private int dropCard = 1;
+
     protected override void MoneyDrop()
     {
         wallet.AddMoney(bounty);
+        deckManager.DrawCards(dropCard);
 
         Debug.Log($"プレイヤーは{bounty}ゴールド手に入れた！");
     }
