@@ -21,8 +21,9 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private Wallet moneyText;
     [SerializeField] private ShopItemUI itemUIPrefab;
     [SerializeField] private Transform container;           // 商品UIの親
-    [SerializeField] private Transform purchasedParent;     // 購入した見本品を置く親
-    [SerializeField] private HandLayout handLayout;         // 購入したカードを並び変える用
+    // [SerializeField] private Transform purchasedParent;     // 購入した見本品を置く親
+    // [SerializeField] private HandLayout handLayout;         // 購入したカードを並び変える用
+    [SerializeField] private DeckManager deckManager;       // 購入したカードをデッキに入れるため
 
     [Header("商品リスト")]
     [SerializeField] private List<ShopItemData> items = new List<ShopItemData>();
@@ -145,7 +146,7 @@ public class ShopManager : MonoBehaviour
 
         entry.stock--;
         SpawnPurchasedItem(entry.data);
-        handLayout.ArrangeCards();
+        // handLayout.ArrangeCards();
 
         Debug.Log(entry.data.itemName + " を購入しました");
         if(OnItemPurchased != null)
@@ -166,13 +167,14 @@ public class ShopManager : MonoBehaviour
             return;
         }
         
-        if(purchasedParent == null)
+        if(deckManager == null)
         {
-            Debug.LogWarning("PurchasedParent が設定されていません");
+            Debug.LogWarning("deckManager が設定されていません");
             return;
         }
 
-        Instantiate(data.itemPrefab, purchasedParent);
+        deckManager.AddCard(data.itemPrefab, 1);
+        // Instantiate(data.itemPrefab, purchasedParent);
     }
 
     /// <summary>

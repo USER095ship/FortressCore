@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [Header("参照")]
     [SerializeField] private TimeManager timeManager;
     [SerializeField] private ShopManager shopManager;
+    [SerializeField] private DeckManager deckManager;
 
     [Header("表示設定")]
     [SerializeField] private GameObject shopButton;
@@ -26,6 +27,9 @@ public class GameManager : MonoBehaviour
 
     [Header("状態")]
     [SerializeField] private GameState currentState = GameState.Playing;
+
+    [Header("ラウンド開始設定")]
+    [SerializeField] private int startDrawCount = 5;
     public GameState CurrentState => currentState;
 
     public bool IsDay => timeManager != null && timeManager.CurrentPhase == TimeManager.Phase.Day;
@@ -110,6 +114,7 @@ public class GameManager : MonoBehaviour
         // shopResetButton.SetActive(true);
         startButton.SetActive(true);
         dropPlace.SetActive(false);
+        deckManager.ResetDeck();
     }
 
     /// <summary>
@@ -121,6 +126,7 @@ public class GameManager : MonoBehaviour
         // shopResetButton.SetActive(false);
         startButton.SetActive(false);
         dropPlace.SetActive(true);
+        deckManager.StartRound(startDrawCount);
 
         enemyGenerator.SetActive(true);
     }
@@ -130,6 +136,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void ExitNight(int day, TimeManager.NightEndReason reason)
     {
+        deckManager.ReturnHandToDeck();
         enemyGenerator.SetActive(false);
         EnemyDestroy();
         AllyDestroy();
