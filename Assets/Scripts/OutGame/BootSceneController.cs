@@ -1,6 +1,6 @@
 public class BootScenenController : BaseSceneController
 {
-    private void Update()
+    protected override void Update()
     {
         OnClickedNextScene();
     }

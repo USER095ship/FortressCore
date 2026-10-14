@@ -411,7 +411,7 @@ MonoBehaviour:
     m_Bits: 1152
   boxHalfExtents: {x: 1, y: 1, z: 8}
   attackRangeOffset: 10
-  damage: 20
+  damage: 50
   attackInterval: 1
   projectilePrefab: {fileID: 3169157694304184351, guid: 10473066de24a6c4c876b334a3811b77, type: 3}
 --- !u!1001 &5213425179953980656

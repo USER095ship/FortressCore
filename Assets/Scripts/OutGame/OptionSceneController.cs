@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class OptionSceneController : MonoBehaviour
 {
+
     public void OnClickedTitle()
     {
         SceneManager.LoadScene("TitleScene",LoadSceneMode.Single);
