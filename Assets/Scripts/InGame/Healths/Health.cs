@@ -70,6 +70,23 @@ public class Health : MonoBehaviour
             DestroyMob();
         }
     }
+
+    /// <summary>
+    /// 体力を回復する処理です
+    /// </summary>
+    public void Heal(int power)
+    {
+        currentHP += power;              // health 内の変数 currentHP(現在体力) に healPower を足す(回復する)
+        if (currentHP > maxHP)         // もし maxHP(最大体力) を越した場合は maxHP と同じ体力にします
+        {
+            currentHP = maxHP;
+            Debug.Log("最大HPを越しての回復になりました");
+        }
+        UpdateHPBar();
+        Debug.Log($"[HealEffect]{name} HP : {currentHP}");
+
+    }
+
     /// <summary>
     /// HPゲージを更新する
     /// </summary>

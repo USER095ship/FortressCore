@@ -60,14 +60,15 @@ public class HealEffect : MonoBehaviour, ICardEffect
             Health health = collider.GetComponent<Health>();     // Health‚ª‚Â‚¢‚Ä‚¢‚é•¨‚ğ’T‚·
             if (health != null)
             {
-                health.currentHP += healPower;              // health “à‚Ì•Ï” currentHP(Œ»İ‘Ì—Í) ‚É healPower ‚ğ‘«‚·(‰ñ•œ‚·‚é)
-                if(health.currentHP > health.maxHP)         // ‚à‚µ maxHP(Å‘å‘Ì—Í) ‚ğ‰z‚µ‚½ê‡‚Í maxHP ‚Æ“¯‚¶‘Ì—Í‚É‚µ‚Ü‚·
-                {
-                    health.currentHP = health.maxHP;
-                    Debug.Log("Å‘åHP‚ğ‰z‚µ‚Ä‚Ì‰ñ•œ‚É‚È‚è‚Ü‚µ‚½");
-                }
-                health.UpdateHPBar();
-                Debug.Log($"[HealEffect]{health.name} HP : {health.currentHP}");
+                health.Heal(healPower);
+                //health.currentHP += healPower;              // health “à‚Ì•Ï” currentHP(Œ»İ‘Ì—Í) ‚É healPower ‚ğ‘«‚·(‰ñ•œ‚·‚é)
+                //if(health.currentHP > health.maxHP)         // ‚à‚µ maxHP(Å‘å‘Ì—Í) ‚ğ‰z‚µ‚½ê‡‚Í maxHP ‚Æ“¯‚¶‘Ì—Í‚É‚µ‚Ü‚·
+                //{
+                //    health.currentHP = health.maxHP;
+                //    Debug.Log("Å‘åHP‚ğ‰z‚µ‚Ä‚Ì‰ñ•œ‚É‚È‚è‚Ü‚µ‚½");
+                //}
+                //health.UpdateHPBar();
+                //Debug.Log($"[HealEffect]{health.name} HP : {health.currentHP}");
             }
         }
 
