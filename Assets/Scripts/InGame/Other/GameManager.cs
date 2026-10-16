@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
 
     [Header("表示設定")]
     [SerializeField] private GameObject shopButton;
-    // [SerializeField] private GameObject shopResetButton;
+    [SerializeField] private GameObject deckButton;
     [SerializeField] private GameObject startButton;
     [SerializeField] private GameObject dropPlace;
     [SerializeField] private GameObject enemyGenerator;
@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour
         // デバッグ用？
         shopManager.ResetShop();
         shopButton.SetActive(true);
-        // shopResetButton.SetActive(true);
+        deckButton.SetActive(true);
         startButton.SetActive(true);
         dropPlace.SetActive(false);
         enemyGenerator.SetActive(false);
@@ -111,8 +111,8 @@ public class GameManager : MonoBehaviour
     {
         shopManager.ResetShop();
         shopButton.SetActive(true);
-        // shopResetButton.SetActive(true);
         startButton.SetActive(true);
+        deckButton.SetActive(true);
         dropPlace.SetActive(false);
         deckManager.ResetDeck();
     }
@@ -123,7 +123,7 @@ public class GameManager : MonoBehaviour
     private void EnterNight(int day)
     {
         shopButton.SetActive(false);
-        // shopResetButton.SetActive(false);
+        deckButton.SetActive(false);
         startButton.SetActive(false);
         dropPlace.SetActive(true);
         deckManager.StartRound(startDrawCount);
