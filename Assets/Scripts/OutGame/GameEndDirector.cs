@@ -1,0 +1,207 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>
+/// LoL風のタワー破壊演出を管理するクラス。
+/// 1. エネルギーチャージ開始 + カメラが破壊されるタワーへ移動
+/// 2. カメラ移動後、数秒チャージを続けてから爆発
+/// 3. 爆発が終わる前に背景が半透明の黒になり、タワー真上にリザルト画像とタイトルボタンを表示
+///
+/// タワーのHPが0になった時に GameEndDirector.Instance.Play(倒れたタワー) を呼ぶ。
+/// </summary>
+public class GameEndDirector : MonoBehaviour
+{
+    public static GameEndDirector Instance { get; private set; }
+
+    [System.Serializable]
+    public class TowerEffects
+    {
+        public Transform tower;                 // タワー本体
+        public Transform focusPoint;            // カメラが中心に捉える位置(タワー上部の水晶など。未設定ならtower)
+        public ParticleSystem chargeEffects;         // エネルギーがたまる演出
+        public ParticleSystem explosionEffects;      // 爆発演出
+        public GameObject[] hideOnExplode;      // 爆発時に消すオブジェクト(タワーモデル、水晶など)
+    }
+
+    [Header("Towers")]
+    [SerializeField] private TowerEffects playerTower;   // 自分側(青)
+    [SerializeField] private TowerEffects enemyTower;    // 敵側(赤)
+
+    [Header("Camera")]
+    [SerializeField] private Camera mainCamera;
+    [SerializeField] private float cameraMoveDuration = 2.0f;
+    [SerializeField] private float focusDistance = 14f;     // タワーからの距離
+    [SerializeField] private AnimationCurve cameraEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+    [Header("Timing (秒)")]
+    [SerializeField] private float chargeAfterCameraDuration = 3.0f;  // カメラ移動後のチャージ継続時間
+    [SerializeField] private float explosionDuration = 3.0f;          // 爆発演出の長さ
+    [SerializeField] private float fadeStartDelayAfterExplosion = 0.8f; // 爆発開始から暗転開始までの遅延(explosionDurationより短くする)
+    [SerializeField] private float fadeDuration = 2.0f;
+
+    [Header("UI")]
+    [SerializeField] private CanvasGroup fadeOverlay;       // 全画面の黒Image + CanvasGroup(最初はalpha 0)
+    [SerializeField, Range(0f, 1f)] private float fadeMaxAlpha = 0.65f;
+    [SerializeField] private RectTransform resultPanel;     // 画像とボタンの親(最初は非アクティブ)
+    [SerializeField] private GameObject gameClearImage;
+    [SerializeField] private GameObject gameOverImage;
+    [SerializeField] private Button titleButton;
+    [SerializeField] private string titleSceneName = "TitleScene";
+    [SerializeField] private float resultPanelHeightOffset = 3f; // タワー上端からどれだけ上に出すか(ワールド単位)
+
+    [Header("Camera Shake (爆発時)")]
+    [SerializeField] private float shakeDuration = 0.6f;
+    [SerializeField] private float shakeMagnitude = 0.4f;
+
+    private bool isPlaying;
+
+    private void Awake()
+    {
+        Instance = this;
+        if (mainCamera == null) mainCamera = Camera.main;
+
+        if (fadeOverlay != null)
+        {
+            fadeOverlay.alpha = 0f;
+            fadeOverlay.blocksRaycasts = false;
+            fadeOverlay.interactable = false;
+        }
+        if (resultPanel != null) resultPanel.gameObject.SetActive(false);
+        if (titleButton != null) titleButton.onClick.AddListener(OnTitleButton);
+
+        // タイムスケール0でも演出を動かせるようにする
+        SetUnscaled(playerTower);
+        SetUnscaled(enemyTower);
+    }
+
+    private void SetUnscaled(TowerEffects tower_)
+    {
+        if (tower_ == null) return;
+        if (tower_.chargeEffects != null) { var main = tower_.chargeEffects.main; main.useUnscaledTime = true; }
+        if (tower_.explosionEffects != null) { var main = tower_.explosionEffects.main; main.useUnscaledTime = true; }
+    }
+
+    /// <summary>HPが0になったタワーを渡して呼ぶ。</summary>
+    public void Play(Transform destroyedTower)
+    {
+        if (isPlaying) return;
+        isPlaying = true;
+
+        bool playerLost = destroyedTower == playerTower.tower;
+        TowerEffects target = playerLost ? playerTower : enemyTower;
+        StartCoroutine(Sequence(target, playerLost));
+    }
+
+    private IEnumerator Sequence(TowerEffects target, bool playerLost)
+    {
+        // 他のゲームロジックを止める
+        Time.timeScale = 0f;
+
+        // --- 1. チャージ開始 + カメラ移動を同時に ---
+        if (target.chargeEffects != null) target.chargeEffects.Play();
+        yield return MoveCameraTo(target);
+
+        // --- 2. カメラ移動後、数秒チャージ継続 → 爆発 ---
+        yield return new WaitForSecondsRealtime(chargeAfterCameraDuration);
+
+        if (target.chargeEffects != null) target.chargeEffects.Stop();
+        if (target.explosionEffects != null) target.explosionEffects.Play();
+        if (target.hideOnExplode != null)
+            foreach (var go in target.hideOnExplode) if (go != null) go.SetActive(false);
+
+        StartCoroutine(Shake());
+
+        // --- 3. 爆発が終わりきる前に暗転 + リザルト表示 ---
+        float delay = Mathf.Min(fadeStartDelayAfterExplosion, explosionDuration - 0.1f);
+        yield return new WaitForSecondsRealtime(Mathf.Max(0f, delay));
+
+        yield return FadeBackground();
+        ShowResult(target, playerLost);
+    }
+
+    private IEnumerator MoveCameraTo(TowerEffects target)
+    {
+        Transform focus = target.focusPoint != null ? target.focusPoint : target.tower;
+        Transform cam = mainCamera.transform;
+
+        Vector3 startPos = cam.position;
+        // 現在のカメラの向きを保ったまま、タワーが画面中央に来る位置へ
+        Vector3 endPos = focus.position - cam.forward * focusDistance;
+
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.unscaledDeltaTime / cameraMoveDuration;
+            cam.position = Vector3.LerpUnclamped(startPos, endPos, cameraEase.Evaluate(Mathf.Clamp01(t)));
+            yield return null;
+        }
+        cam.position = endPos;
+    }
+
+    private IEnumerator Shake()
+    {
+        Transform cam = mainCamera.transform;
+        Vector3 basePos = cam.position;
+        float elapsed = 0f;
+        while (elapsed < shakeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float damper = 1f - elapsed / shakeDuration;
+            cam.position = basePos + Random.insideUnitSphere * shakeMagnitude * damper;
+            yield return null;
+        }
+        cam.position = basePos;
+    }
+
+    private IEnumerator FadeBackground()
+    {
+        if (fadeOverlay == null) yield break;
+
+        fadeOverlay.blocksRaycasts = true;   // ShopやStartボタンを押せなくする
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.unscaledDeltaTime / fadeDuration;
+            fadeOverlay.alpha = Mathf.Lerp(0f, fadeMaxAlpha, t);
+            yield return null;
+        }
+        fadeOverlay.alpha = fadeMaxAlpha;
+    }
+
+    private void ShowResult(TowerEffects target, bool playerLost)
+    {
+        if (gameClearImage != null) gameClearImage.SetActive(!playerLost);
+        if (gameOverImage != null) gameOverImage.SetActive(playerLost);
+
+        // タワーの真上のスクリーン座標にパネルを配置(カメラは停止済みなので1回でOK)
+        Transform focus = target.focusPoint != null ? target.focusPoint : target.tower;
+        Vector3 worldPos = focus.position + Vector3.up * resultPanelHeightOffset;
+        Vector3 screenPos = mainCamera.WorldToScreenPoint(worldPos);
+        resultPanel.position = screenPos;   // Screen Space - Overlay 想定
+
+        resultPanel.gameObject.SetActive(true);
+        StartCoroutine(PopIn(resultPanel));
+    }
+
+    private IEnumerator PopIn(RectTransform rt)
+    {
+        float t = 0f;
+        const float dur = 0.35f;
+        while (t < 1f)
+        {
+            t += Time.unscaledDeltaTime / dur;
+            float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
+            rt.localScale = Vector3.one * s;
+            yield return null;
+        }
+        rt.localScale = Vector3.one;
+    }
+
+    private void OnTitleButton()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(titleSceneName);
+    }
+}
