@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -5618704004209562004}
   - component: {fileID: -5919706065155823667}
   m_Layer: 5
-  m_Name: CharacterCard
+  m_Name: SoldierCard
   m_TagString: Magic
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

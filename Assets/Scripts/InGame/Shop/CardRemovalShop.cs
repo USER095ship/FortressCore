@@ -129,6 +129,7 @@ public class CardRemovalShop : MonoBehaviour
 
         Debug.Log(removedName + " ‚ð‰ñŽû‚µ‚Ü‚µ‚½");
         removedCount++;
+        UpdateTexts();
     }
 
     /// <summary>
