@@ -35,7 +35,7 @@ public class GameEndDirector : MonoBehaviour
     [SerializeField] private float focusDistance = 14f;     // タワーからの距離
     [SerializeField] private AnimationCurve cameraEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-    [Header("Timing (秒)")]
+    [Header("Timing")]
     [SerializeField] private float chargeAfterCameraDuration = 3.0f;  // カメラ移動後のチャージ継続時間
     [SerializeField] private float explosionDuration = 3.0f;          // 爆発演出の長さ
     [SerializeField] private float fadeStartDelayAfterExplosion = 0.8f; // 爆発開始から暗転開始までの遅延(explosionDurationより短くする)
@@ -79,12 +79,19 @@ public class GameEndDirector : MonoBehaviour
     private void SetUnscaled(TowerEffects tower_)
     {
         if (tower_ == null) return;
-        if (tower_.chargeEffects != null) { var main = tower_.chargeEffects.main; main.useUnscaledTime = true; }
-        if (tower_.explosionEffects != null) { var main = tower_.explosionEffects.main; main.useUnscaledTime = true; }
+        
+        if (tower_.chargeEffects != null) { 
+            var main = tower_.chargeEffects.main;
+            main.useUnscaledTime = true;
+        }
+        if (tower_.explosionEffects != null) {
+            var main = tower_.explosionEffects.main; 
+            main.useUnscaledTime = true; 
+        }
     }
 
     /// <summary>HPが0になったタワーを渡して呼ぶ。</summary>
-    public void Play(Transform destroyedTower)
+    public void PlayStart(Transform destroyedTower)
     {
         if (isPlaying) return;
         isPlaying = true;
@@ -124,20 +131,20 @@ public class GameEndDirector : MonoBehaviour
     private IEnumerator MoveCameraTo(TowerEffects target)
     {
         Transform focus = target.focusPoint != null ? target.focusPoint : target.tower;
-        Transform cam = mainCamera.transform;
+        Transform camera = mainCamera.transform;
 
-        Vector3 startPos = cam.position;
+        Vector3 startPostion = camera.position;
         // 現在のカメラの向きを保ったまま、タワーが画面中央に来る位置へ
-        Vector3 endPos = focus.position - cam.forward * focusDistance;
+        Vector3 endPostion = focus.position - camera.forward * focusDistance;
 
         float t = 0f;
         while (t < 1f)
         {
             t += Time.unscaledDeltaTime / cameraMoveDuration;
-            cam.position = Vector3.LerpUnclamped(startPos, endPos, cameraEase.Evaluate(Mathf.Clamp01(t)));
+            camera.position = Vector3.LerpUnclamped(startPostion, endPostion, cameraEase.Evaluate(Mathf.Clamp01(t)));
             yield return null;
         }
-        cam.position = endPos;
+        camera.position = endPostion;
     }
 
     private IEnumerator Shake()
