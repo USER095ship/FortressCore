@@ -37,17 +37,24 @@ public class DeckViewUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 開閉ボタンのOnClickに設定してください
+    /// デッキ一覧を開きます
     /// </summary>
-    public void Toggle()
+    public void Open()
     {
-        bool open = !deckPanel.activeSelf;
-        deckPanel.SetActive(open);
+        if (deckPanel.activeSelf) return;
 
-        if(open)
-        {
-            Refresh();
-        }
+        deckPanel.SetActive(true);
+        Refresh();
+    }
+
+    /// <summary>
+    /// デッキ一覧を閉じます。
+    /// </summary>
+    public void Close()
+    {
+        if(!deckPanel.activeSelf) return;
+
+        deckPanel.SetActive(false);
     }
 
     /// <summary>
