@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a262142406c36f24ea78c9c9e6aa38c4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3ffe64d012135d24492e28de8948db0f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -108,12 +108,4 @@ MonoBehaviour:
   zoomScale: 1.5
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
-  placeMoveTime: 0.3
-  placeHoldTime: 0.5
-  fieldLocalScale: {x: 0.05, y: 0.05, z: 0.05}
-  fieldLocalRotation: {x: 90, y: 0, z: 0}
-  landingTiltOffset: {x: -65, y: 0, z: 0}
-  placedObjectPrefab: {fileID: 0}
-  placedObjectLocalEulerAngles: {x: 0, y: 0, z: 0}
-  placedObjectLocalScale: {x: 1, y: 1, z: 1}
   magicEffectPrefab: {fileID: 7654433955288487696, guid: 00faff40a3f366f41a644d3a6a9b9624, type: 3}
