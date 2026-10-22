@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject playerHand;
     [SerializeField] private GameObject dropPlace;
     [SerializeField] private GameObject enemyGenerator;
+    [SerializeField] private GameObject moneyUI;
 
     [Header("èÛë‘")]
     [SerializeField] private GameState currentState = GameState.Playing;
@@ -130,6 +131,7 @@ public class GameManager : MonoBehaviour
 
         shopManager.ResetShop();
         startNightButton.SetActive(true);
+        moneyUI.SetActive(true);
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
@@ -142,6 +144,7 @@ public class GameManager : MonoBehaviour
     private void EnterNight(int day)
     {
         startNightButton.SetActive(false);
+        moneyUI.SetActive(false);
         playerHand.SetActive(true);
         dropPlace.SetActive(true);
         deckManager.StartRound(startDrawCount);
