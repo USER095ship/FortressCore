@@ -123,10 +123,14 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void EnterDay(int day)
     {
+        dropPlace.SetActive(false);
+
+        EnemyDestroy();
+        AllyDestroy();
+
         shopManager.ResetShop();
         startNightButton.SetActive(true);
         playerHand.SetActive(false);
-        dropPlace.SetActive(false);
         deckManager.ResetDeck();
 
         MoveCamera(dayCameraPosition, dayCameraRotation);
@@ -158,8 +162,6 @@ public class GameManager : MonoBehaviour
     {
         deckManager.ReturnHandToDeck();
         enemyGenerator.SetActive(false);
-        EnemyDestroy();
-        AllyDestroy();
     }
 
     // ===== ŠO•”‚©‚çŒÄ‚ÔAPI =====
