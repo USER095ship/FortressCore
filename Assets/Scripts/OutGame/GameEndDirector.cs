@@ -49,7 +49,6 @@ public class GameEndDirector : MonoBehaviour
     [SerializeField] private GameObject gameOverImage;
     [SerializeField] private Button titleButton;
     [SerializeField] private string titleSceneName = "TitleScene";
-    [SerializeField] private float resultPanelHeightOffset = 3f; // タワー上端からどれだけ上に出すか(ワールド単位)
 
     [Header("Camera Shake (爆発時)")]
     [SerializeField] private float shakeDuration = 0.6f;
@@ -75,18 +74,22 @@ public class GameEndDirector : MonoBehaviour
         SetUnscaled(playerTower);
         SetUnscaled(enemyTower);
     }
-
+    // オーバーロード
     private void SetUnscaled(TowerEffects tower_)
     {
         if (tower_ == null) return;
-        
-        if (tower_.chargeEffects != null) { 
-            var main = tower_.chargeEffects.main;
+        SetUnscaled(tower_.chargeEffects);
+        SetUnscaled(tower_.explosionEffects);
+    }
+
+    private void SetUnscaled(ParticleSystem effects)
+    {
+        if (effects == null) return;
+        // true を渡すと、非アクティブな子も含めて取得できる
+        foreach (var childEffects in effects.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            var main = childEffects.main;
             main.useUnscaledTime = true;
-        }
-        if (tower_.explosionEffects != null) {
-            var main = tower_.explosionEffects.main; 
-            main.useUnscaledTime = true; 
         }
     }
 
@@ -114,9 +117,22 @@ public class GameEndDirector : MonoBehaviour
         yield return new WaitForSecondsRealtime(chargeAfterCameraDuration);
 
         if (target.chargeEffects != null) target.chargeEffects.Stop();
-        if (target.explosionEffects != null) target.explosionEffects.Play();
+        if (target.explosionEffects != null)
+        {
+            target.explosionEffects.gameObject.SetActive(true);  // 先に有効化
+            target.explosionEffects.Play();                      // そのあと再生
+        }
         if (target.hideOnExplode != null)
-            foreach (var go in target.hideOnExplode) if (go != null) go.SetActive(false);
+        {
+            // GaneObject型の配列の先頭から1つずつ取り出す
+            foreach (var hideTarget in target.hideOnExplode)
+            {
+                if (hideTarget != null)
+                {
+                    hideTarget.SetActive(false);
+                }
+            }
+        }
 
         StartCoroutine(Shake());
 
@@ -125,41 +141,46 @@ public class GameEndDirector : MonoBehaviour
         yield return new WaitForSecondsRealtime(Mathf.Max(0f, delay));
 
         yield return FadeBackground();
-        ShowResult(target, playerLost);
+        ShowResult(playerLost);
     }
 
     private IEnumerator MoveCameraTo(TowerEffects target)
     {
-        Transform focus = target.focusPoint != null ? target.focusPoint : target.tower;
+        Transform focus = target.focusPoint != null ? target.focusPoint  : target.tower;
         Transform camera = mainCamera.transform;
 
-        Vector3 startPostion = camera.position;
+        Vector3 startPosition = camera.position;
         // 現在のカメラの向きを保ったまま、タワーが画面中央に来る位置へ
-        Vector3 endPostion = focus.position - camera.forward * focusDistance;
+        Vector3 endPosition = focus.position - camera.forward * focusDistance;
 
-        float t = 0f;
-        while (t < 1f)
+        float timer = 0f;
+        while (timer < 1f)
         {
-            t += Time.unscaledDeltaTime / cameraMoveDuration;
-            camera.position = Vector3.LerpUnclamped(startPostion, endPostion, cameraEase.Evaluate(Mathf.Clamp01(t)));
+            timer += Time.unscaledDeltaTime / cameraMoveDuration;
+            // timeをカーブに通して、開始位置〜終了位置の間の位置を計算し、カメラに設定する
+            camera.position = Vector3.LerpUnclamped(startPosition, endPosition, cameraEase.Evaluate(Mathf.Clamp01(timer)));
             yield return null;
         }
-        camera.position = endPostion;
+        camera.position = endPosition;
     }
 
     private IEnumerator Shake()
     {
-        Transform cam = mainCamera.transform;
-        Vector3 basePos = cam.position;
-        float elapsed = 0f;
+        Transform camera = mainCamera.transform;
+        Vector3 basePosition = camera.position;
+        float elapsed = 0f; // タイマー
         while (elapsed < shakeDuration)
         {
             elapsed += Time.unscaledDeltaTime;
             float damper = 1f - elapsed / shakeDuration;
-            cam.position = basePos + Random.insideUnitSphere * shakeMagnitude * damper;
+            //Random.insideUnitSphere が、長さ1以内のランダムな方向のずれを返す
+            //shakeMagnitude を掛けて、揺れの大きさを決める
+            //damper を掛けて、時間経過で弱める
+            //basePosition に足した位置を、カメラに設定
+            camera.position = basePosition + Random.insideUnitSphere * shakeMagnitude * damper;
             yield return null;
         }
-        cam.position = basePos;
+        camera.position = basePosition;
     }
 
     private IEnumerator FadeBackground()
@@ -167,43 +188,38 @@ public class GameEndDirector : MonoBehaviour
         if (fadeOverlay == null) yield break;
 
         fadeOverlay.blocksRaycasts = true;   // ShopやStartボタンを押せなくする
-        float t = 0f;
-        while (t < 1f)
+        float timer = 0f;
+        while (timer < 1f)
         {
-            t += Time.unscaledDeltaTime / fadeDuration;
-            fadeOverlay.alpha = Mathf.Lerp(0f, fadeMaxAlpha, t);
+            timer += Time.unscaledDeltaTime / fadeDuration;
+            fadeOverlay.alpha = Mathf.Lerp(0f, fadeMaxAlpha, timer);
             yield return null;
         }
         fadeOverlay.alpha = fadeMaxAlpha;
     }
 
-    private void ShowResult(TowerEffects target, bool playerLost)
+    private void ShowResult(bool playerLost)
     {
         if (gameClearImage != null) gameClearImage.SetActive(!playerLost);
         if (gameOverImage != null) gameOverImage.SetActive(playerLost);
 
-        // タワーの真上のスクリーン座標にパネルを配置(カメラは停止済みなので1回でOK)
-        Transform focus = target.focusPoint != null ? target.focusPoint : target.tower;
-        Vector3 worldPos = focus.position + Vector3.up * resultPanelHeightOffset;
-        Vector3 screenPos = mainCamera.WorldToScreenPoint(worldPos);
-        resultPanel.position = screenPos;   // Screen Space - Overlay 想定
 
         resultPanel.gameObject.SetActive(true);
         StartCoroutine(PopIn(resultPanel));
     }
 
-    private IEnumerator PopIn(RectTransform rt)
+    private IEnumerator PopIn(RectTransform resultPanel)
     {
-        float t = 0f;
-        const float dur = 0.35f;
-        while (t < 1f)
+        float timer = 0f;
+        const float duration = 0.35f;
+        while (timer < 1f)
         {
-            t += Time.unscaledDeltaTime / dur;
-            float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
-            rt.localScale = Vector3.one * s;
+            timer += Time.unscaledDeltaTime / duration;
+            float scale = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(timer)); // 0から1へ、始めと終わりがゆっくり、中間が速いなめらかな曲線で補間
+            resultPanel.localScale = Vector3.one * scale;
             yield return null;
         }
-        rt.localScale = Vector3.one;
+        resultPanel.localScale = Vector3.one;
     }
 
     private void OnTitleButton()
@@ -211,4 +227,5 @@ public class GameEndDirector : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(titleSceneName);
     }
+
 }
