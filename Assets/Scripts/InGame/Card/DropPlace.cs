@@ -19,10 +19,12 @@ public class DropPlace : MonoBehaviour, IDropHandler
         CardDrag card = eventData.pointerDrag.GetComponent<CardDrag>(); // ドラッグしてきた情報からCardDragを取得
         if (card == null) return;
 
+        if (GameManager.Instance != null && !GameManager.Instance.IsNight) return;
+
+        Vector3 dropWorldPos = ScreenPointToFieldPosition(eventData.position);
+
         if (card.cardType == CardType.Building)
         {
-            Vector3 dropWorldPos = ScreenPointToFieldPosition(eventData.position);
-
             if(!CanPlaceBuilding(dropWorldPos))
             {
                 Debug.Log($"[DropPlace] 周囲に建造物か予約があるため置けません： {dropWorldPos}");
@@ -34,7 +36,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
         }
 
         Debug.Log($"[DropPlace] Dropped on : {this.gameObject.name}, root : {this.transform.name}");
-        card.NotifyDropped(this.transform);
+        card.NotifyDropped(this.transform, dropWorldPos);
     }
 
     /// <summary>
