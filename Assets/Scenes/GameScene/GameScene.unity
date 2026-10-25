@@ -305,7 +305,7 @@ GameObject:
   - component: {fileID: 200333279}
   - component: {fileID: 200333278}
   m_Layer: 0
-  m_Name: Shop Camera
+  m_Name: CheckCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -438,13 +438,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 200333277}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.19082147, y: -0.65257, z: 0.17485563, w: 0.7121553}
-  m_LocalPosition: {x: 5, y: 15, z: 205}
+  m_LocalRotation: {x: 0.010182769, y: -0.9714444, z: 0.23322316, w: 0.04241429}
+  m_LocalPosition: {x: 2, y: 22, z: 47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 30, y: -85, z: 0}
+  m_LocalEulerAnglesHint: {x: 27, y: -175, z: 0}
 --- !u!1 &235211610
 GameObject:
   m_ObjectHideFlags: 0
