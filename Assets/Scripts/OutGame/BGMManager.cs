@@ -15,7 +15,7 @@ public class BGMManager : MonoBehaviour
 
     [SerializeField] private SceneBGM[] sceneBgms;
     [SerializeField] private float fadeDuration = 2f;
-    [SerializeField, Range(0f, 1f)] private float volume = 0.7f;
+    [SerializeField, Range(0f, 1f)] private float targetVolume = 0.7f;
 
     private AudioSource[] sources = new AudioSource[2];
     private int activeIndex = 0;
@@ -41,7 +41,7 @@ public class BGMManager : MonoBehaviour
             sources[index].playOnAwake = false;
             sources[index].volume = 0f;
         }
-        // シーンの読み込みが終了したときにOnSceneLoadedを登録し、実行する
+        // シーンの読み込みが確実に終了したときにOnSceneLoadedを登録し、実行する
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -50,30 +50,38 @@ public class BGMManager : MonoBehaviour
         if (Instance == this) SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+    // ここはbootが過ぎたら一個前のBGMが流れている前提となる
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        //foreachで一致したシーンの曲を探す
         foreach (var bgm in sceneBgms)
         {
             if (bgm.sceneName == scene.name)　//クラスのsceneNameと現在のシーンネームを比べる
             {
-                Play(bgm.clip); //クラスのclipを使う
+                ChangeBGM(bgm.clip); //現在のシーンのclipを渡す
                 return;
             }
         }
-        // 登録のないシーン(OptionSceneなど)では何もせず、今のBGMを流し続ける
+        // 登録のないシーン(bootSceneなど)では何もせず、今のBGMを流し続ける
     }
 
-    public void Play(AudioClip clip)
+    public void ChangeBGM(AudioClip clip)
     {
         // すでに同じ曲が流れているなら何もしない
         if (sources[activeIndex].clip == clip && sources[activeIndex].isPlaying) return;
-
-        if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+        // コルーチン中なら止める
+        if (fadeRoutine != null) { 
+            StopCoroutine(fadeRoutine);
+        }
+        // コルーチンを始める
         fadeRoutine = StartCoroutine(CrossFade(clip));
     }
 
+    // コルーチン
     private IEnumerator CrossFade(AudioClip newClip)
     {
+        // 現在のBGMが[0]に入っていたら次は[1]になる
+        // 現在のBGMが[1]に入っていたら次は[0]になる
         AudioSource from = sources[activeIndex];
         activeIndex = 1 - activeIndex;
         AudioSource to = sources[activeIndex];
@@ -87,15 +95,46 @@ public class BGMManager : MonoBehaviour
         while (t < fadeDuration)
         {
             t += Time.unscaledDeltaTime;
-            float rate = Mathf.Clamp01(t / fadeDuration);
+            float rate = Mathf.Clamp01(t / fadeDuration); // 0から始めて1に抑えて経過時間を全体の時間で割る
             from.volume = Mathf.Lerp(startVolume, 0f, rate);
-            to.volume = Mathf.Lerp(0f, volume, rate);
-            yield return null;
+            to.volume = Mathf.Lerp(0f, targetVolume, rate);
+            yield return null; // １フレームずつ処理を進める
         }
 
         from.Stop();
         from.volume = 0f;
-        to.volume = volume;
+        to.volume = targetVolume;
         fadeRoutine = null;
     }
+
+    // フェードアウトして停止
+    public void Stop(float duration = 1f)
+    {
+        if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+        fadeRoutine = StartCoroutine(FadeOut(duration));
+    }
+
+    private IEnumerator FadeOut(float duration)
+    {
+        float[] startVolumes = { sources[0].volume, sources[1].volume };
+        float timer = 0f;
+        while (timer < duration)
+        {
+            timer += Time.unscaledDeltaTime;
+            float rate = Mathf.Clamp01(timer / duration);
+            for (int index = 0; index < sources.Length; index++)
+            {
+                sources[index].volume = Mathf.Lerp(startVolumes[index], 0f, rate);
+            }
+            yield return null;
+        }
+
+        foreach (var activeSource in sources)
+        {
+            activeSource.Stop();
+            activeSource.volume = 0f;
+        }
+        fadeRoutine = null;
+    }
+
 }

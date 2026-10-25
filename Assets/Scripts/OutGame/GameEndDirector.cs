@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -9,7 +11,7 @@ using UnityEngine.UI;
 /// 2. カメラ移動後、数秒チャージを続けてから爆発
 /// 3. 爆発が終わる前に背景が半透明の黒になり、タワー真上にリザルト画像とタイトルボタンを表示
 ///
-/// タワーのHPが0になった時に GameEndDirector.Instance.Play(倒れたタワー) を呼ぶ。
+/// タワーのHPが0になった時に GameEndDirector.Instance.ChangeBGM(倒れたタワー) を呼ぶ。
 /// </summary>
 public class GameEndDirector : MonoBehaviour
 {
@@ -54,6 +56,12 @@ public class GameEndDirector : MonoBehaviour
     [SerializeField] private float shakeDuration = 0.6f;
     [SerializeField] private float shakeMagnitude = 0.4f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource jingleSource;
+    [SerializeField] private AudioClip winJingle;
+    [SerializeField] private AudioClip loseJingle;
+
+
     private bool isPlaying;
 
     private void Awake()
@@ -69,6 +77,13 @@ public class GameEndDirector : MonoBehaviour
         }
         if (resultPanel != null) resultPanel.gameObject.SetActive(false);
         if (titleButton != null) titleButton.onClick.AddListener(OnTitleButton);
+
+        if (jingleSource != null)
+        {
+            jingleSource.playOnAwake = false;
+            jingleSource.loop = false;
+            jingleSource.ignoreListenerPause = true;  // ポーズ処理でAudioListener.pauseを使っていても鳴らす
+        }
 
         // タイムスケール0でも演出を動かせるようにする
         SetUnscaled(playerTower);
@@ -106,6 +121,9 @@ public class GameEndDirector : MonoBehaviour
 
     private IEnumerator Sequence(TowerEffects target, bool playerLost)
     {
+        // BGMを止める
+        BGMManager.Instance.Stop();
+
         // 他のゲームロジックを止める
         Time.timeScale = 0f;
 
@@ -146,7 +164,7 @@ public class GameEndDirector : MonoBehaviour
 
     private IEnumerator MoveCameraTo(TowerEffects target)
     {
-        Transform focus = target.focusPoint != null ? target.focusPoint  : target.tower;
+        Transform focus = target.focusPoint != null ? target.focusPoint : target.tower;
         Transform camera = mainCamera.transform;
 
         Vector3 startPosition = camera.position;
@@ -193,21 +211,22 @@ public class GameEndDirector : MonoBehaviour
         {
             timer += Time.unscaledDeltaTime / fadeDuration;
             fadeOverlay.alpha = Mathf.Lerp(0f, fadeMaxAlpha, timer);
-            yield return null;
+            yield return null; //1f刻み
         }
         fadeOverlay.alpha = fadeMaxAlpha;
     }
 
     private void ShowResult(bool playerLost)
     {
+        PlayJingle(playerLost);
+
         if (gameClearImage != null) gameClearImage.SetActive(!playerLost);
         if (gameOverImage != null) gameOverImage.SetActive(playerLost);
-
 
         resultPanel.gameObject.SetActive(true);
         StartCoroutine(PopIn(resultPanel));
     }
-
+    // 拡大
     private IEnumerator PopIn(RectTransform resultPanel)
     {
         float timer = 0f;
@@ -220,6 +239,17 @@ public class GameEndDirector : MonoBehaviour
             yield return null;
         }
         resultPanel.localScale = Vector3.one;
+
+        //PlayJingle(playerLost);
+    }
+
+    // ジングルの処理
+
+    private void PlayJingle(bool playerLost)
+    {
+        AudioClip clip = playerLost ? loseJingle : winJingle;
+        if (jingleSource == null || clip == null) return;
+        jingleSource.PlayOneShot(clip);
     }
 
     private void OnTitleButton()

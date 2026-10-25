@@ -538,5 +538,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MageHealth
   maxHP: 50
   hpBar: {fileID: 5491092495495323600}
+  deathEffectPrefab: {fileID: 8915500580573861359, guid: 7508c1afa8f34e34283d291e1f4c6b3a, type: 3}
+  effectLifeTime: 2
   currentHP: 0
   bounty: 150
+  dropCard: 1

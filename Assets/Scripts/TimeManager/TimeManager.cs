@@ -36,6 +36,11 @@ public class TimeManager : MonoBehaviour
     [Tooltip("1 = original speed (1 game minute per real second). 2 = twice as fast, 0.5 = half speed, 0 = paused.")]
     [SerializeField, Range(0f, 60f)] private float timeSpeed = 1f;
 
+    //=================================================
+    [SerializeField] private AudioClip noonBGM;
+
+    [SerializeField] private AudioClip nightBGM;
+
     // Change speed from code or a UI slider: timeManager.TimeSpeed = 5f;
     public float TimeSpeed
     {
@@ -146,6 +151,9 @@ public class TimeManager : MonoBehaviour
         tempSecond = 0f;
         hours = nightStartHour;                                         // イベントを飛ばして直接セット(空は下で切り替える)
 
+        //================================================
+        BGMManager.Instance.ChangeBGM(nightBGM);
+
         PlaySky(Transition(skyboxDay, skyboxSunset, graddientDayToSunset, transitionSeconds, false));
         if(OnNightStarted != null)
         {
@@ -184,7 +192,13 @@ public class TimeManager : MonoBehaviour
         Debug.Log($"夜を終了します。終了理由:[{reason}]");
 
         PlaySky(DawnSequence());
-        if(OnDayStarted != null)
+
+        //=====================================
+        BGMManager.Instance.ChangeBGM(noonBGM);
+
+
+
+        if (OnDayStarted != null)
         {
             OnDayStarted.Invoke(days);
         }

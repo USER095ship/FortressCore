@@ -63,4 +63,9 @@ public class CoreTower : Health
 
     }
 
+    protected override void PlayDeathEffect()
+    {
+
+    }
+
 }

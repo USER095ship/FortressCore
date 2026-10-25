@@ -11,12 +11,22 @@ public class Health : MonoBehaviour
     [SerializeField]
     private Image hpBar;
 
+    // 死亡時エフェクト
+    [Header("DeathEffect")]
+    [SerializeField]
+    private GameObject deathEffectPrefab;   // パーティクルのプレハブ
+    [SerializeField]
+    private float effectLifeTime = 2f;      // エフェクトを消すまでの秒数
+
     protected Wallet wallet;
 
     protected DeckManager deckManager;
 
     //現在体力
     public int currentHP;
+
+    // 二重に死亡処理が走るのを防ぐ
+    private bool isDead = false;
 
     private void Awake()
     {
@@ -47,6 +57,8 @@ public class Health : MonoBehaviour
     /// </summary>
     public virtual void Damage(int damage)
     {
+        if (isDead) return;
+
         // ダメージ分HPを減らす
         currentHP -= damage;
 
@@ -62,15 +74,33 @@ public class Health : MonoBehaviour
         //体力が０の場合、敵はマネーを渡して、消去する
         if (currentHP <= 0)
         {
+            isDead = true;
 
             if (gameObject.CompareTag("Enemy"))
             {
                 MoneyDrop();
             }
+
+            PlayDeathEffect();
             DestroyMob();
         }
     }
 
+    /// <summary>
+    /// 死亡時のエフェクトとSEを再生する
+    /// </summary>
+    protected virtual void PlayDeathEffect()
+    {
+        if (deathEffectPrefab != null)
+        {
+            // 自分の位置にエフェクトを生成(自分の子にはしない)
+            // 向きを指定しない
+            GameObject effect = Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
+
+            // 一定時間後にエフェクト自体も消す
+            Destroy(effect, effectLifeTime);
+        }
+    }
     /// <summary>
     /// 体力を回復する処理です
     /// </summary>

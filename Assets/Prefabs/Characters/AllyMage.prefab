@@ -318,6 +318,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHP: 100
   hpBar: {fileID: 2752071552742757894}
+  deathEffectPrefab: {fileID: 8915500580573861359, guid: 7508c1afa8f34e34283d291e1f4c6b3a, type: 3}
+  effectLifeTime: 2
   currentHP: 0
 --- !u!195 &3139521263928910672
 NavMeshAgent:
