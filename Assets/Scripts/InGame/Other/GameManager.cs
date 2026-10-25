@@ -126,9 +126,6 @@ public class GameManager : MonoBehaviour
     {
         dropPlace.SetActive(false);
 
-        EnemyDestroy();
-        AllyDestroy();
-
         shopManager.ResetShop();
         startNightButton.SetActive(true);
         moneyUI.SetActive(true);
@@ -165,6 +162,9 @@ public class GameManager : MonoBehaviour
     {
         deckManager.ReturnHandToDeck();
         enemyGenerator.SetActive(false);
+
+        EnemyDestroy();
+        AllyDestroy();
     }
 
     // ===== ŠO•”‚©‚çŒÄ‚ÔAPI =====
