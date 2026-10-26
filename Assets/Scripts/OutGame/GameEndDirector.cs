@@ -124,7 +124,7 @@ public class GameEndDirector : MonoBehaviour
         if (BGMManager.Instance != null) BGMManager.Instance.Stop();
 
         // 他のゲームロジックを止める
-        Time.timeScale = 0f;
+        GamePause.SetEnded(true);
 
         // --- 1. チャージ開始 + カメラ移動を同時に ---
         if (target.chargeEffects != null) target.chargeEffects.Play();
