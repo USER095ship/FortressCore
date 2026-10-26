@@ -129,6 +129,12 @@ public class GameManager : MonoBehaviour
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
+        // ===== BGMˆ—‚±‚±‚É‘‚¢‚Ä =====
+
+
+
+        // ===============================
+
         MoveCamera(dayCameraPosition, dayCameraRotation);
     }
 
@@ -148,6 +154,12 @@ public class GameManager : MonoBehaviour
         deckUI.Close();
 
         enemyGenerator.SetActive(true);
+
+        // ===== BGMˆ—‚±‚±‚É‘‚¢‚Ä =====
+
+
+
+        // ===============================
 
         MoveCamera(nightCameraPosition, nightCameraRotation);
     }
