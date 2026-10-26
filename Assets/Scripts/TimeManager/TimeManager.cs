@@ -32,14 +32,20 @@ public class TimeManager : MonoBehaviour
     [Tooltip("昼→夜、夜→昼の空の切り替えにかける秒数(実時間)")]
     [SerializeField] private float transitionSeconds = 5f;
 
+    [Header("Transition")]
+    [SerializeField] private TransitionScreen transition;
+    [SerializeField] private string nightMessage = "Night is Coming Soon";
+    [SerializeField] private string dawnMessage = "The Night Ends";
+    [Tooltip("切り替え後に出す文字。{0}が日数に置き換わる")]
+    [SerializeField] private string nightBannerFormat = "{0}Day NightTime";
+    [SerializeField] private string dayBannerFormat = "{0}Day DayTime";
+    [Tooltip("暗転の開始からバナーが消えるまで、ゲーム全体を止める")]
+    [SerializeField] private bool freezeGameDuringTransition = true;
+    private bool isTransitioning;                                       // 暗転中は時計を止め、二重の切り替えを防ぐ
+
     [Header("Time Speed")]
     [Tooltip("1 = original speed (1 game minute per real second). 2 = twice as fast, 0.5 = half speed, 0 = paused.")]
     [SerializeField, Range(0f, 60f)] private float timeSpeed = 1f;
-
-    //=================================================
-    [SerializeField] private AudioClip noonBGM;
-
-    [SerializeField] private AudioClip nightBGM;
 
     // Change speed from code or a UI slider: timeManager.TimeSpeed = 5f;
     public float TimeSpeed
@@ -50,7 +56,7 @@ public class TimeManager : MonoBehaviour
 
     // ---- 状態 ----
     public Phase CurrentPhase { get; private set; } = Phase.Day;
-    public bool IsNight { get { return CurrentPhase == Phase.Night; }  }
+    public bool IsNight { get { return CurrentPhase == Phase.Night; } }
 
     /// <summary>
     /// 夜明けまでの進行度 0～1(UIのゲージ用)。昼は0。
@@ -108,7 +114,7 @@ public class TimeManager : MonoBehaviour
         globalLight.color = graddientSunriseToDay.Evaluate(1f);
         RenderSettings.fogColor = globalLight.color;
 
-        if(OnDayStarted != null)
+        if (OnDayStarted != null)
         {
             OnDayStarted.Invoke(days);
         }
@@ -117,7 +123,7 @@ public class TimeManager : MonoBehaviour
     public void Update()
     {
         // 昼は時計を止める(時間制限なし)
-        if (CurrentPhase != Phase.Night) return;
+        if (CurrentPhase != Phase.Night || isTransitioning) return;
         // tempSecondに経過時間*timeSpeedを保管します
         tempSecond += Time.deltaTime * timeSpeed;
 
@@ -129,7 +135,7 @@ public class TimeManager : MonoBehaviour
             tempSecond -= 1f;
 
             // 夜明け到達 = 時間切れ
-            if(hours == dawnHour)
+            if (hours == dawnHour)
             {
                 EndNight(NightEndReason.TimeUp);
                 break;
@@ -144,21 +150,8 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     public void StartNight()
     {
-        if (CurrentPhase != Phase.Day) return;
-
-        CurrentPhase = Phase.Night;
-        minutes = 0;
-        tempSecond = 0f;
-        hours = nightStartHour;                                         // イベントを飛ばして直接セット(空は下で切り替える)
-
-        //================================================
-        BGMManager.Instance.ChangeBGM(nightBGM);
-
-        PlaySky(Transition(skyboxDay, skyboxSunset, graddientDayToSunset, transitionSeconds, false));
-        if(OnNightStarted != null)
-        {
-            OnNightStarted.Invoke(days);
-        }
+        if (CurrentPhase != Phase.Day || isTransitioning) return;
+        StartCoroutine(StartNightRoutine());
     }
 
     /// <summary>
@@ -166,21 +159,64 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     public void NotifyTowerDestroyed()
     {
-        if (CurrentPhase != Phase.Night) return;
-        EndNight(NightEndReason.TowerDestroyed);
+        if (CurrentPhase != Phase.Night || isTransitioning) return;
+        // EndNight(NightEndReason.TowerDestroyed);
     }
 
     // ===== 内部処理 =====
-    
+    // ===== 昼夜の切り替え =====
+
+    private IEnumerator StartNightRoutine()
+    {
+        isTransitioning = true;
+        Freeze();
+
+        if (transition != null) yield return transition.Cover(nightMessage);
+
+        // ----- 画面が隠れている間に切り替える -----
+        CurrentPhase = Phase.Night;
+        minutes = 0;
+        tempSecond = 0f;
+        hours = nightStartHour;                                         // イベントを飛ばして直接セット(空は下で切り替える)
+
+        PlaySky(SkyTransition(skyboxDay, skyboxSunset, graddientDayToSunset, transitionSeconds, false));
+        if (OnNightStarted != null)
+        {
+            OnNightStarted.Invoke(days);
+        }
+        // ------------------------------------------
+
+        if (transition != null)
+        {
+            yield return transition.Uncover();
+            yield return transition.ShowBanner(string.Format(nightBannerFormat, days));
+        }
+
+        Unfreeze();
+        isTransitioning = false;
+    }
+
     /// <summary>
     /// 夜を終える処理です
     /// </summary>
     private void EndNight(NightEndReason reason)
     {
+        if (isTransitioning) return;
+        StartCoroutine(EndNightRoutine(reason));
+    }
+
+    private IEnumerator EndNightRoutine(NightEndReason reason)
+    {
+        isTransitioning = true;
+        Freeze();
+
+        if (transition != null) yield return transition.Cover(dawnMessage);
+
+        // ----- 画面が隠れている間に切り替える -----
         CurrentPhase = Phase.Day;
 
         // 先に夜の終了を通知(モンスター消去・報酬処理など)
-        if(OnNightEnded != null)
+        if (OnNightEnded != null)
         {
             OnNightEnded.Invoke(days, reason);
         }
@@ -192,17 +228,41 @@ public class TimeManager : MonoBehaviour
         Debug.Log($"夜を終了します。終了理由:[{reason}]");
 
         PlaySky(DawnSequence());
-
-        //=====================================
-        BGMManager.Instance.ChangeBGM(noonBGM);
-
-
-
         if (OnDayStarted != null)
         {
             OnDayStarted.Invoke(days);
         }
+        // ------------------------------------------
+
+        if (transition != null)
+        {
+            yield return transition.Uncover();
+            yield return transition.ShowBanner(string.Format(dayBannerFormat, days));
+        }
+
+        Unfreeze();
+        isTransitioning = false;
     }
+
+    // ===== ゲームの停止/再開 =====
+
+    private void Freeze()
+    {
+        if (freezeGameDuringTransition) Time.timeScale = 0f;
+    }
+
+    private void Unfreeze()
+    {
+        if (!freezeGameDuringTransition) return;
+
+        // ゲームオーバー/クリア中なら、止めたままにする
+        if(GameManager.Instance == null || GameManager.Instance.CurrentState == GameManager.GameState.Playing)
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
+    // ===== 時刻の更新 =====
 
     /// <summary>
     /// 分が変わる度の処理です。
@@ -230,9 +290,9 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     private void OnHoursChange(int value)
     {
-        if(value == 22)
+        if (value == 22)
         {
-            PlaySky(Transition(skyboxSunset, skyboxNight, graddientSunsetToNight, 10f, true));
+            PlaySky(SkyTransition(skyboxSunset, skyboxNight, graddientSunsetToNight, 10f, true));
         }
     }
 
@@ -253,15 +313,15 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     private IEnumerator DawnSequence()
     {
-        yield return Transition(currentSky, skyboxSunrise, graddientNightToSunrise, transitionSeconds, false);
-        yield return Transition(skyboxSunrise, skyboxDay, graddientSunriseToDay, transitionSeconds, false);
+        yield return SkyTransition(currentSky, skyboxSunrise, graddientNightToSunrise, transitionSeconds, false);
+        yield return SkyTransition(skyboxSunrise, skyboxDay, graddientSunriseToDay, transitionSeconds, false);
     }
 
     /// <summary>
     /// 空の切り替えと光源の切り替えを滑らかに行う処理です。
     /// </summary> 
     /// <param name="scaleBySpeed">true:ゲーム内時間(timeSpeedに連動) / false:実時間で進む</param>
-    private IEnumerator Transition(Texture2D a, Texture2D b, Gradient gradient, float time, bool scaleBySpeed)
+    private IEnumerator SkyTransition(Texture2D a, Texture2D b, Gradient gradient, float time, bool scaleBySpeed)
     {
         var sky = RenderSettings.skybox;
         sky.SetTexture("_Texture1", a);
@@ -269,7 +329,7 @@ public class TimeManager : MonoBehaviour
         sky.SetFloat("_Blend", 0);
 
         float i = 0f;
-        while(i < time)
+        while (i < time)
         {
             float multiplier;
             if (scaleBySpeed)

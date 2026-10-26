@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,19 +18,32 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TimeManager timeManager;
     [SerializeField] private ShopManager shopManager;
     [SerializeField] private DeckManager deckManager;
+    [SerializeField] private CardRemovalShop removeShopManager;
+    [SerializeField] private DeckViewUI deckUI;
 
     [Header("表示設定")]
-    [SerializeField] private GameObject shopButton;
-    // [SerializeField] private GameObject shopResetButton;
-    [SerializeField] private GameObject startButton;
+    [SerializeField] private GameObject startNightButton;
+    [SerializeField] private GameObject playerHand;
     [SerializeField] private GameObject dropPlace;
     [SerializeField] private GameObject enemyGenerator;
+    [SerializeField] private GameObject moneyUI;
 
     [Header("状態")]
     [SerializeField] private GameState currentState = GameState.Playing;
 
+    [Header("カメラ")]
+    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private Vector3 dayCameraPosition = new Vector3(5f, 15f, 205f);
+    [SerializeField] private Vector3 dayCameraRotation = new Vector3(30f, -85f, 0f);
+    [SerializeField] private Vector3 nightCameraPosition = new Vector3(2f, 22f, 47f);
+    [SerializeField] private Vector3 nightCameraRotation = new Vector3(27f, -175f, 0f);
+    [SerializeField] private float cameraMoveDuration = 0f;
+
+    private Coroutine cameraMoveCoroutine;
+
     [Header("ラウンド開始設定")]
     [SerializeField] private int startDrawCount = 5;
+
     public GameState CurrentState => currentState;
 
     public bool IsDay => timeManager != null && timeManager.CurrentPhase == TimeManager.Phase.Day;
@@ -38,7 +52,8 @@ public class GameManager : MonoBehaviour
     public static event Action OnGameOver;
     public static event Action OnGameClear;
 
-  
+    private string GameClearScene = "ResultScene";
+    private string GameOverScene = "ResultScene";
 
     private void Awake()
     {
@@ -54,15 +69,16 @@ public class GameManager : MonoBehaviour
     {
         // デバッグ用？
         shopManager.ResetShop();
-        shopButton.SetActive(true);
-        // shopResetButton.SetActive(true);
-        startButton.SetActive(true);
+        playerHand.SetActive(false);
+        startNightButton.SetActive(true);
         dropPlace.SetActive(false);
         enemyGenerator.SetActive(false);
 
         // 必要分
         currentState = GameState.Playing;
         Time.timeScale = 1f;
+
+        SnapCamera(dayCameraPosition, dayCameraRotation);
     }
 
     private void OnEnable()
@@ -108,12 +124,15 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void EnterDay(int day)
     {
-        shopManager.ResetShop();
-        shopButton.SetActive(true);
-        // shopResetButton.SetActive(true);
-        startButton.SetActive(true);
         dropPlace.SetActive(false);
+
+        shopManager.ResetShop();
+        startNightButton.SetActive(true);
+        moneyUI.SetActive(true);
+        playerHand.SetActive(false);
         deckManager.ResetDeck();
+
+        MoveCamera(dayCameraPosition, dayCameraRotation);
     }
 
     /// <summary>
@@ -121,13 +140,19 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void EnterNight(int day)
     {
-        shopButton.SetActive(false);
-        // shopResetButton.SetActive(false);
-        startButton.SetActive(false);
+        startNightButton.SetActive(false);
+        moneyUI.SetActive(false);
+        playerHand.SetActive(true);
         dropPlace.SetActive(true);
         deckManager.StartRound(startDrawCount);
 
+        shopManager.Close();
+        removeShopManager.Close();
+        deckUI.Close();
+
         enemyGenerator.SetActive(true);
+
+        MoveCamera(nightCameraPosition, nightCameraRotation);
     }
 
     /// <summary>
@@ -137,6 +162,7 @@ public class GameManager : MonoBehaviour
     {
         deckManager.ReturnHandToDeck();
         enemyGenerator.SetActive(false);
+
         EnemyDestroy();
         AllyDestroy();
     }
@@ -158,14 +184,14 @@ public class GameManager : MonoBehaviour
     public void NotifyNightTowerDestroyed()
     {
         if (currentState != GameState.Playing || !IsNight) return;
-        timeManager.NotifyTowerDestroyed();
+        // timeManager.NotifyTowerDestroyed();
     }
 
     // ===== ゲームの勝敗処理 =====
 
     public void GameOver()
     {
-        if(currentState != GameState.Playing)
+        if (currentState != GameState.Playing)
         {
             return;
         }
@@ -175,17 +201,17 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        if(OnGameOver != null)
+        if (OnGameOver != null)
         {
             OnGameOver.Invoke();
         }
 
-        SceneManager.LoadScene("GameOverScene");
+        SceneManager.LoadScene(GameOverScene);
     }
 
     public void GameClear()
     {
-        if(currentState != GameState.Playing)
+        if (currentState != GameState.Playing)
         {
             return;
         }
@@ -195,15 +221,75 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        if(OnGameClear != null)
+        if (OnGameClear != null)
         {
             OnGameClear.Invoke();
         }
 
-        SceneManager.LoadScene("GameClearScene");
+        SceneManager.LoadScene(GameClearScene);
     }
 
     //  ===== 内部処理 =====
+
+    /// <summary>
+    /// カメラを指定の位置・角度へなめらかに移動する
+    /// </summary>
+    private void MoveCamera(Vector3 position, Vector3 eulerRotation)
+    {
+        if (cameraTransform == null) return;
+
+        if(cameraMoveCoroutine != null)
+        {
+            StopCoroutine(cameraMoveCoroutine);
+            cameraMoveCoroutine = null;
+        }
+
+        if(cameraMoveDuration <= 0f)
+        {
+            SnapCamera(position, eulerRotation);
+            return;
+        }
+
+        cameraMoveCoroutine = StartCoroutine(MoveCameraRoutine(position, Quaternion.Euler(eulerRotation)));
+    }
+
+    /// <summary>
+    /// カメラを指定の位置・角度へ即座に置く。
+    /// </summary>
+    private void SnapCamera(Vector3 position, Vector3 eulerRotation)
+    {
+        if (cameraTransform == null) return;
+
+        if(cameraMoveCoroutine != null)
+        {
+            StopCoroutine(cameraMoveCoroutine);
+            cameraMoveCoroutine = null;
+        }
+
+        cameraTransform.localPosition = position;
+        cameraTransform.localRotation = Quaternion.Euler(eulerRotation);
+    }
+
+    private IEnumerator MoveCameraRoutine(Vector3 targetPosition, Quaternion targetRotation)
+    {
+        Vector3 startPosition = cameraTransform.localPosition;
+        Quaternion startRotation = cameraTransform.localRotation;
+        float elapsed = 0f;
+
+        while(elapsed < cameraMoveDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / cameraMoveDuration));
+
+            cameraTransform.localPosition = Vector3.Lerp(startPosition, targetPosition, t);
+            cameraTransform.localRotation = Quaternion.Slerp(startRotation, targetRotation, t);
+            yield return null;
+        }
+
+        cameraTransform.localPosition = targetPosition;
+        cameraTransform.localRotation = targetRotation;
+        cameraMoveCoroutine = null;
+    }
 
     /// <summary>
     /// 敵を全て消す処理です。
@@ -212,9 +298,9 @@ public class GameManager : MonoBehaviour
     {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
 
-        foreach(GameObject enemy in enemies)
+        foreach (GameObject enemy in enemies)
         {
-            if(enemy.TryGetComponent<Health>(out var health))
+            if (enemy.TryGetComponent<Health>(out var health))
             {
                 health.DestroyMob();
             }
@@ -228,9 +314,9 @@ public class GameManager : MonoBehaviour
     {
         GameObject[] allies = GameObject.FindGameObjectsWithTag("Ally");
 
-        foreach(GameObject ally in allies)
+        foreach (GameObject ally in allies)
         {
-            if(ally.TryGetComponent<Health>(out var health))
+            if (ally.TryGetComponent<Health>(out var health))
             {
                 health.DestroyMob();
             }

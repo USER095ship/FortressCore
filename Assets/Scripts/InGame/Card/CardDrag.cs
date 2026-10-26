@@ -39,6 +39,9 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     private bool isPlayingnow = false;
     private Vector3 originalScale;
 
+    private Vector3 dropWorldPos;                       // ドロップ時に確定したワールド上座標
+    private bool effectStarted;                         // 発動が確定したか
+
     public bool IsDragging { get; private set; }        // 今ドラッグ中か
     public bool IsConsumed { get; private set; }        // 発動に使われたか
 
@@ -72,6 +75,15 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             {
                 Debug.LogWarning("[CardDrag] Tag 'PlayerCanvas' が付いたオブジェクトが見つかりませんでした。");
             }
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (isDropped && !effectStarted && cardParent != null)
+        {
+            DropPlace field = cardParent.GetComponent<DropPlace>();
+            if (field != null) field.ReleaseReservation(dropWorldPos);
         }
     }
 
@@ -118,8 +130,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         if (isDropped)
         {
             Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
-            Vector2 dropScreenPosition = eventData.position;
-            StartCoroutine(PlayMagicEffect(dropScreenPosition));
+            StartCoroutine(PlayMagicEffect());
         }
 
         else
@@ -175,19 +186,54 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// 必ず置く場所側でこの処理を呼び出してください
     /// </summary>
     /// <param name="dropParent">置く場所の親</param>
-    public void NotifyDropped(Transform dropParent)
+    public void NotifyDropped(Transform dropParent, Vector3 worldPos)
     {
         cardParent = dropParent;
+        dropWorldPos = worldPos;
         isDropped = true;
     }
 
     /// <summary>
+    /// 夜かどうかの判定処理
+    /// </summary>
+    private bool IsNightNow()
+    {
+        return GameManager.Instance == null || GameManager.Instance.IsNight;
+    }
+
+    /// <summary>
+    /// 発動せずにカードを手札へ戻す
+    /// </summary>
+    private void CancelPlay()
+    {
+        DropPlace field;
+        if(cardParent != null)
+        {
+            field  = cardParent.GetComponent<DropPlace>();
+        }
+        else
+        {
+            field = null;
+        }
+
+        if (field != null) field.ReleaseReservation(dropWorldPos);
+
+        transform.localScale = originalScale;
+        canvasGroup.blocksRaycasts = true;
+        isDropped = false;
+        IsConsumed = false;
+        isPlayingnow = false;
+
+        ReturnToOriginalPosition();
+    }
+
+
+    /// <summary>
     /// 魔法カードの演出と発動処理をする為のものです
     /// </summary>
-    private IEnumerator PlayMagicEffect(Vector2 dropScreenPosition)
+    private IEnumerator PlayMagicEffect()
     {
         isPlayingnow = true;
-        IsConsumed = true;
 
         Debug.Log($"[CardDrag] PlayMagicEffect開始 cardParent={cardParent.name}, position={cardParent.position}");
         // 最初にズームして見せる
@@ -196,9 +242,16 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
         yield return new WaitForSeconds(zoomHoldTime);
 
-        DropPlace field = cardParent.GetComponent<DropPlace>();     // 置いたところからDropPlaceを読み取り、fieldに格納する
+        if(!IsNightNow())
+        {
+            CancelPlay();
+            yield break;
+        }
 
-        Vector3 dropWorldPos = ScreenPointToFieldPosition(dropScreenPosition, cardParent);
+        IsConsumed = true;
+        effectStarted = true;
+
+        DropPlace field = cardParent.GetComponent<DropPlace>();     // 置いたところからDropPlaceを読み取り、fieldに格納する
 
         Vector3 effectSpawnPos = cardParent.position;               // エフェクトを始める地点・回転を設定する
         Quaternion effectSpawnRot = cardParent.rotation;
@@ -253,22 +306,6 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// スクリーン上のマウス座標を、指定したField上のワールド座標に変換する
-    /// </summary>
-    private Vector3 ScreenPointToFieldPosition(Vector2 screenPos, Transform field)
-    {
-        Ray ray = Camera.main.ScreenPointToRay(screenPos);
-        Plane fieldPlane = new Plane(field.up, field.position);
-
-        if (fieldPlane.Raycast(ray, out float enter))
-        {
-            return ray.GetPoint(enter);
-        }
-
-        return field.position;
-    }
-
-    /// <summary>
     /// 魔法の発動・破棄を行う
     /// 効果の完了を待ってから演出オブジェクトとカード本体をまとめて破棄する処理です
     /// 必ず「生きているオブジェクト(effectRunner)」側で実行させること
@@ -279,7 +316,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         yield return effect.Activate(caster, field, targetPosition);
 
         yield return null;
-        if(field != null) field.ReleaseReservation(targetPosition);
+        if (field != null) field.ReleaseReservation(targetPosition);
 
 
         // 発動後にエフェクトとカードを破棄する
