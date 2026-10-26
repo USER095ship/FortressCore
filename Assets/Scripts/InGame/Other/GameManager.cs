@@ -39,6 +39,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Vector3 nightCameraRotation = new Vector3(27f, -175f, 0f);
     [SerializeField] private float cameraMoveDuration = 0f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip DayTime; 
+    [SerializeField] private AudioClip NightTime;
+
     private Coroutine cameraMoveCoroutine;
 
     [Header("ラウンド開始設定")]
@@ -129,11 +133,8 @@ public class GameManager : MonoBehaviour
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
-        // ===== BGM処理ここに書いて =====
-
-
-
-        // ===============================
+        // BGM変更
+        BGMManager.Instance.ChangeBGM(DayTime);
 
         MoveCamera(dayCameraPosition, dayCameraRotation);
     }
@@ -155,11 +156,8 @@ public class GameManager : MonoBehaviour
 
         enemyGenerator.SetActive(true);
 
-        // ===== BGM処理ここに書いて =====
-
-
-
-        // ===============================
+        // BGM変更
+        BGMManager.Instance.ChangeBGM(NightTime);
 
         MoveCamera(nightCameraPosition, nightCameraRotation);
     }

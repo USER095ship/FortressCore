@@ -21,9 +21,4 @@ public class TowerHealth : Health
             Damage(maxHP / 30);
         }
     }
-
-    protected override void PlayDeathEffect()
-    {
-
-    }
 }
