@@ -55,12 +55,23 @@ public class CoreTower : Health
         }
         isDestroyed = true;
 
-        hideTarget.SetActive(false);
-
         Debug.Log("[" + owner + "]コアタワーが破壊されました");
 
-        GameEndDirector.Instance.PlayStart(towerPotision);
+        bool playerLost = owner == Owner.Player;
 
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.EndGame(playerLost);
+        }
+
+        if (GameEndDirector.Instance != null)
+        {
+            GameEndDirector.Instance.PlayStart(playerLost);
+        }
+        else
+        {
+            Debug.LogError("[CoreTower] GameEndDirector がシーンにありません");
+        }
     }
 
     protected override void PlayDeathEffect()

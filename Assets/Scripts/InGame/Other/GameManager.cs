@@ -229,6 +229,21 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(GameClearScene);
     }
 
+    /// <summary>
+    /// コアタワー破壊時に呼ぶ。状態だけ確定し、演出とリザルトは GameEndDirector に任せる
+    /// </summary>
+    /// <param name="playerLost"></param>
+    public void EndGame(bool playerLost)
+    {
+        if (currentState != GameState.Playing) return;
+
+        currentState = playerLost ? GameState.GameOver : GameState.Clear;
+        Time.timeScale = 0f;
+
+        if(playerLost) OnGameOver?.Invoke();
+        else OnGameClear?.Invoke();
+    }
+
     //  ===== 内部処理 =====
 
     /// <summary>
@@ -322,5 +337,4 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-
 }

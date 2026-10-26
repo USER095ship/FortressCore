@@ -109,12 +109,11 @@ public class GameEndDirector : MonoBehaviour
     }
 
     /// <summary>HPが0になったタワーを渡して呼ぶ。</summary>
-    public void PlayStart(Transform destroyedTower)
+    public void PlayStart(bool playerLost)
     {
         if (isPlaying) return;
         isPlaying = true;
 
-        bool playerLost = destroyedTower == playerTower.tower;
         TowerEffects target = playerLost ? playerTower : enemyTower;
         StartCoroutine(Sequence(target, playerLost));
     }
@@ -122,7 +121,7 @@ public class GameEndDirector : MonoBehaviour
     private IEnumerator Sequence(TowerEffects target, bool playerLost)
     {
         // BGMを止める
-        BGMManager.Instance.Stop();
+        if (BGMManager.Instance != null) BGMManager.Instance.Stop();
 
         // 他のゲームロジックを止める
         Time.timeScale = 0f;
