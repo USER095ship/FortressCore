@@ -7,13 +7,19 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameSceneController : MonoBehaviour
 {
+    private const string OptionSceneName = "OptionScene";
+
     private bool isLoadingOption = false;
+    private bool isBusy = false;
 
     private void Update()
     {
-        if(Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current == null) return;
+        if (isBusy) return;
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if(!isLoadingOption)
+            if (!isLoadingOption)
             {
                 AdditiveOptionScene();
             }
@@ -30,8 +36,12 @@ public class GameSceneController : MonoBehaviour
     private void AdditiveOptionScene()
     {
         isLoadingOption = true;
-        Time.timeScale = 0f;
-        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("OptionScene",LoadSceneMode.Additive);
+        isBusy = true;
+        GamePause.SetOptions(true);
+
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(OptionSceneName, LoadSceneMode.Additive);
+        if (asyncLoad == null) { isBusy = false; return; }
+        asyncLoad.completed += _ => isBusy = false;
     }
 
     /// <summary>
@@ -40,7 +50,11 @@ public class GameSceneController : MonoBehaviour
     private void RemoveOptionScene()
     {
         isLoadingOption = false;
-        Time.timeScale = 1.0f;
-        AsyncOperation asyncLoad = SceneManager.UnloadSceneAsync("OptionScene");
+        isBusy = true;
+        GamePause.SetOptions(false);
+
+        AsyncOperation asyncLoad = SceneManager.UnloadSceneAsync(OptionSceneName);
+        if (asyncLoad == null) { isBusy = false; return; }
+        asyncLoad.completed += _ => isBusy = false;
     }
 }

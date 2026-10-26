@@ -5416,6 +5416,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4523175062921413560, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5068352090029360510, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5338713772461997392, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -5524,6 +5532,10 @@ PrefabInstance:
       propertyPath: deckManager
       value: 
       objectReference: {fileID: 1142322164}
+    - target: {fileID: 8556116344788438980, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2399130040953481132, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
     m_RemovedGameObjects: []

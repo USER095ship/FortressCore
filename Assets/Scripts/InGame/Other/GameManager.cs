@@ -52,9 +52,6 @@ public class GameManager : MonoBehaviour
     public static event Action OnGameOver;
     public static event Action OnGameClear;
 
-    private string GameClearScene = "ResultScene";
-    private string GameOverScene = "ResultScene";
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -63,6 +60,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+        GamePause.ResetAll();
     }
 
     private void Start()
@@ -76,7 +74,6 @@ public class GameManager : MonoBehaviour
 
         // 必要分
         currentState = GameState.Playing;
-        Time.timeScale = 1f;
 
         SnapCamera(dayCameraPosition, dayCameraRotation);
     }
@@ -132,6 +129,12 @@ public class GameManager : MonoBehaviour
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
+        // ===== BGM処理ここに書いて =====
+
+
+
+        // ===============================
+
         MoveCamera(dayCameraPosition, dayCameraRotation);
     }
 
@@ -151,6 +154,12 @@ public class GameManager : MonoBehaviour
         deckUI.Close();
 
         enemyGenerator.SetActive(true);
+
+        // ===== BGM処理ここに書いて =====
+
+
+
+        // ===============================
 
         MoveCamera(nightCameraPosition, nightCameraRotation);
     }
@@ -189,56 +198,15 @@ public class GameManager : MonoBehaviour
 
     // ===== ゲームの勝敗処理 =====
 
-    public void GameOver()
-    {
-        if (currentState != GameState.Playing)
-        {
-            return;
-        }
-
-        currentState = GameState.GameOver;
-        Debug.Log("GameOver：自軍のコアタワーが破壊されました");
-
-        Time.timeScale = 0f;
-
-        if (OnGameOver != null)
-        {
-            OnGameOver.Invoke();
-        }
-
-        SceneManager.LoadScene(GameOverScene);
-    }
-
-    public void GameClear()
-    {
-        if (currentState != GameState.Playing)
-        {
-            return;
-        }
-
-        currentState = GameState.Clear;
-        Debug.Log("GameClear：敵軍のコアタワーを破壊しました");
-
-        Time.timeScale = 0f;
-
-        if (OnGameClear != null)
-        {
-            OnGameClear.Invoke();
-        }
-
-        SceneManager.LoadScene(GameClearScene);
-    }
-
     /// <summary>
     /// コアタワー破壊時に呼ぶ。状態だけ確定し、演出とリザルトは GameEndDirector に任せる
     /// </summary>
-    /// <param name="playerLost"></param>
     public void EndGame(bool playerLost)
     {
         if (currentState != GameState.Playing) return;
 
         currentState = playerLost ? GameState.GameOver : GameState.Clear;
-        Time.timeScale = 0f;
+        GamePause.SetEnded(true);
 
         if(playerLost) OnGameOver?.Invoke();
         else OnGameClear?.Invoke();

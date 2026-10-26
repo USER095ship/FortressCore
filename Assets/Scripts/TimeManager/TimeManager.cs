@@ -248,17 +248,17 @@ public class TimeManager : MonoBehaviour
 
     private void Freeze()
     {
-        if (freezeGameDuringTransition) Time.timeScale = 0f;
+        if (freezeGameDuringTransition)
+        {
+            GamePause.SetTransition(true);
+        }
     }
 
     private void Unfreeze()
     {
-        if (!freezeGameDuringTransition) return;
-
-        // ゲームオーバー/クリア中なら、止めたままにする
-        if(GameManager.Instance == null || GameManager.Instance.CurrentState == GameManager.GameState.Playing)
+        if (freezeGameDuringTransition)
         {
-            Time.timeScale = 1f;
+            GamePause.SetTransition(false);
         }
     }
 

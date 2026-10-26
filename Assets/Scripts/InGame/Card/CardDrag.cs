@@ -78,6 +78,18 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         }
     }
 
+    void OnEnable()
+    {
+        GameManager.OnGameOver += HandleGameEnd;
+        GameManager.OnGameClear += HandleGameEnd;
+    }
+
+    void OnDisable()
+    {
+        GameManager.OnGameOver -= HandleGameEnd;
+        GameManager.OnGameClear -= HandleGameEnd;
+    }
+
     void OnDestroy()
     {
         if (isDropped && !effectStarted && cardParent != null)
@@ -93,6 +105,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (isPlayingnow) return;
+
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
 
         IsDragging = true;
 
@@ -116,7 +130,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     public void OnDrag(PointerEventData eventData)
     {
-        if (isPlayingnow) return;
+        if (isPlayingnow || !IsDragging) return;
         transform.position = eventData.position;                // 今のマウスの位置をカードの位置にする
     }
 
@@ -125,6 +139,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     /// </summary>
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (!IsDragging) return;
+
         IsDragging = false;
 
         if (isDropped)
@@ -330,4 +346,15 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         }
     }
 
+    /// <summary>
+    /// ゲーム終了時、ドラッグ中・演出中のカードを片付ける。
+    /// すでに発動したカード(effectStarted)は、魔法側に任せる
+    /// </summary>
+    private void HandleGameEnd()
+    {
+        if (effectStarted) return;
+        if (!IsDragging && !isPlayingnow) return;
+
+        Destroy(gameObject);
+    }
 }
