@@ -19,6 +19,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
         CardDrag card = eventData.pointerDrag.GetComponent<CardDrag>(); // ƒhƒ‰ƒbƒO‚µ‚Ä‚«‚½î•ñ‚©‚çCardDrag‚ğæ“¾
         if (card == null) return;
 
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
         if (GameManager.Instance != null && !GameManager.Instance.IsNight) return;
 
         Vector3 dropWorldPos = ScreenPointToFieldPosition(eventData.position);
