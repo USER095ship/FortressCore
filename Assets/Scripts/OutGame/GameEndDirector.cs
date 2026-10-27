@@ -60,7 +60,9 @@ public class GameEndDirector : MonoBehaviour
     [SerializeField] private AudioSource jingleSource;
     [SerializeField] private AudioClip winJingle;
     [SerializeField] private AudioClip loseJingle;
-
+    [SerializeField] private AudioSource chargeSeSource;  // チャージ中にループ再生するAudioSource
+    [SerializeField] private AudioSource explosionSeSource;  // 爆発SE用のAudioSource
+    [SerializeField] private AudioClip explosionSe;          // 爆発SEのwav
 
     private bool isPlaying;
 
@@ -83,6 +85,20 @@ public class GameEndDirector : MonoBehaviour
             jingleSource.playOnAwake = false;
             jingleSource.loop = false;
             jingleSource.ignoreListenerPause = true;  // ポーズ処理でAudioListener.pauseを使っていても鳴らす
+        }
+
+        if (chargeSeSource != null)
+        {
+            chargeSeSource.playOnAwake = false;
+            chargeSeSource.loop = true;                  // ループ再生
+            chargeSeSource.ignoreListenerPause = true;
+        }
+
+        if (explosionSeSource != null)
+        {
+            explosionSeSource.playOnAwake = false;
+            explosionSeSource.loop = false;
+            explosionSeSource.ignoreListenerPause = true;
         }
 
         // タイムスケール0でも演出を動かせるようにする
@@ -121,19 +137,28 @@ public class GameEndDirector : MonoBehaviour
     private IEnumerator Sequence(TowerEffects target, bool playerLost)
     {
         // BGMを止める
-        if (BGMManager.Instance != null) BGMManager.Instance.Stop();
+        if (BGMManager.Instance != null) BGMManager.Instance.Stop(3f);
 
         // 他のゲームロジックを止める
         GamePause.SetEnded(true);
 
-        // --- 1. チャージ開始 + カメラ移動を同時に ---
+        // チャージ開始、カメラ移動を同時に
         if (target.chargeEffects != null) target.chargeEffects.Play();
+        if (chargeSeSource != null) chargeSeSource.Play();
         yield return MoveCameraTo(target);
 
-        // --- 2. カメラ移動後、数秒チャージ継続 → 爆発 ---
+        // カメラ移動後、数秒チャージ継続して爆発
         yield return new WaitForSecondsRealtime(chargeAfterCameraDuration);
 
         if (target.chargeEffects != null) target.chargeEffects.Stop();
+
+        if (chargeSeSource != null) chargeSeSource.Stop();
+
+        if (explosionSeSource != null && explosionSe != null)
+        {
+            explosionSeSource.PlayOneShot(explosionSe);
+        }
+
         if (target.explosionEffects != null)
         {
             target.explosionEffects.gameObject.SetActive(true);  // 先に有効化
@@ -153,7 +178,7 @@ public class GameEndDirector : MonoBehaviour
 
         StartCoroutine(Shake());
 
-        // --- 3. 爆発が終わりきる前に暗転 + リザルト表示 ---
+        // 暗転とリザルト表示
         float delay = Mathf.Min(fadeStartDelayAfterExplosion, explosionDuration - 0.1f);
         yield return new WaitForSecondsRealtime(Mathf.Max(0f, delay));
 

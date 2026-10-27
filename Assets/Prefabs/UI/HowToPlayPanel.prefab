@@ -190,11 +190,20 @@ MonoBehaviour:
   nextButton: {fileID: 5422324560305394695}
   closeButton: {fileID: 6775545856232128465}
   pages:
-  - {fileID: 21300000, guid: 9ce3c8ebda7012946ad91335def48080, type: 3}
-  - {fileID: 21300000, guid: d495260929f7f4d4d9cb24170418b709, type: 3}
-  - {fileID: 21300000, guid: 260c93d80246b3645bded77d09f5f4f0, type: 3}
-  - {fileID: 21300000, guid: 1ec6f5038eb031441939129fee669feb, type: 3}
-  - {fileID: 21300000, guid: 1a1b4461bde2b8a4e870cf518d5e9578, type: 3}
+  - {fileID: 21300000, guid: b461a43ecacfe994e9e03fd579bb1d75, type: 3}
+  - {fileID: 21300000, guid: ea54c8bf7522ca24e8c2523ad9b5516b, type: 3}
+  - {fileID: 21300000, guid: 1b37766fc91941a46afa9d751b92a151, type: 3}
+  - {fileID: 21300000, guid: 1caa92c55e2a4d043b6fb37716bcb274, type: 3}
+  - {fileID: 21300000, guid: 0d06a5ea3af4abf47ba9debc8de20543, type: 3}
+  - {fileID: 21300000, guid: 5f9d81a89ad3a204f92a7c2435d6e356, type: 3}
+  - {fileID: 21300000, guid: df3d597d1b0afe344abdde9681fd6507, type: 3}
+  - {fileID: 21300000, guid: 36b685eb2713da4438ccb3c28e7ecde7, type: 3}
+  - {fileID: 21300000, guid: 1bced62c8f63520489ebe4fd5bc96992, type: 3}
+  - {fileID: 21300000, guid: c3992e6e07fcb7046af79f58f4d0b786, type: 3}
+  - {fileID: 21300000, guid: 194cd43a5b7975e41ab2eb40112ddfdc, type: 3}
+  - {fileID: 21300000, guid: a74d51a41e856a0438c0f094f44a2e9e, type: 3}
+  - {fileID: 21300000, guid: 20067d53361a9fb49aa4be51ec0e7902, type: 3}
+  - {fileID: 21300000, guid: 025f9d976d023b640937946c95049950, type: 3}
 --- !u!1 &3715038125836249488
 GameObject:
   m_ObjectHideFlags: 0

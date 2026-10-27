@@ -488,6 +488,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerHealth
   maxHP: 300
   hpBar: {fileID: 5841290371906522869}
+  deathEffectPrefab: {fileID: 141433446842962269, guid: 3c8959c814479054c878acb0efee1b5b, type: 3}
+  effectLifeTime: 2
   currentHP: 0
   takeDamageInterval: 10
 --- !u!1 &8008629736662068685

@@ -13,7 +13,6 @@ public class CoreTower : Health
 
     [SerializeField] private Transform towerPotision;
 
-    [SerializeField] private GameObject hideTarget;
 
     private bool isDestroyed = false;
 
