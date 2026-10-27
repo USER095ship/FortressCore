@@ -561,8 +561,8 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 458664266}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 84}
-  m_LocalScale: {x: 2.9934442, y: 6.921702, z: 0.66422826}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.6813376, y: 8.512309, z: 0.8168679}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 760929666}
@@ -695,7 +695,7 @@ RectTransform:
   m_GameObject: {fileID: 705738685}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.8888228, y: 7.6037498, z: 1.7377546}
+  m_LocalScale: {x: 3.4761205, y: 9.149592, z: 2.0910401}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 760929666}
@@ -1510,6 +1510,7 @@ MonoBehaviour:
   transition: {fileID: 0}
   nightMessage: Night is Coming Soon
   dawnMessage: The Night Ends
+  gameStartMessage: Game Start
   nightBannerFormat: '{0}Day NightTime'
   dayBannerFormat: '{0}Day DayTime'
   freezeGameDuringTransition: 1
@@ -1557,8 +1558,8 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1267108544}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 201}
-  m_LocalScale: {x: 5.9387813, y: 13.290163, z: 1.0415401}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 7.4086294, y: 16.579477, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 760929666}
@@ -1979,7 +1980,6 @@ MonoBehaviour:
   currentHP: 0
   owner: 1
   towerPotision: {fileID: 0}
-  hideTarget: {fileID: 0}
 --- !u!1001 &2085434432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2137,7 +2137,6 @@ MonoBehaviour:
   currentHP: 0
   owner: 0
   towerPotision: {fileID: 0}
-  hideTarget: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

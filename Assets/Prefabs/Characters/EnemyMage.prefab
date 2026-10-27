@@ -536,7 +536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a92b9bbca06931488002972c94f7a3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageHealth
-  maxHP: 50
+  maxHP: 100
   hpBar: {fileID: 5491092495495323600}
   deathEffectPrefab: {fileID: 8915500580573861359, guid: 7508c1afa8f34e34283d291e1f4c6b3a, type: 3}
   effectLifeTime: 2
