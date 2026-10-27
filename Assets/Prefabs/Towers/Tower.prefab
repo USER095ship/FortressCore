@@ -466,7 +466,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerController
   attackRange: 20
   fireRate: 1
-  damage: 20
+  damage: 10
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128

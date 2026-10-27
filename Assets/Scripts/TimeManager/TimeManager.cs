@@ -37,6 +37,7 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private string nightMessage = "Night is Coming Soon";
     [SerializeField] private string dawnMessage = "The Night Ends";
     [Tooltip("切り替え後に出す文字。{0}が日数に置き換わる")]
+    [SerializeField] private string gameStartMessage = "Game Start";
     [SerializeField] private string nightBannerFormat = "{0}Day NightTime";
     [SerializeField] private string dayBannerFormat = "{0}Day DayTime";
     [Tooltip("暗転の開始からバナーが消えるまで、ゲーム全体を止める")]
@@ -114,6 +115,13 @@ public class TimeManager : MonoBehaviour
         globalLight.color = graddientSunriseToDay.Evaluate(1f);
         RenderSettings.fogColor = globalLight.color;
 
+        if(transition != null)
+        {
+            isTransitioning = true;
+            transition.SetCovered(gameStartMessage);
+            StartCoroutine(GameStartRoutine());
+        }
+
         if (OnDayStarted != null)
         {
             OnDayStarted.Invoke(days);
@@ -164,6 +172,22 @@ public class TimeManager : MonoBehaviour
     }
 
     // ===== 内部処理 =====
+    
+    /// <summary>
+    /// ゲーム開始時の暗転解除とバナー表示
+    /// </summary>
+    private IEnumerator GameStartRoutine()
+    {
+        yield return null;
+        Freeze();
+
+        yield return transition.Uncover();
+        yield return transition.ShowBanner(string.Format(dayBannerFormat, days));
+
+        Unfreeze();
+        isTransitioning = false;
+    }
+
     // ===== 昼夜の切り替え =====
 
     private IEnumerator StartNightRoutine()

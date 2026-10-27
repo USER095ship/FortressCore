@@ -253,7 +253,7 @@ MonoBehaviour:
     m_Bits: 576
   boxHalfExtents: {x: 1, y: 1, z: 0.5}
   attackRangeOffset: 2
-  damage: 25
+  damage: 50
   attackInterval: 1
 --- !u!195 &5484015836135878118
 NavMeshAgent:
@@ -342,7 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89434c350079a2d43a0a7ef4b8ede6fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoldierHealth
-  maxHP: 200
+  maxHP: 100
   hpBar: {fileID: 8677213725970616784}
   deathEffectPrefab: {fileID: 8915500580573861359, guid: 7508c1afa8f34e34283d291e1f4c6b3a, type: 3}
   effectLifeTime: 2

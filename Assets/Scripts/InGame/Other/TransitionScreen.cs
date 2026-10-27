@@ -39,6 +39,16 @@ public class TransitionScreen : MonoBehaviour
     }
 
     /// <summary>
+    /// フェードなしで、すぐに暗転状態にします(ゲーム開始時用)
+    /// </summary>
+    public void SetCovered(string message)
+    {
+        messageText.text = message;
+        canvasGroup.alpha = 1f;
+        canvasGroup.blocksRaycasts |= true;
+    }
+
+    /// <summary>
     /// 画面を隠す(暗転する)。終わるまで待てます
     /// </summary>
     public IEnumerator Cover(string message)
