@@ -16,6 +16,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
     public void OnDrop(PointerEventData eventData)                      // ドロップされたときに行う処理
     {
         if (eventData.pointerDrag == null) return;
+        if (Time.timeScale <= 0f) return;
         CardDrag card = eventData.pointerDrag.GetComponent<CardDrag>(); // ドラッグしてきた情報からCardDragを取得
         if (card == null) return;
 
