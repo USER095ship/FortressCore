@@ -5380,6 +5380,7 @@ MonoBehaviour:
   dropPlace: {fileID: 1422594763}
   enemyGenerator: {fileID: 1708003285}
   moneyUI: {fileID: 520673206}
+  nightTimeline: {fileID: 326170742}
   currentState: 0
   cameraTransform: {fileID: 330585546}
   dayCameraPosition: {x: 5, y: 15, z: 205}

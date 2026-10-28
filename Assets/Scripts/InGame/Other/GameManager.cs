@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject dropPlace;
     [SerializeField] private GameObject enemyGenerator;
     [SerializeField] private GameObject moneyUI;
+    [SerializeField] private GameObject nightTimeline;
 
     [Header("状態")]
     [SerializeField] private GameState currentState = GameState.Playing;
@@ -130,6 +131,7 @@ public class GameManager : MonoBehaviour
         shopManager.ResetShop();
         startNightButton.SetActive(true);
         moneyUI.SetActive(true);
+        nightTimeline.SetActive(false);
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
@@ -146,6 +148,7 @@ public class GameManager : MonoBehaviour
     {
         startNightButton.SetActive(false);
         moneyUI.SetActive(false);
+        nightTimeline.SetActive(true);
         playerHand.SetActive(true);
         dropPlace.SetActive(true);
         deckManager.StartRound(startDrawCount);
@@ -204,6 +207,13 @@ public class GameManager : MonoBehaviour
         if (currentState != GameState.Playing) return;
 
         currentState = playerLost ? GameState.GameOver : GameState.Clear;
+
+        // ===== 終了時に消したいオブジェクト・UI =====
+        playerHand.SetActive(false);
+        nightTimeline.SetActive(false);
+
+        // ==============================================
+
         GamePause.SetEnded(true);
 
         if(playerLost) OnGameOver?.Invoke();
