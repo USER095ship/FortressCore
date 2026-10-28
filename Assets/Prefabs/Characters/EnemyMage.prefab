@@ -418,6 +418,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1859409750899447189}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -623049135294584491}
   m_SourcePrefab: {fileID: 100100000, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
 --- !u!4 &8278996176889014331 stripped
 Transform:
@@ -463,6 +466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a6ea34c0f369e42a677a4fda4516eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
+  target: {fileID: 0}
   rotationSpeed: 10
 --- !u!114 &868919732911437789
 MonoBehaviour:
@@ -480,7 +484,6 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 576
-  searchInterval: 0.2
 --- !u!136 &5688158411278090824
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -543,3 +546,17 @@ MonoBehaviour:
   currentHP: 0
   bounty: 150
   dropCard: 1
+--- !u!114 &-623049135294584491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8768288040511156865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitController
+  state: 0
+  searchInterval: 0.2

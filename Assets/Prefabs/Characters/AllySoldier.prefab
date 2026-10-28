@@ -50,6 +50,7 @@ GameObject:
   - component: {fileID: 4458434691605401589}
   - component: {fileID: 3444278263029055690}
   - component: {fileID: 630144645359349478}
+  - component: {fileID: 1255290307184814752}
   m_Layer: 6
   m_Name: AllySoldier
   m_TagString: Ally
@@ -167,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a6ea34c0f369e42a677a4fda4516eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
+  target: {fileID: 0}
   rotationSpeed: 10
 --- !u!114 &3444278263029055690
 MonoBehaviour:
@@ -184,7 +186,6 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 1152
-  searchInterval: 0.2
 --- !u!136 &630144645359349478
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -208,6 +209,20 @@ CapsuleCollider:
   m_Height: 4.1175327
   m_Direction: 1
   m_Center: {x: 0, y: 1.5587664, z: 0}
+--- !u!114 &1255290307184814752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 186271225993849682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitController
+  state: 0
+  searchInterval: 0.2
 --- !u!1 &885959098735596613
 GameObject:
   m_ObjectHideFlags: 0

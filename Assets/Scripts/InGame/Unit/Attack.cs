@@ -121,7 +121,7 @@ public class Attack : MonoBehaviour
         // 攻撃アニメーションを再生
         PlayAttackAnimation();
 
-       
+
     }
 
 
@@ -195,13 +195,14 @@ public class Attack : MonoBehaviour
             return;
 
 
-        Health health = target.GetComponent<Health>();
+        // targetではなく、攻撃開始時に保存したattackTargetを使う
+        Health health = attackTarget.GetComponent<Health>();
 
         // Healthがない場合も攻撃しない
         if (health == null)
         {
             Debug.LogWarning(
-                $"{target.name} にHealth.csがありません。"
+                $"{attackTarget.name} にHealth.csがありません。"
             );
 
             return;
@@ -213,7 +214,7 @@ public class Attack : MonoBehaviour
 
         // 攻撃ログ
         Debug.Log(
-            $"{name} が {target.name} を攻撃しました。"
+            $"{name} が {attackTarget.name} を攻撃しました。"
         );
 
         // 今回の攻撃対象をクリア
@@ -251,5 +252,5 @@ public class Attack : MonoBehaviour
         );
     }
 
-   
+
 }
