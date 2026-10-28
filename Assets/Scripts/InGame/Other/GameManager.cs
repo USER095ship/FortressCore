@@ -28,6 +28,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject enemyGenerator;
     [SerializeField] private GameObject moneyUI;
     [SerializeField] private GameObject nightTimeline;
+    [SerializeField] private GameObject hpBarAllyMainTower;
+    [SerializeField] private GameObject hpBarEnemyMainTower;
+
 
     [Header("状態")]
     [SerializeField] private GameState currentState = GameState.Playing;
@@ -211,7 +214,8 @@ public class GameManager : MonoBehaviour
         // ===== 終了時に消したいオブジェクト・UI =====
         playerHand.SetActive(false);
         nightTimeline.SetActive(false);
-
+        hpBarAllyMainTower.SetActive(false);
+        hpBarEnemyMainTower.SetActive(false);
         // ==============================================
 
         GamePause.SetEnded(true);

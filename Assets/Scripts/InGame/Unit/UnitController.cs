@@ -103,9 +103,25 @@ public class UnitController : MonoBehaviour
     /// </summary>
     private void UpdateCombat()
     {
-        // ターゲットが存在する間は攻撃・移動を続ける
+        // ターゲットが存在する場合
         if (target != null)
+        {
+            // メインタワーを狙っている間は、より近い相手が現れたら切り替える
+            // (元のSearchが target == mainTower のとき再索敵していた動きを再現)
+            if (target == mainTower)
+            {
+                Transform nearest = search.FindNearest();
+
+                if (nearest != null && nearest != target)
+                {
+                    SetTarget(nearest);
+
+                    Debug.Log($"{name} : 近くの相手に切り替えます → {nearest.name}");
+                }
+            }
+
             return;
+        }
 
         // ターゲットが倒れたのでタワーへ向かう
         state = State.MoveToTower;

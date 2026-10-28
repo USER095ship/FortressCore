@@ -58,7 +58,9 @@ public class EnemyGenerator : MonoBehaviour
         {
             soldierSpawnTimer = 0f;
 
-            SpawnEnemySoldier();
+            //SpawnEnemySoldier();
+            SpawnEnemyGiant();
+
         }
 
         if (giantSpawnTimer > giantSpawnInterval)

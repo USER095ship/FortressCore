@@ -4,26 +4,30 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
-/// æ¼”å‡ºç¢ºèªç”¨ã®ãƒ†ã‚¹ãƒˆã‚¹ã‚¯ãƒªãƒ—ãƒˆã€‚å®Œæˆã—ãŸã‚‰å‰Šé™¤ã—ã¦OKã€‚
-/// 1ã‚­ãƒ¼: æ•µã‚¿ãƒ¯ãƒ¼ã‚’ç ´å£Š (GameClear)
-/// 2ã‚­ãƒ¼: è‡ªåˆ†ã®ã‚¿ãƒ¯ãƒ¼ã‚’ç ´å£Š (GameOver)
-/// Rã‚­ãƒ¼: ã‚·ãƒ¼ãƒ³ã‚’èª­ã¿è¾¼ã¿ç›´ã—ã¦ã‚„ã‚Šç›´ã™
+/// ‰‰oŠm”F—p‚ÌƒeƒXƒgƒXƒNƒŠƒvƒgBŠ®¬‚µ‚½‚çíœ‚µ‚ÄOKB
+/// 1ƒL[: “Gƒ^ƒ[‚ğ”j‰ó (GameClear)
+/// 2ƒL[: ©•ª‚Ìƒ^ƒ[‚ğ”j‰ó (GameOver)
+/// RƒL[: ƒV[ƒ“‚ğ“Ç‚İ‚İ’¼‚µ‚Ä‚â‚è’¼‚·
 /// </summary>
 public class GameEndTester : MonoBehaviour
 {
     [SerializeField] private Transform playerTower;
     [SerializeField] private Transform enemyTower;
 
+    [SerializeField] private GameObject timeManager;
+
+   
+
     private void Update()
     {
         if (WasPressed(KeyCode.Alpha1))
         {
-            Debug.Log("[Tester] æ•µã‚¿ãƒ¯ãƒ¼ç ´å£Š â†’ GameClear");
+            Debug.Log("[Tester] “Gƒ^ƒ[”j‰ó ¨ GameClear");
             GameEndDirector.Instance.PlayStart(enemyTower);
         }
         else if (WasPressed(KeyCode.Alpha2))
         {
-            Debug.Log("[Tester] è‡ªåˆ†ã®ã‚¿ãƒ¯ãƒ¼ç ´å£Š â†’ GameOver");
+            Debug.Log("[Tester] ©•ª‚Ìƒ^ƒ[”j‰ó ¨ GameOver");
             GameEndDirector.Instance.PlayStart(playerTower);
         }
         else if (WasPressed(KeyCode.R))
@@ -32,9 +36,13 @@ public class GameEndTester : MonoBehaviour
             UnityEngine.SceneManagement.SceneManager.LoadScene(
                 UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
         }
+
+       
+
+        
     }
 
-    // æ–°æ—§ã©ã¡ã‚‰ã®Inputè¨­å®šã§ã‚‚å‹•ãã‚ˆã†ã«ã—ã¦ã„ã‚‹
+    // V‹Œ‚Ç‚¿‚ç‚ÌInputİ’è‚Å‚à“®‚­‚æ‚¤‚É‚µ‚Ä‚¢‚é
     private bool WasPressed(KeyCode key)
     {
 #if ENABLE_INPUT_SYSTEM
@@ -45,6 +53,8 @@ public class GameEndTester : MonoBehaviour
             case KeyCode.Alpha1: return kb.digit1Key.wasPressedThisFrame;
             case KeyCode.Alpha2: return kb.digit2Key.wasPressedThisFrame;
             case KeyCode.R: return kb.rKey.wasPressedThisFrame;
+            case KeyCode.E: return kb.eKey.wasPressedThisFrame;
+
             default: return false;
         }
 #else
