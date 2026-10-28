@@ -11415,6 +11415,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TransitionCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 3786575830721710342, guid: f54cb992cc068c4488f3f2beb04b4d8e, type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6850882793841149501, guid: f54cb992cc068c4488f3f2beb04b4d8e, type: 3}
       propertyPath: m_Pivot.x
       value: 0

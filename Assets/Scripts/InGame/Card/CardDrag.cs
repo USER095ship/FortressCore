@@ -106,6 +106,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     {
         if (isPlayingnow) return;
 
+        if (Time.timeScale <= 0f) return;
+
         if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
 
         IsDragging = true;
