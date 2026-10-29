@@ -1294,6 +1294,63 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!1001 &527536118
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 209.06737
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -834.5312
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 311347185033033344, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874791081580652292, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: m_Name
+      value: BGMManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
 --- !u!1 &528191895
 GameObject:
   m_ObjectHideFlags: 0
@@ -1495,6 +1552,14 @@ PrefabInstance:
       propertyPath: time
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 9024970379701328176, guid: 2b2d8c5327cda704499a8147b22a4fea, type: 3}
+      propertyPath: enemyTower
+      value: 
+      objectReference: {fileID: 1988751595}
+    - target: {fileID: 9024970379701328176, guid: 2b2d8c5327cda704499a8147b22a4fea, type: 3}
+      propertyPath: playerTower
+      value: 
+      objectReference: {fileID: 120108663867556943}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1891,17 +1956,17 @@ MonoBehaviour:
   maxHandSize: 8
   startingCards:
   - cardPrefab: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
-    count: 0
+    count: 6
   - cardPrefab: {fileID: 2832728148559567569, guid: f63e7e7ed43890844956ee518b689aa0, type: 3}
-    count: 0
+    count: 2
   - cardPrefab: {fileID: 2832728148559567569, guid: 3eebf9dc50eb7a441b0f84dd32f8a260, type: 3}
-    count: 0
+    count: 2
   - cardPrefab: {fileID: 3109319871397581573, guid: d6155f61c3e5afe43bbb9fa268efd334, type: 3}
-    count: 10
+    count: 2
   - cardPrefab: {fileID: 2832728148559567569, guid: 6b5097cbc12bc7c4fa68bc5da780cf83, type: 3}
-    count: 0
+    count: 4
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
-    count: 0
+    count: 4
   autoDraw: 1
   drawInterval: 10
   restoreUsedCards: 1
@@ -3527,3 +3592,4 @@ SceneRoots:
   - {fileID: 1807028541}
   - {fileID: 1189394165}
   - {fileID: 819744804}
+  - {fileID: 527536118}

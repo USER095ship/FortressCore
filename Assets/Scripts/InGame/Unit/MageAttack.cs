@@ -11,7 +11,15 @@ public class MageAttack : Attack
         if (attackTarget == null)
             return;
 
-        Shooting(attackTarget);
+        Shooting(target);
+
+        // UŒ‚ƒƒO
+        Debug.Log(
+            $"{name} ‚ª {target.name} ‚ğUŒ‚‚µ‚Ü‚µ‚½B"
+        );
+
+        // ¡‰ñ‚ÌUŒ‚‘ÎÛ‚ğƒNƒŠƒA
+        attackTarget = null;
     }
 
     private void Shooting(Transform target)

@@ -14,9 +14,6 @@ public class GameEndTester : MonoBehaviour
     [SerializeField] private Transform playerTower;
     [SerializeField] private Transform enemyTower;
 
-    [SerializeField] private GameObject timeManager;
-
-   
 
     private void Update()
     {

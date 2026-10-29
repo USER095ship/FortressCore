@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(UnitController))]
 public class Attack : MonoBehaviour
 {
     // 攻撃対象
@@ -7,8 +8,11 @@ public class Attack : MonoBehaviour
     [SerializeField]
     private LayerMask attackTargetLayer;
 
-    // 現在のターゲット
-    protected Transform target;
+    // ターゲットと状態を持つ司令塔
+    private UnitController controller;
+
+    // 現在のターゲット(UnitControllerが持っている)
+    protected Transform target => controller.Target;
 
     // 現在再生中の攻撃の対象
     protected Transform attackTarget;
@@ -61,6 +65,8 @@ public class Attack : MonoBehaviour
 
     private void Awake()
     {
+        controller = GetComponent<UnitController>();
+
         // 子オブジェクトを含めてAnimatorを取得
         animator = GetComponentInChildren<Animator>();
 
@@ -73,15 +79,6 @@ public class Attack : MonoBehaviour
         }
     }
 
-
-
-    /// <summary>
-    /// 攻撃するターゲットを設定
-    /// </summary>
-    public void SetTarget(Transform newTarget)
-    {
-        target = newTarget;
-    }
 
     // Animation Eventから呼び出す
     // 実際の攻撃タイミング
@@ -195,14 +192,13 @@ public class Attack : MonoBehaviour
             return;
 
 
-        // targetではなく、攻撃開始時に保存したattackTargetを使う
-        Health health = attackTarget.GetComponent<Health>();
+        Health health = target.GetComponent<Health>();
 
         // Healthがない場合も攻撃しない
         if (health == null)
         {
             Debug.LogWarning(
-                $"{attackTarget.name} にHealth.csがありません。"
+                $"{target.name} にHealth.csがありません。"
             );
 
             return;
@@ -214,7 +210,7 @@ public class Attack : MonoBehaviour
 
         // 攻撃ログ
         Debug.Log(
-            $"{name} が {attackTarget.name} を攻撃しました。"
+            $"{name} が {target.name} を攻撃しました。"
         );
 
         // 今回の攻撃対象をクリア
