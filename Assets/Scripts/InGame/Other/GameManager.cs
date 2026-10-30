@@ -175,6 +175,7 @@ public class GameManager : MonoBehaviour
 
         EnemyDestroy();
         AllyDestroy();
+        TrapZone.DestroyAll();
     }
 
     // ===== ŠO•”‚©‚çŒÄ‚ÔAPI =====
