@@ -1967,6 +1967,8 @@ MonoBehaviour:
     count: 4
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
     count: 4
+  - cardPrefab: {fileID: 2832728148559567569, guid: 2ccbd7780402ce34eb3cd7bdea2ad5fb, type: 3}
+    count: 2
   autoDraw: 1
   drawInterval: 10
   restoreUsedCards: 1
@@ -3348,6 +3350,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eda187682b120864d9ef33b52d2194fa, type: 2}
   - {fileID: 11400000, guid: 3647e38b4613b0e47a543707f4e54509, type: 2}
   - {fileID: 11400000, guid: 0246f8e468d43d8448dae44e6043bd88, type: 2}
+  - {fileID: 11400000, guid: 6426df13f65b08d4aa62f0fa586ce0f0, type: 2}
   displayCount: 4
   shopPanel: {fileID: 177494613}
   pauseGameWhileOpen: 0
