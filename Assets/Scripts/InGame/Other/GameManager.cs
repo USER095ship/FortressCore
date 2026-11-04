@@ -43,6 +43,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Vector3 nightCameraRotation = new Vector3(27f, -175f, 0f);
     [SerializeField] private float cameraMoveDuration = 0f;
 
+    [SerializeField] private NightCameraController nightCameraController;
+
     [Header("Audio")]
     [SerializeField] private AudioClip DayTime; 
     [SerializeField] private AudioClip NightTime;
@@ -141,6 +143,8 @@ public class GameManager : MonoBehaviour
         // BGMïœçX
         BGMManager.Instance.ChangeBGM(DayTime);
 
+        if (nightCameraController != null) nightCameraController.End();
+
         MoveCamera(dayCameraPosition, dayCameraRotation);
     }
 
@@ -166,6 +170,7 @@ public class GameManager : MonoBehaviour
         BGMManager.Instance.ChangeBGM(NightTime);
 
         MoveCamera(nightCameraPosition, nightCameraRotation);
+        if (nightCameraController != null) nightCameraController.Begin(nightCameraPosition);
     }
 
     /// <summary>

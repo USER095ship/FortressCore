@@ -1,0 +1,190 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using System.Collections.Generic;
+
+/// <summary>
+/// 夜の間だけ、範囲制限付きでカメラの移動とズームを行う
+/// </summary>
+public class NightCameraController : MonoBehaviour
+{
+    [SerializeField] private Transform cameraTransform;
+
+    [Header("移動(基準位置からの範囲、カメラの向きが基準)")]
+    [SerializeField] private float moveSpeed = 15f;
+    [Tooltip("奥(カメラが向いている方向)へ動ける量")]
+    [SerializeField] private float panForward = 25f;
+    [Tooltip("手前(カメラ側)へ動ける量")]
+    [SerializeField] private float panBack = 5f;
+    [Tooltip("左へ動ける量")]
+    [SerializeField] private float panLeft = 8f;
+    [Tooltip("右へ動ける量")]
+    [SerializeField] private float panRight = 8f;
+
+    [Header("ズーム")]
+    [Tooltip("ホイール1目盛りで動く量")]
+    [SerializeField] private float zoomStep = 3f;
+    [Tooltip("基準位置から近づける最大量")]
+    [SerializeField] private float zoomInMax = 4f;
+    [Tooltip("基準位置から離れられる最大量")]
+    [SerializeField] private float zoomOutMax = 12f;
+    [Tooltip("ONなら、カードの上にマウスがあるときと、マウスの左クリックをしている間はズームしない")]
+    [SerializeField] private bool blockZoomOverCards = true;
+
+    [Header("なめらかさ")]
+    [Tooltip("大きいほど素早く追従する。0なら補間なし")]
+    [SerializeField] private float smoothing = 12f;
+
+    private bool active;
+    private Vector3 basePosition;
+    private Quaternion flatRotation;
+    private Vector2 panTarget, panCurrent;
+    private float zoomTarget, zoomCurrent;
+
+    private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+
+    /// <summary>
+    /// 夜の開始時に呼んでください。基準位置に戻し、操作を有効にします
+    /// </summary>
+    public void Begin(Vector3 nightBasePosition)
+    {
+        basePosition = nightBasePosition;
+        flatRotation = Quaternion.Euler(0f, cameraTransform.localRotation.eulerAngles.y, 0f);
+        panTarget = panCurrent = Vector2.zero;
+        zoomTarget = zoomCurrent = 0f;
+        active = true;
+    }
+
+    /// <summary>
+    /// 昼の開始時に呼んでください。操作を無効にします
+    /// </summary>
+    public void End()
+    {
+        active = false;
+    }
+
+    private void LateUpdate()
+    {
+        if (!active || cameraTransform == null) return;
+
+        // ゲーム終了後は、GameEndDirector がカメラを動かすので触らない
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
+
+        // 遷移中・オプション中など、ゲームが止まっている間は動かさない
+        if (Time.timeScale <= 0f) return;
+
+        ReadInput();
+        Smooth();
+        Apply();
+    }
+
+    private void ReadInput()
+    {
+        // ---- 移動 ----
+        Keyboard kb = Keyboard.current;
+        if(kb != null)
+        {
+            float h = 0f, v = 0f;
+            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) h += 1f;
+            if (kb.aKey.isPressed || kb.rightArrowKey.isPressed) h -= 1f;
+            if (kb.wKey.isPressed || kb.rightArrowKey.isPressed) v += 1f;
+            if (kb.sKey.isPressed || kb.rightArrowKey.isPressed) v -= 1f;
+
+            if(h != 0f || v != 0f)
+            {
+                Vector2 dir = new Vector2(h, v);
+                if (dir.sqrMagnitude > 1f) dir.Normalize();
+
+                panTarget += dir * (moveSpeed * Time.deltaTime);
+                panTarget.x = Mathf.Clamp(panTarget.x, -panLeft, panRight);
+                panTarget.y = Mathf.Clamp(panTarget.y, -panBack, panForward);
+            }
+
+        }
+
+        // ---- ズーム ----
+        Mouse mouse = Mouse.current;
+        if(mouse != null)
+        {
+            float scroll = mouse.scroll.ReadValue().y;
+            if(scroll != 0f && !IsZoomBlocked(mouse))
+            {
+                // 環境によって値の大きさが違うので、向きだけを使って1目盛り分動かす
+                zoomTarget += Mathf.Sign(scroll) * zoomStep;
+                zoomTarget = Mathf.Clamp(zoomTarget, -zoomOutMax, zoomInMax);
+            }
+        }
+    }
+
+    /// <summary>
+    /// ズームを無効にする条件
+    /// ・マウスがカードの上にある
+    /// ・マウスの左ボタンを押している(カードのドラッグ中を含む)
+    /// </summary>
+    private bool IsZoomBlocked(Mouse mouse)
+    {
+        if (!blockZoomOverCards) return false;
+        if (mouse.leftButton.isPressed) return true;
+        return IsPointerOverCard(mouse.position.ReadValue());
+    }
+
+    private bool IsPointerOverCard(Vector2 screenPos)
+    {
+        if (EventSystem.current == null) return false;
+
+        PointerEventData data = new PointerEventData(EventSystem.current) { position = screenPos };
+        uiHits.Clear();
+        EventSystem.current.RaycastAll(data, uiHits);
+
+        foreach(RaycastResult hit in uiHits)
+        {
+            if (hit.gameObject.GetComponentInParent<CardDrag>() != null) return true;
+        }
+
+        return false;
+    }
+
+    private void Smooth()
+    {
+        if(smoothing <= 0f)
+        {
+            panCurrent = panTarget;
+            zoomCurrent = zoomTarget;
+            return;
+        }
+
+        // フレームレートに依存しない補間
+        float t = 1f - Mathf.Exp(-smoothing * Time.deltaTime);
+        panCurrent = Vector2.Lerp(panCurrent, panTarget, t);
+        zoomCurrent = Mathf.Lerp(zoomCurrent, zoomTarget, t);
+    }
+
+    private void Apply()
+    {
+        // GameManager が localPosition でカメラを置いているので、合わせる
+        Vector3 pan = flatRotation * new Vector3(panCurrent.x, 0f, panCurrent.y);
+        Vector3 zoom = cameraTransform.localRotation * Vector3.forward * zoomCurrent;
+
+        cameraTransform.localPosition = basePosition + pan + zoom;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (cameraTransform == null) return;
+
+        Quaternion flat = Quaternion.Euler(0f, cameraTransform.rotation.eulerAngles.y, 0f);
+        Vector3 origin = cameraTransform.position;
+
+        Vector3 a = origin + flat * new Vector3(-panLeft, 0f, panForward);
+        Vector3 b = origin + flat * new Vector3(panRight, 0f, panForward);
+        Vector3 c = origin + flat * new Vector3(panRight, 0f, -panBack);
+        Vector3 d = origin + flat * new Vector3(-panLeft, 0f, -panBack);
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawLine(a, b);
+        Gizmos.DrawLine(b, c);
+        Gizmos.DrawLine(c, d);
+        Gizmos.DrawLine(d, a);
+
+    }
+}

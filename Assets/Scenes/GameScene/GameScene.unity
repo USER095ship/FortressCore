@@ -455,6 +455,7 @@ GameObject:
   m_Component:
   - component: {fileID: 310861788}
   - component: {fileID: 310861787}
+  - component: {fileID: 310861789}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -491,9 +492,10 @@ MonoBehaviour:
   cameraTransform: {fileID: 330585546}
   dayCameraPosition: {x: 5, y: 15, z: 205}
   dayCameraRotation: {x: 30, y: -85, z: 0}
-  nightCameraPosition: {x: 2, y: 22, z: 47}
-  nightCameraRotation: {x: 27, y: -175, z: 0}
+  nightCameraPosition: {x: 30, y: 30, z: 11}
+  nightCameraRotation: {x: 40, y: -80, z: 0}
   cameraMoveDuration: 0
+  nightCameraController: {fileID: 310861789}
   DayTime: {fileID: 8300000, guid: 951212d404ec40b4fa30653c6adc95a2, type: 3}
   NightTime: {fileID: 8300000, guid: d2cb1bf0c9c9cde46b099b293e8852cd, type: 3}
   startDrawCount: 5
@@ -512,6 +514,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &310861789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310861786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efa3cf557ff009c419596a4861fd72d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightCameraController
+  cameraTransform: {fileID: 330585546}
+  moveSpeed: 15
+  panForward: 25
+  panBack: 5
+  panLeft: 8
+  panRight: 8
+  zoomStep: 3
+  zoomInMax: 4
+  zoomOutMax: 20
+  blockZoomOverCards: 1
+  smoothing: 12
 --- !u!1001 &326170738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -921,13 +946,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.010182769, y: -0.9714444, z: 0.23322316, w: 0.04241429}
-  m_LocalPosition: {x: 2, y: 22, z: 47}
+  m_LocalRotation: {x: 0.2620026, y: -0.60402274, z: 0.21984623, w: 0.71984637}
+  m_LocalPosition: {x: 30, y: 30, z: 11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 27, y: -175, z: 0}
+  m_LocalEulerAnglesHint: {x: 40, y: -80, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1956,7 +1981,7 @@ MonoBehaviour:
   maxHandSize: 8
   startingCards:
   - cardPrefab: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
-    count: 0
+    count: 6
   - cardPrefab: {fileID: 2832728148559567569, guid: f63e7e7ed43890844956ee518b689aa0, type: 3}
     count: 2
   - cardPrefab: {fileID: 2832728148559567569, guid: 3eebf9dc50eb7a441b0f84dd32f8a260, type: 3}
@@ -1968,7 +1993,7 @@ MonoBehaviour:
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
     count: 4
   - cardPrefab: {fileID: 2832728148559567569, guid: 2ccbd7780402ce34eb3cd7bdea2ad5fb, type: 3}
-    count: 12
+    count: 2
   autoDraw: 1
   drawInterval: 10
   restoreUsedCards: 1

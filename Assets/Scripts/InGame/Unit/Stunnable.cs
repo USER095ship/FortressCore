@@ -52,7 +52,7 @@ public class Stunnable : MonoBehaviour
         if (!isStunned) BeginStun();
 
         // 既にエフェクトが出ている場合は、重ねて出さない
-        if(effectPrefab != null && currentEffect == null)
+        if (effectPrefab != null && currentEffect == null)
         {
             SpawnEffect(effectPrefab, effectOffset);
         }
@@ -81,11 +81,11 @@ public class Stunnable : MonoBehaviour
         {
             agentSpeedBefore = agent.speed;
             agent.isStopped = true;
-            agent.velocity  = Vector3.zero;
+            agent.velocity = Vector3.zero;
             agent.speed = 0f;
         }
 
-        if(animator != null)
+        if (animator != null)
         {
             animatorSpeedBefore = animator.speed;
             animator.speed = 0f;
@@ -115,9 +115,9 @@ public class Stunnable : MonoBehaviour
     {
         disabledByStun.Clear();
 
-        if(disableAllOtherScripts)
+        if (disableAllOtherScripts)
         {
-            foreach(MonoBehaviour script in GetComponents<MonoBehaviour>())
+            foreach (MonoBehaviour script in GetComponents<MonoBehaviour>())
             {
                 if (script == null || script == this) continue;
                 if (script is Health) continue;
@@ -130,9 +130,9 @@ public class Stunnable : MonoBehaviour
         }
 
         // 手動で指定されたもの
-        if(disableWhileStunned != null)
+        if (disableWhileStunned != null)
         {
-            foreach(MonoBehaviour script in disableWhileStunned)
+            foreach (MonoBehaviour script in disableWhileStunned)
             {
                 if (script == null || !script.enabled) continue;
 
@@ -144,7 +144,7 @@ public class Stunnable : MonoBehaviour
 
     private void EnableScripts()
     {
-        foreach(MonoBehaviour script in disabledByStun)
+        foreach (MonoBehaviour script in disabledByStun)
         {
             if (script != null) script.enabled = true;
         }
