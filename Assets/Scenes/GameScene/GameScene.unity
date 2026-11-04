@@ -11713,6 +11713,8 @@ MonoBehaviour:
     count: 2
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
     count: 2
+  - cardPrefab: {fileID: 2832728148559567569, guid: 2ccbd7780402ce34eb3cd7bdea2ad5fb, type: 3}
+    count: 2
   autoDraw: 1
   drawInterval: 10
   restoreUsedCards: 1

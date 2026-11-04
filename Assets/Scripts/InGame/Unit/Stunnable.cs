@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,15 +9,25 @@ using UnityEngine.AI;
 /// </summary>
 public class Stunnable : MonoBehaviour
 {
-    [Tooltip("スタン中に無効にするスクリプト(独自の移動処理、攻撃処理など)")]
+    [Header("スタン中に止めるスクリプト")]
+    [Tooltip("ONなら、この敵に付いている他のスクリプトを全て無効にする(Health系とこのスクリプトは除く)")]
+    [SerializeField] private bool disableAllOtherScripts = true;
+    [Tooltip("ONのとき、止めたくないスクリプト")]
+    [SerializeField] private MonoBehaviour[] keepEnabled;
+    [Tooltip("OFFのとき、止めたいスクリプトを手動で指定する")]
     [SerializeField] private MonoBehaviour[] disableWhileStunned;
+
 
     private NavMeshAgent agent;
     private Animator animator;
+
     private float animatorSpeedBefore = 1f;
+    private float agentSpeedBefore;
+
     private float remaining;
     private bool isStunned;
     private GameObject currentEffect;
+    private readonly List<MonoBehaviour> disabledByStun = new List<MonoBehaviour>();
 
     public bool IsStunned => isStunned;
 
@@ -56,14 +67,22 @@ public class Stunnable : MonoBehaviour
         if (remaining <= 0f) EndStun();
     }
 
+    private void OnDestroy()
+    {
+        // スタン中に破棄されたらエフェクトも破棄
+        RemoveEffect();
+    }
+
     private void BeginStun()
     {
         isStunned = true;
 
         if (agent != null && agent.enabled && agent.isOnNavMesh)
         {
+            agentSpeedBefore = agent.speed;
             agent.isStopped = true;
             agent.velocity  = Vector3.zero;
+            agent.speed = 0f;
         }
 
         if(animator != null)
@@ -72,19 +91,67 @@ public class Stunnable : MonoBehaviour
             animator.speed = 0f;
         }
 
-        SetScripts(false);
+        DisableScripts();
     }
 
     private void EndStun()
     {
         isStunned = false;
 
-        if (agent != null && agent.enabled && agent.isOnNavMesh) agent.isStopped = false;
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            agent.speed = agentSpeedBefore;
+            agent.isStopped = false;
+        }
         if (animator != null) animator.speed = animatorSpeedBefore;
 
-        SetScripts(true);
+        EnableScripts();
         RemoveEffect();
     }
+
+    //  ===== スクリプトの停止/再開 =====
+
+    private void DisableScripts()
+    {
+        disabledByStun.Clear();
+
+        if(disableAllOtherScripts)
+        {
+            foreach(MonoBehaviour script in GetComponents<MonoBehaviour>())
+            {
+                if (script == null || script == this) continue;
+                if (script is Health) continue;
+                if (!script.enabled) continue;
+                if (keepEnabled != null && System.Array.IndexOf(keepEnabled, script) >= 0) continue;
+
+                script.enabled = false;
+                disabledByStun.Add(script);
+            }
+        }
+
+        // 手動で指定されたもの
+        if(disableWhileStunned != null)
+        {
+            foreach(MonoBehaviour script in disableWhileStunned)
+            {
+                if (script == null || !script.enabled) continue;
+
+                script.enabled = false;
+                disabledByStun.Add(script);
+            }
+        }
+    }
+
+    private void EnableScripts()
+    {
+        foreach(MonoBehaviour script in disabledByStun)
+        {
+            if (script != null) script.enabled = true;
+        }
+        disabledByStun.Clear();
+    }
+
+    // ===== エフェクト =====
 
     private void SpawnEffect(GameObject prefab, Vector3 offset)
     {
@@ -97,15 +164,5 @@ public class Stunnable : MonoBehaviour
     {
         if (currentEffect != null) Destroy(currentEffect);
         currentEffect = null;
-    }
-
-    private void SetScripts(bool enable)
-    {
-        if (disableWhileStunned == null) return;
-
-        foreach(MonoBehaviour script in disableWhileStunned)
-        {
-            if (script != null) script.enabled = enable;
-        }
     }
 }
