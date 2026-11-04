@@ -117,6 +117,9 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 50
   attackInterval: 0.5
+  attackEffectPrefab: {fileID: 0}
+  attackEffectPoint: {fileID: 0}
+  attackEffectDestroyTime: 2
 --- !u!114 &4539936439063966848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,7 +171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a6ea34c0f369e42a677a4fda4516eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  target: {fileID: 0}
   rotationSpeed: 10
 --- !u!114 &3444278263029055690
 MonoBehaviour:
@@ -186,6 +188,7 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 1152
+  searchInterval: 0.2
 --- !u!136 &630144645359349478
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -221,8 +224,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  state: 0
-  searchInterval: 0.2
 --- !u!1 &885959098735596613
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,6 +680,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9183390284914987173}
+  - {fileID: 4952658450005923644}
   m_Father: {fileID: 3298873025634509739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3473942538732888015
@@ -1388,6 +1390,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2750873501480206507}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7221422328766754383
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4952658450005923644}
+  m_Layer: 6
+  m_Name: AttackEffectPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4952658450005923644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7221422328766754383}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1720658365985302987}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7352309469082639938
 GameObject:

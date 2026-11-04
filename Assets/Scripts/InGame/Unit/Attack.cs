@@ -62,6 +62,17 @@ public class Attack : MonoBehaviour
     Animator.StringToHash("Attack");
 
 
+    [Header("Attack_Effect")]
+    [SerializeField]
+    private GameObject attackEffectPrefab;
+
+    [SerializeField]
+    private Transform attackEffectPoint;
+
+    [SerializeField]
+    private float attackEffectDestroyTime = 2f;
+
+
 
     private void Awake()
     {
@@ -84,6 +95,8 @@ public class Attack : MonoBehaviour
     // 実際の攻撃タイミング
     public void AnimationAttack()
     {
+        AnimationAttackEffect();
+
         ActualAttack();
     }
 
@@ -217,6 +230,33 @@ public class Attack : MonoBehaviour
         attackTarget = null;
     }
 
+    // 攻撃演出の再生
+    public void AnimationAttackEffect()
+    {
+        if (attackEffectPrefab == null)
+            return;
+
+        if (attackEffectPoint == null)
+            return;
+
+        GameObject effect = Instantiate(
+            attackEffectPrefab,
+            attackEffectPoint.position,
+            attackEffectPoint.rotation
+        );
+
+        // Particle Systemを再生
+        ParticleSystem[] particles =
+            effect.GetComponentsInChildren<ParticleSystem>();
+
+        foreach (ParticleSystem particle in particles)
+        {
+            particle.Play();
+        }
+
+        // 一定時間後に削除
+        Destroy(effect, attackEffectDestroyTime);
+    }
 
     // 攻撃範囲の可視化
     /// <summary>
