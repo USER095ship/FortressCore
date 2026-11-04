@@ -534,7 +534,7 @@ MonoBehaviour:
   panRight: 8
   zoomStep: 3
   zoomInMax: 4
-  zoomOutMax: 20
+  zoomOutMax: 16
   blockZoomOverCards: 1
   smoothing: 12
 --- !u!1001 &326170738
