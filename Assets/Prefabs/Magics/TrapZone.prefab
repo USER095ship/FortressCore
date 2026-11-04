@@ -50,7 +50,7 @@ MonoBehaviour:
   enemyTag: Enemy
   stunDuration: 5
   stunRadius: 0
-  stunEffectPrefab: {fileID: 0}
+  stunEffectPrefab: {fileID: 7131401307255788800, guid: c4d74ab1ff806794db81bd69c9076ce9, type: 3}
   stunEffectOffset: {x: 0, y: 2, z: 0}
   triggerEffectPrefab: {fileID: 9157105887711914197, guid: 2af1812f7255de546b1e7db0fd3d7894, type: 3}
   triggerEffectLifetime: 3

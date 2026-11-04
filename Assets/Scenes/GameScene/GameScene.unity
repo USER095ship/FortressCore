@@ -1956,7 +1956,7 @@ MonoBehaviour:
   maxHandSize: 8
   startingCards:
   - cardPrefab: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
-    count: 6
+    count: 0
   - cardPrefab: {fileID: 2832728148559567569, guid: f63e7e7ed43890844956ee518b689aa0, type: 3}
     count: 2
   - cardPrefab: {fileID: 2832728148559567569, guid: 3eebf9dc50eb7a441b0f84dd32f8a260, type: 3}
@@ -1968,7 +1968,7 @@ MonoBehaviour:
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
     count: 4
   - cardPrefab: {fileID: 2832728148559567569, guid: 2ccbd7780402ce34eb3cd7bdea2ad5fb, type: 3}
-    count: 2
+    count: 12
   autoDraw: 1
   drawInterval: 10
   restoreUsedCards: 1
