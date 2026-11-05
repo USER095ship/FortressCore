@@ -32,6 +32,12 @@ public class TimeManager : MonoBehaviour
     [Tooltip("’‹¨–éA–é¨’‹‚Ì‹ó‚ÌØ‚è‘Ö‚¦‚É‚©‚¯‚é•b”(ÀŠÔ)")]
     [SerializeField] private float transitionSeconds = 5f;
 
+    [Header("Night Sky Timing")]
+    [Tooltip("—[Ä‚¯¨–é ‚ÌØ‚è‘Ö‚¦‚ğn‚ß‚é(nightStartHour ‚æ‚èŒã‚É‚·‚é‚±‚Æ)")]
+    [SerializeField] private int sunsetToNightHour = 19;
+    [Tooltip("—[Ä‚¯¨–é ‚É‚©‚¯‚éƒQ[ƒ€“à‚Ì•ª”(60 = 1ŠÔ)")]
+    [SerializeField] private float sunsetToNightMinutes = 60f;
+
     [Header("Transition")]
     [SerializeField] private TransitionScreen transition;
     [SerializeField] private string nightMessage = "Night is Coming Soon";
@@ -347,9 +353,9 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     private void OnHoursChange(int value)
     {
-        if (value == 22)
+        if (value == sunsetToNightHour)
         {
-            PlaySky(SkyTransition(skyboxSunset, skyboxNight, graddientSunsetToNight, 10f, true));
+            PlaySky(SkyTransition(skyboxSunset, skyboxNight, graddientSunsetToNight, sunsetToNightMinutes, true));
         }
     }
 

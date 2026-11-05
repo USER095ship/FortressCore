@@ -21,6 +21,14 @@ public class NightCameraController : MonoBehaviour
     [Tooltip("右へ動ける量")]
     [SerializeField] private float panRight = 8f;
 
+    [Header("首振り(Q:左 / E:右)")]
+    [Tooltip("左右に振れる最大角度")]
+    [SerializeField] private float maxYaw = 15f;
+    [Tooltip("ONなら、キーを離すと正面に戻る。OFFなら振った角度のまま")]
+    [SerializeField] private bool returnToCenterOnRelease = false;
+    [Tooltip("OFFのとき、キーを押している間に振れる速さ(度/秒)")]
+    [SerializeField] private float yawSpeed = 30f;
+
     [Header("ズーム")]
     [Tooltip("ホイール1目盛りで動く量")]
     [SerializeField] private float zoomStep = 3f;
@@ -37,9 +45,11 @@ public class NightCameraController : MonoBehaviour
 
     private bool active;
     private Vector3 basePosition;
+    private Quaternion baseLocalRotation;
     private Quaternion flatRotation;
     private Vector2 panTarget, panCurrent;
     private float zoomTarget, zoomCurrent;
+    private float yawTarget, yawCurrent;
 
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
 
@@ -49,9 +59,12 @@ public class NightCameraController : MonoBehaviour
     public void Begin(Vector3 nightBasePosition)
     {
         basePosition = nightBasePosition;
+        baseLocalRotation = cameraTransform.localRotation;
         flatRotation = Quaternion.Euler(0f, cameraTransform.localRotation.eulerAngles.y, 0f);
+
         panTarget = panCurrent = Vector2.zero;
         zoomTarget = zoomCurrent = 0f;
+        yawTarget = yawCurrent = 0f;
         active = true;
     }
 
@@ -60,6 +73,10 @@ public class NightCameraController : MonoBehaviour
     /// </summary>
     public void End()
     {
+        if(active && cameraTransform != null)
+        {
+            cameraTransform.localRotation = baseLocalRotation;
+        }
         active = false;
     }
 
@@ -80,9 +97,27 @@ public class NightCameraController : MonoBehaviour
 
     private void ReadInput()
     {
-        // ---- 移動 ----
         Keyboard kb = Keyboard.current;
+
+        // ---- 首振り ----
         if(kb != null)
+        {
+            float yawInput = 0f;
+            if (kb.qKey.isPressed) yawInput -= 1f;
+            if (kb.eKey.isPressed) yawInput += 1f;
+
+            if(returnToCenterOnRelease)
+            {
+                yawTarget = yawInput * maxYaw;
+            }
+            else if(yawInput != 0f)
+            {
+                yawTarget = Mathf.Clamp(yawTarget + yawInput * yawSpeed * Time.deltaTime, -maxYaw, maxYaw);
+            }
+        }
+
+        // ---- 移動 ----
+        if (kb != null)
         {
             float h = 0f, v = 0f;
             if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) h += 1f;
