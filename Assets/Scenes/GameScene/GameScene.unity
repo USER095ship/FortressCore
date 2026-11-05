@@ -534,7 +534,7 @@ MonoBehaviour:
   panRight: 8
   zoomStep: 3
   zoomInMax: 4
-  zoomOutMax: 20
+  zoomOutMax: 16
   blockZoomOverCards: 1
   smoothing: 12
 --- !u!1001 &326170738
@@ -2555,6 +2555,9 @@ MonoBehaviour:
   gameStartMessage: Game Start
   nightBannerFormat: '{0}Day NightTime'
   dayBannerFormat: '{0}Day DayTime'
+  finalDay: 3
+  finalDayBanner: FinalDay DayTime
+  finalNightBanner: FinalDay NightTime
   freezeGameDuringTransition: 1
   timeSpeed: 16
 --- !u!4 &1259738916

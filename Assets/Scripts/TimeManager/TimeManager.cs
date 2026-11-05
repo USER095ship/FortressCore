@@ -40,6 +40,17 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private string gameStartMessage = "Game Start";
     [SerializeField] private string nightBannerFormat = "{0}Day NightTime";
     [SerializeField] private string dayBannerFormat = "{0}Day DayTime";
+    [Header("FinalDay")]
+    [Tooltip("この日の夜が終わったらゲームオーバー(0なら無制限)")]
+    [SerializeField] private int finalDay = 3;
+    [SerializeField] private string finalDayBanner = "FinalDay DayTime";
+    [SerializeField] private string finalNightBanner = "FinalDay NightTime";
+
+    /// <summary>最終日の夜が終わった時に呼ばれる(ゲームオーバー用)</summary>
+    public event Action<int> OnFinalNightEnded;
+
+    public bool IsFinalDay => finalDay > 0 && days >= finalDay;
+
     [Tooltip("暗転の開始からバナーが消えるまで、ゲーム全体を止める")]
     [SerializeField] private bool freezeGameDuringTransition = true;
     private bool isTransitioning;                                       // 暗転中は時計を止め、二重の切り替えを防ぐ
@@ -115,7 +126,7 @@ public class TimeManager : MonoBehaviour
         globalLight.color = graddientSunriseToDay.Evaluate(1f);
         RenderSettings.fogColor = globalLight.color;
 
-        if(transition != null)
+        if (transition != null)
         {
             isTransitioning = true;
             transition.SetCovered(gameStartMessage);
@@ -172,7 +183,13 @@ public class TimeManager : MonoBehaviour
     }
 
     // ===== 内部処理 =====
-    
+
+    private string GetBannerText(bool night)
+    {
+        if (IsFinalDay) return night ? finalNightBanner : finalDayBanner;
+        return string.Format(night ? nightBannerFormat : dayBannerFormat, days);
+    }
+
     /// <summary>
     /// ゲーム開始時の暗転解除とバナー表示
     /// </summary>
@@ -213,7 +230,7 @@ public class TimeManager : MonoBehaviour
         if (transition != null)
         {
             yield return transition.Uncover();
-            yield return transition.ShowBanner(string.Format(nightBannerFormat, days));
+            yield return transition.ShowBanner(GetBannerText(true));
         }
 
         Unfreeze();
@@ -234,6 +251,8 @@ public class TimeManager : MonoBehaviour
         isTransitioning = true;
         Freeze();
 
+        bool isFinalNight = IsFinalDay;
+
         if (transition != null) yield return transition.Cover(dawnMessage);
 
         // ----- 画面が隠れている間に切り替える -----
@@ -243,6 +262,20 @@ public class TimeManager : MonoBehaviour
         if (OnNightEnded != null)
         {
             OnNightEnded.Invoke(days, reason);
+        }
+
+        if(isFinalNight)
+        {
+            if (transition != null) yield return transition.Uncover();
+
+            // ゲームオーバーの状態を確定してから Unfreeze する(止めたままにする)
+            if(OnFinalNightEnded != null)
+            {
+                OnFinalNightEnded.Invoke(days);
+            }
+
+            Unfreeze();
+            yield break;
         }
 
         days++;
