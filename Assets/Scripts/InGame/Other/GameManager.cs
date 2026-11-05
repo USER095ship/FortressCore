@@ -95,6 +95,7 @@ public class GameManager : MonoBehaviour
         timeManager.OnDayStarted += HandleDayStarted;
         timeManager.OnNightStarted += HandleNightStarted;
         timeManager.OnNightEnded += HandleNightEnded;
+        timeManager.OnFinalNightEnded += HandleFinalNightEnded;
     }
 
     private void OnDisable()
@@ -104,6 +105,7 @@ public class GameManager : MonoBehaviour
         timeManager.OnDayStarted -= HandleDayStarted;
         timeManager.OnNightStarted -= HandleNightStarted;
         timeManager.OnNightEnded -= HandleNightEnded;
+        timeManager.OnFinalNightEnded -= HandleFinalNightEnded;
     }
 
     // ===== íãñÈÇÃèàóù =====
@@ -124,6 +126,19 @@ public class GameManager : MonoBehaviour
     {
         if (currentState != GameState.Playing) return;
         ExitNight(day, reason);
+    }
+
+
+    private void HandleFinalNightEnded(int day)
+    {
+        if (currentState != GameState.Playing) return;
+
+        EndGame(true);
+
+        if(GameEndDirector.Instance != null)
+        {
+            GameEndDirector.Instance.PlayStart(true);
+        }
     }
 
     /// <summary>

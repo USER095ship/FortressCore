@@ -2555,6 +2555,9 @@ MonoBehaviour:
   gameStartMessage: Game Start
   nightBannerFormat: '{0}Day NightTime'
   dayBannerFormat: '{0}Day DayTime'
+  finalDay: 3
+  finalDayBanner: FinalDay DayTime
+  finalNightBanner: FinalDay NightTime
   freezeGameDuringTransition: 1
   timeSpeed: 16
 --- !u!4 &1259738916

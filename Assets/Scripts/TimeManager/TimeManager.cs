@@ -271,8 +271,11 @@ public class TimeManager : MonoBehaviour
             // ゲームオーバーの状態を確定してから Unfreeze する(止めたままにする)
             if(OnFinalNightEnded != null)
             {
-                OnFinalNightEnded
+                OnFinalNightEnded.Invoke(days);
             }
+
+            Unfreeze();
+            yield break;
         }
 
         days++;
