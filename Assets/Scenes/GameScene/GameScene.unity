@@ -530,8 +530,11 @@ MonoBehaviour:
   moveSpeed: 15
   panForward: 25
   panBack: 5
-  panLeft: 8
-  panRight: 8
+  panLeft: 24
+  panRight: 24
+  maxYaw: 120
+  returnToCenterOnRelease: 0
+  yawSpeed: 30
   zoomStep: 3
   zoomInMax: 4
   zoomOutMax: 16
@@ -2549,6 +2552,8 @@ MonoBehaviour:
   nightStartHour: 18
   dawnHour: 6
   transitionSeconds: 5
+  sunsetToNightHour: 19
+  sunsetToNightMinutes: 60
   transition: {fileID: 1647465440}
   nightMessage: Night is Coming Soon
   dawnMessage: The Night Ends

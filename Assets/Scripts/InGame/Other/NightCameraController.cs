@@ -60,7 +60,7 @@ public class NightCameraController : MonoBehaviour
     {
         basePosition = nightBasePosition;
         baseLocalRotation = cameraTransform.localRotation;
-        flatRotation = Quaternion.Euler(0f, cameraTransform.localRotation.eulerAngles.y, 0f);
+        flatRotation = Quaternion.Euler(0f, baseLocalRotation.eulerAngles.y, 0f);
 
         panTarget = panCurrent = Vector2.zero;
         zoomTarget = zoomCurrent = 0f;
@@ -73,7 +73,7 @@ public class NightCameraController : MonoBehaviour
     /// </summary>
     public void End()
     {
-        if(active && cameraTransform != null)
+        if (active && cameraTransform != null)
         {
             cameraTransform.localRotation = baseLocalRotation;
         }
@@ -85,10 +85,15 @@ public class NightCameraController : MonoBehaviour
         if (!active || cameraTransform == null) return;
 
         // ゲーム終了後は、GameEndDirector がカメラを動かすので触らない
-        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
-
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        {
+            return;
+        }
         // 遷移中・オプション中など、ゲームが止まっている間は動かさない
-        if (Time.timeScale <= 0f) return;
+        if (Time.timeScale <= 0f)
+        {
+            return;
+        }
 
         ReadInput();
         Smooth();
@@ -100,17 +105,23 @@ public class NightCameraController : MonoBehaviour
         Keyboard kb = Keyboard.current;
 
         // ---- 首振り ----
-        if(kb != null)
+        if (kb != null)
         {
             float yawInput = 0f;
-            if (kb.qKey.isPressed) yawInput -= 1f;
-            if (kb.eKey.isPressed) yawInput += 1f;
+            if (kb.qKey.isPressed)
+            {
+                yawInput -= 1f;
+            }
+            if (kb.eKey.isPressed)
+            {
+                yawInput += 1f;
+            }
 
-            if(returnToCenterOnRelease)
+            if (returnToCenterOnRelease)
             {
                 yawTarget = yawInput * maxYaw;
             }
-            else if(yawInput != 0f)
+            else if (yawInput != 0f)
             {
                 yawTarget = Mathf.Clamp(yawTarget + yawInput * yawSpeed * Time.deltaTime, -maxYaw, maxYaw);
             }
@@ -120,17 +131,32 @@ public class NightCameraController : MonoBehaviour
         if (kb != null)
         {
             float h = 0f, v = 0f;
-            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) h += 1f;
-            if (kb.aKey.isPressed || kb.rightArrowKey.isPressed) h -= 1f;
-            if (kb.wKey.isPressed || kb.rightArrowKey.isPressed) v += 1f;
-            if (kb.sKey.isPressed || kb.rightArrowKey.isPressed) v -= 1f;
+            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed)
+            {
+                h += 1f;
+            }
+            if (kb.aKey.isPressed || kb.rightArrowKey.isPressed)
+            {
+                h -= 1f;
+            }
+            if (kb.wKey.isPressed || kb.rightArrowKey.isPressed)
+            {
+                v += 1f;
+            }
+            if (kb.sKey.isPressed || kb.rightArrowKey.isPressed)
+            {
+                v -= 1f;
+            }
 
-            if(h != 0f || v != 0f)
+            if (h != 0f || v != 0f)
             {
                 Vector2 dir = new Vector2(h, v);
                 if (dir.sqrMagnitude > 1f) dir.Normalize();
 
-                panTarget += dir * (moveSpeed * Time.deltaTime);
+                // 首を振っている間は、今向いている方向を前にする
+                Vector3 rotated = Quaternion.Euler(0f, yawCurrent, 0f) * new Vector3(dir.x, 0f, dir.y);
+
+                panTarget += new Vector2(rotated.x, rotated.z) * (moveSpeed * Time.deltaTime);
                 panTarget.x = Mathf.Clamp(panTarget.x, -panLeft, panRight);
                 panTarget.y = Mathf.Clamp(panTarget.y, -panBack, panForward);
             }
@@ -139,10 +165,10 @@ public class NightCameraController : MonoBehaviour
 
         // ---- ズーム ----
         Mouse mouse = Mouse.current;
-        if(mouse != null)
+        if (mouse != null)
         {
             float scroll = mouse.scroll.ReadValue().y;
-            if(scroll != 0f && !IsZoomBlocked(mouse))
+            if (scroll != 0f && !IsZoomBlocked(mouse))
             {
                 // 環境によって値の大きさが違うので、向きだけを使って1目盛り分動かす
                 zoomTarget += Mathf.Sign(scroll) * zoomStep;
@@ -158,22 +184,34 @@ public class NightCameraController : MonoBehaviour
     /// </summary>
     private bool IsZoomBlocked(Mouse mouse)
     {
-        if (!blockZoomOverCards) return false;
-        if (mouse.leftButton.isPressed) return true;
+        if (!blockZoomOverCards)
+        {
+            return false;
+        }
+        if (mouse.leftButton.isPressed)
+        {
+            return true;
+        }
         return IsPointerOverCard(mouse.position.ReadValue());
     }
 
     private bool IsPointerOverCard(Vector2 screenPos)
     {
-        if (EventSystem.current == null) return false;
+        if (EventSystem.current == null)
+        {
+            return false;
+        }
 
         PointerEventData data = new PointerEventData(EventSystem.current) { position = screenPos };
         uiHits.Clear();
         EventSystem.current.RaycastAll(data, uiHits);
 
-        foreach(RaycastResult hit in uiHits)
+        foreach (RaycastResult hit in uiHits)
         {
-            if (hit.gameObject.GetComponentInParent<CardDrag>() != null) return true;
+            if (hit.gameObject.GetComponentInParent<CardDrag>() != null)
+            {
+                return true;
+            }
         }
 
         return false;
@@ -181,10 +219,11 @@ public class NightCameraController : MonoBehaviour
 
     private void Smooth()
     {
-        if(smoothing <= 0f)
+        if (smoothing <= 0f)
         {
             panCurrent = panTarget;
             zoomCurrent = zoomTarget;
+            yawCurrent = yawTarget;
             return;
         }
 
@@ -192,20 +231,28 @@ public class NightCameraController : MonoBehaviour
         float t = 1f - Mathf.Exp(-smoothing * Time.deltaTime);
         panCurrent = Vector2.Lerp(panCurrent, panTarget, t);
         zoomCurrent = Mathf.Lerp(zoomCurrent, zoomTarget, t);
+        yawCurrent = Mathf.Lerp(yawCurrent, yawTarget, t);
     }
 
     private void Apply()
     {
+        // 首振り：基準の向きにワールドの上方向周りの回転を足す
+        Quaternion rotation = Quaternion.AngleAxis(yawCurrent, Vector3.up) * baseLocalRotation;
+
         // GameManager が localPosition でカメラを置いているので、合わせる
         Vector3 pan = flatRotation * new Vector3(panCurrent.x, 0f, panCurrent.y);
-        Vector3 zoom = cameraTransform.localRotation * Vector3.forward * zoomCurrent;
+        Vector3 zoom = rotation * Vector3.forward * zoomCurrent;
 
+        cameraTransform.localRotation = rotation;
         cameraTransform.localPosition = basePosition + pan + zoom;
     }
 
     private void OnDrawGizmosSelected()
     {
-        if (cameraTransform == null) return;
+        if (cameraTransform == null)
+        {
+            return;
+        }
 
         Quaternion flat = Quaternion.Euler(0f, cameraTransform.rotation.eulerAngles.y, 0f);
         Vector3 origin = cameraTransform.position;
