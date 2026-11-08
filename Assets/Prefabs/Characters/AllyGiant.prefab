@@ -104,6 +104,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8476610053479399015, guid: c86089b57d48ec14f96d891ea0c7b80b, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9062823988656420212, guid: c86089b57d48ec14f96d891ea0c7b80b, type: 3}
       propertyPath: m_Name
       value: AllyHPBarCanvas
@@ -459,6 +463,9 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 10
   attackInterval: 1
+  attackEffectPrefab: {fileID: 0}
+  attackEffectPoint: {fileID: 0}
+  attackEffectDestroyTime: 2
 --- !u!114 &6231985771888825266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,7 +517,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a6ea34c0f369e42a677a4fda4516eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  target: {fileID: 0}
   rotationSpeed: 1
 --- !u!114 &7930258147945091762
 MonoBehaviour:
@@ -528,6 +534,7 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 1024
+  searchInterval: 0.2
 --- !u!136 &1474053647966785722
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -563,5 +570,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  state: 0
-  searchInterval: 0.2
