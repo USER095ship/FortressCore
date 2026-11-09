@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public enum CardType
 {
@@ -97,6 +98,25 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             DropPlace field = cardParent.GetComponent<DropPlace>();
             if (field != null) field.ReleaseReservation(dropWorldPos);
         }
+    }
+
+    void Update()
+    {
+        if(IsDragging && Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            CancelDrag();
+        }
+    }
+
+    /// <summary>
+    /// ドラッグを取り消して、カードを元の位置に戻す
+    /// </summary>
+    private void CancelDrag()
+    {
+        IsDragging = false;
+
+        canvasGroup.blocksRaycasts = true;
+        ReturnToOriginalPosition();
     }
 
     /// <summary>

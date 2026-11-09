@@ -117,9 +117,9 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 50
   attackInterval: 0.5
-  attackEffectPrefab: {fileID: 0}
-  attackEffectPoint: {fileID: 0}
-  attackEffectDestroyTime: 2
+  attackEffectPrefab: {fileID: 7904898002847524615, guid: 1daeee584c7dfe4418d8bec6c806da40, type: 3}
+  attackEffectPoint: {fileID: 7494988839643447151}
+  attackEffectDestroyTime: 11
 --- !u!114 &4539936439063966848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,7 +680,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9183390284914987173}
-  - {fileID: 4952658450005923644}
+  - {fileID: 7494988839643447151}
   m_Father: {fileID: 3298873025634509739}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3473942538732888015
@@ -1391,37 +1391,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2750873501480206507}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7221422328766754383
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4952658450005923644}
-  m_Layer: 6
-  m_Name: AttackEffectPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4952658450005923644
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7221422328766754383}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1720658365985302987}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7352309469082639938
 GameObject:
   m_ObjectHideFlags: 0
@@ -1485,6 +1454,37 @@ Transform:
   - {fileID: 8569164595327084421}
   m_Father: {fileID: 6068838917702453777}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7814970696757334784
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7494988839643447151}
+  m_Layer: 6
+  m_Name: AttackEffectPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7494988839643447151
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7814970696757334784}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.026481498, y: 0.000015804662, z: -0.75944006, w: 0.6500382}
+  m_LocalPosition: {x: -0.00000036552316, y: 0.46500027, z: -0.00000018691904}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1720658365985302987}
+  m_LocalEulerAnglesHint: {x: 1.974, y: -2.305, z: -98.916}
 --- !u!1 &7873963071401382583
 GameObject:
   m_ObjectHideFlags: 0

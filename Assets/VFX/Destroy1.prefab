@@ -14139,7 +14139,7 @@ GameObject:
   - component: {fileID: 7330638445543741582}
   - component: {fileID: 1741360917941310661}
   m_Layer: 0
-  m_Name: Water_blast_green
+  m_Name: Destroy1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
