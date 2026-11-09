@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -256,6 +256,9 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 50
   attackInterval: 1
+  attackEffectPrefab: {fileID: 0}
+  attackEffectPoint: {fileID: 0}
+  attackEffectDestroyTime: 2
 --- !u!195 &5484015836135878118
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -290,7 +293,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a6ea34c0f369e42a677a4fda4516eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  target: {fileID: 0}
   rotationSpeed: 10
 --- !u!114 &205744627738951622
 MonoBehaviour:
@@ -308,6 +310,7 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 576
+  searchInterval: 0.2
 --- !u!136 &7555248218552895724
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -361,8 +364,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  state: 0
-  searchInterval: 0.2
 --- !u!1 &1299789235437121483
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,7 +680,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.1, b: 0.1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -820,7 +821,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3414259244090073988}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 

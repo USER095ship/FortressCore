@@ -3273,9 +3273,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2703863415287831394, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4470162752619311939, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
       propertyPath: m_Name
       value: EnemyMainTower
+      objectReference: {fileID: 0}
+    - target: {fileID: 5107064223292930731, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825148719972161778, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9150963604542553006, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3544,9 +3556,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1479068963657900009, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1493399456882360150, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2261189668928060398, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
       propertyPath: m_Name
       value: AllyMainTower
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126878790826455786, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
+      propertyPath: m_IgnoreReversedGraphics
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9012421315509914417, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
       propertyPath: m_LocalPosition.x

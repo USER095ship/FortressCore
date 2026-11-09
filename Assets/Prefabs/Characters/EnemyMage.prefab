@@ -104,6 +104,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5164363836099880324, guid: d079ae19bc73f054484e36eee03779a0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167688938470218194, guid: d079ae19bc73f054484e36eee03779a0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167688938470218194, guid: d079ae19bc73f054484e36eee03779a0, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -466,7 +478,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a6ea34c0f369e42a677a4fda4516eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  target: {fileID: 0}
   rotationSpeed: 10
 --- !u!114 &868919732911437789
 MonoBehaviour:
@@ -484,6 +495,7 @@ MonoBehaviour:
   searchTargetLayer:
     serializedVersion: 2
     m_Bits: 576
+  searchInterval: 0.2
 --- !u!136 &5688158411278090824
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -526,6 +538,9 @@ MonoBehaviour:
   attackRangeOffset: 10
   damage: 50
   attackInterval: 1
+  attackEffectPrefab: {fileID: 0}
+  attackEffectPoint: {fileID: 0}
+  attackEffectDestroyTime: 2
   projectilePrefab: {fileID: 3169157694304184351, guid: 10473066de24a6c4c876b334a3811b77, type: 3}
 --- !u!114 &-1859409750899447189
 MonoBehaviour:
@@ -558,5 +573,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  state: 0
-  searchInterval: 0.2
