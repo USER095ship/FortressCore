@@ -44,4 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca6b1c6a7aa3cfc478cc780803471500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GiantEffect
+  prefabByLevel: []
+  hpMultiplierByLevel:
+  - 1
+  - 1.5
+  - 2
   giantPrefab: {fileID: 7883467721532287367, guid: bca8e38fc33f14b49818b2480a42c51e, type: 3}

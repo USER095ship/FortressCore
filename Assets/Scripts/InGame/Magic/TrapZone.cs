@@ -37,6 +37,14 @@ public class TrapZone : MonoBehaviour
     private void OnDisable() { activeTraps.Remove(this); }
 
     /// <summary>
+    /// カードのレベルを読み取ってスタン時間をレベルごとに変えます
+    /// </summary>
+    public void SetStunMultiplier(float multiplier)
+    {
+        stunDuration *= multiplier;
+    }
+
+    /// <summary>
     /// 設置されている罠を全て消します。夜明けに呼んでください。
     /// </summary>
     public static void DestroyAll()

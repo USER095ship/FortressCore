@@ -4,6 +4,7 @@ using TMPro;
 
 /// <summary>
 /// 現在のデッキの中身を、カード画像×枚数の一覧でUI表示するスクリプトです
+/// 各行(DeckEntryMergeUIが付いていれば)にレベルと合成ボタンを出します
 /// ※ パネル自体ではなく、常に有効なオブジェクト(Canvasなど)にアタッチしてください
 /// </summary>
 public class DeckViewUI : MonoBehaviour
@@ -17,7 +18,7 @@ public class DeckViewUI : MonoBehaviour
 
     void OnEnable()
     {
-        if(deckManager != null)
+        if (deckManager != null)
         {
             deckManager.OnDeckChanged += Refresh;
         }
@@ -25,7 +26,7 @@ public class DeckViewUI : MonoBehaviour
 
     void OnDisable()
     {
-        if(deckManager != null)
+        if (deckManager != null)
         {
             deckManager.OnDeckChanged -= Refresh;
         }
@@ -52,9 +53,17 @@ public class DeckViewUI : MonoBehaviour
     /// </summary>
     public void Close()
     {
-        if(!deckPanel.activeSelf) return;
+        if (!deckPanel.activeSelf) return;
 
         deckPanel.SetActive(false);
+    }
+
+    /// <summary>
+    /// 合成ボタンから呼ばれます。成功するとデッキが変わるので一覧を自動で作り直します
+    /// </summary>
+    public void RequestMerge(CardCount cc)
+    {
+        deckManager.TryMerge(cc.cardPrefab, cc.level);
     }
 
     /// <summary>
@@ -64,20 +73,29 @@ public class DeckViewUI : MonoBehaviour
     {
         if (!deckPanel.activeSelf) return;
 
-        for(int i = listParent.childCount - 1; i>= 0; i--)
+        for (int i = listParent.childCount - 1; i >= 0; i--)
         {
             Transform child = listParent.GetChild(i);
             child.SetParent(null);
             Destroy(child.gameObject);
         }
 
-        foreach(CardCount cc in deckManager.GetDeckContents())
+        foreach (CardCount cc in deckManager.GetDeckContents())
         {
             DeckEntryUI entryUI = Instantiate(entryPrefab, listParent);
             entryUI.Setup(GetCardSprite(cc.cardPrefab), cc.count);
+
+            // レベル表示と合成ボタン
+            DeckEntryMergeUI mergeUI = entryUI.GetComponent<DeckEntryMergeUI>();
+            if (mergeUI != null)
+            {
+                mergeUI.Setup(cc, this, deckManager.CanMerge(cc.cardPrefab, cc.level),
+                                        deckManager.MergeCount,
+                                        deckManager.MaxLevel);
+            }
         }
 
-        if(deckCountText != null)
+        if (deckCountText != null)
         {
             deckCountText.text = $"デッキ：{deckManager.DeckCount}枚";
         }
@@ -90,7 +108,7 @@ public class DeckViewUI : MonoBehaviour
     private Sprite GetCardSprite(GameObject cardPrefab)
     {
         Image image = cardPrefab.GetComponent<Image>();
-        if(image == null)
+        if (image == null)
         {
             image = cardPrefab.GetComponentInChildren<Image>(true);
         }

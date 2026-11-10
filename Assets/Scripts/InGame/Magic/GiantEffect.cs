@@ -1,29 +1,13 @@
 using UnityEngine;
-using System.Collections;
 
 /// <summary>
 /// 兵士を召喚する魔法です
 /// </summary>
-public class GiantEffect : MonoBehaviour, ICardEffect
+public class GiantEffect : SummonEffectBase
 {
     [Header("呼び出す兵士")]
     public GameObject giantPrefab;
 
-    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
-    {
-        if (giantPrefab == null)
-        {
-            Debug.LogWarning("[GiantEffect] giantPrefabが設定されていません");
-            yield break;
-        }
-
-        if (field == null)
-        {
-            Debug.LogWarning("[giantEffect] fieldが渡されていません");
-            yield break;
-        }
-        // soldierPrefabのクローンを作る
-        Instantiate(giantPrefab, targetPosition, Quaternion.identity);
-    }
-
+    protected override GameObject BasePrefab => giantPrefab;
+    protected override string EffectName => "GiantEffect";
 }

@@ -19,6 +19,14 @@ public class TowerController : MonoBehaviour
     private Transform currentTarget;    // 現在ターゲット
     private float fireCooldown = 0f;
 
+    /// <summary>
+    /// カードのレベルによってダメージを変えます
+    /// </summary>
+    public void SetDamageMultiplier(float multiplier)
+    {
+        damage = Mathf.Max(1, Mathf.RoundToInt(damage * multiplier));
+    }
+
     private void Update()
     {
         FindTarget();

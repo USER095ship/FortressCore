@@ -592,6 +592,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2850734743466231370, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Spacing.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2850734743466231370, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_CellSize.x
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 3930164342869134737, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: m_text
       value: "\u9589\u3058\u308B"
@@ -1935,6 +1943,7 @@ MonoBehaviour:
   confirmButton: {fileID: 640353903}
   price: 100
   priceIncrease: 50
+  extraPricePerLevel: 0
   minDeckSize: 1
 --- !u!1 &1142322162
 GameObject:
@@ -1984,22 +1993,31 @@ MonoBehaviour:
   maxHandSize: 8
   startingCards:
   - cardPrefab: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
-    count: 6
+    count: 13
+    level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: f63e7e7ed43890844956ee518b689aa0, type: 3}
-    count: 2
+    count: 0
+    level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 3eebf9dc50eb7a441b0f84dd32f8a260, type: 3}
-    count: 2
+    count: 0
+    level: 1
   - cardPrefab: {fileID: 3109319871397581573, guid: d6155f61c3e5afe43bbb9fa268efd334, type: 3}
-    count: 2
+    count: 0
+    level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 6b5097cbc12bc7c4fa68bc5da780cf83, type: 3}
-    count: 4
+    count: 0
+    level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
-    count: 4
+    count: 0
+    level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 2ccbd7780402ce34eb3cd7bdea2ad5fb, type: 3}
-    count: 2
+    count: 0
+    level: 1
   autoDraw: 1
   drawInterval: 10
   restoreUsedCards: 1
+  mergeCount: 3
+  maxLevel: 3
 --- !u!1 &1158830534
 GameObject:
   m_ObjectHideFlags: 0
