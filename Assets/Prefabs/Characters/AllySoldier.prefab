@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 3444278263029055690}
   - component: {fileID: 630144645359349478}
   - component: {fileID: 1255290307184814752}
+  - component: {fileID: -5200077481910409481}
   m_Layer: 6
   m_Name: AllySoldier
   m_TagString: Ally
@@ -224,6 +225,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
+--- !u!114 &-5200077481910409481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 186271225993849682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3650d39c384bb60469c8a1179227d49b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OccludedHighlight
+  allyColor: {r: 0.2, g: 0.5, b: 1, a: 0.6}
+  enemyColor: {r: 1, g: 0.25, b: 0.25, a: 0.6}
+  skipTowers: 1
+  excludeRenderers: []
 --- !u!1 &885959098735596613
 GameObject:
   m_ObjectHideFlags: 0

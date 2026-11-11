@@ -234,6 +234,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b84bd111bfdd53b4385d54b992bebd55, type: 3}
+--- !u!1 &289920184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8417809145165431128, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
+  m_PrefabInstance: {fileID: 1674561468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &310861786
 GameObject:
   m_ObjectHideFlags: 0
@@ -891,6 +896,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &566032453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355767653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e263375898c491c448b95e885fef7128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleMarker
 --- !u!198 &567240651 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4824906517582547964, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
@@ -1351,25 +1368,25 @@ MonoBehaviour:
   maxHandSize: 8
   startingCards:
   - cardPrefab: {fileID: 2832728148559567569, guid: 72bd9f2f3c8e3a04dac6e2fd90507a2c, type: 3}
-    count: 0
+    count: 6
     level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: f63e7e7ed43890844956ee518b689aa0, type: 3}
-    count: 0
+    count: 3
     level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 3eebf9dc50eb7a441b0f84dd32f8a260, type: 3}
-    count: 0
+    count: 2
     level: 1
   - cardPrefab: {fileID: 3109319871397581573, guid: d6155f61c3e5afe43bbb9fa268efd334, type: 3}
-    count: 25
+    count: 2
     level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 6b5097cbc12bc7c4fa68bc5da780cf83, type: 3}
-    count: 0
+    count: 3
     level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 9dcf75300c8ef724098201073020cf08, type: 3}
-    count: 0
+    count: 3
     level: 1
   - cardPrefab: {fileID: 2832728148559567569, guid: 2ccbd7780402ce34eb3cd7bdea2ad5fb, type: 3}
-    count: 0
+    count: 3
     level: 1
   autoDraw: 1
   drawInterval: 10
@@ -1863,6 +1880,11 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 2433282508523890284, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
   m_PrefabInstance: {fileID: 1988751587}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1355767653 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2261189668928060398, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
+  m_PrefabInstance: {fileID: 120108663867556939}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1364594280 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 838529717980254635, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
@@ -1947,6 +1969,11 @@ MonoBehaviour:
   buildingLayer:
     serializedVersion: 2
     m_Bits: 0
+--- !u!1 &1423753767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4470162752619311939, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
+  m_PrefabInstance: {fileID: 1988751587}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1542189999 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7264837914528502043, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
@@ -2076,13 +2103,28 @@ PrefabInstance:
     - {fileID: 4430666888823627983, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
     - {fileID: 4346744322433993645, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8417809145165431128, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1674561470}
   m_SourcePrefab: {fileID: 100100000, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
 --- !u!4 &1674561469 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 478403240457772677, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
   m_PrefabInstance: {fileID: 1674561468}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1674561470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289920184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e263375898c491c448b95e885fef7128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleMarker
 --- !u!1 &1687341139
 GameObject:
   m_ObjectHideFlags: 0
@@ -2529,7 +2571,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4470162752619311939, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1988751601}
   m_SourcePrefab: {fileID: 100100000, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
 --- !u!1 &1988751591 stripped
 GameObject:
@@ -2541,6 +2586,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9150963604542553006, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
   m_PrefabInstance: {fileID: 1988751587}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1988751601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423753767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e263375898c491c448b95e885fef7128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleMarker
 --- !u!114 &1992268838 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 634888029990962384, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
@@ -2812,7 +2869,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2261189668928060398, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 566032453}
   m_SourcePrefab: {fileID: 100100000, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
 --- !u!4 &120108663867556943 stripped
 Transform:

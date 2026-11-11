@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
@@ -20,18 +21,48 @@ public class CardLevel : MonoBehaviour
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private bool hideTextAtLevel1 = true;
 
+    [Header("外枠(任意)")]
+    [Tooltip("カード画像の枠用のImage")]
+    [SerializeField] private Image frameImage;
+    [Tooltip("Lv1, Lv2, Lv3 の順の枠の色。アルファ0なら、枠なし")]
+    [SerializeField]
+    private Color[] frameColorByLevel =
+    {
+        new Color(1f, 1f, 1f, 0f),                      // Lv1:枠なし
+        new Color(0.78f, 0.82f, 0.9f, 1f),              // Lv2:銀色
+        new Color(1f, 0.82f, 0.2f, 1f)                  // Lv3:金色
+    };
+
     public int Level { get; private set; } = 1;
 
     public void SetLevel(int level)
     {
         Level = Mathf.Max(1, level);
 
+        UpdateText();
+        UpdateFrame();
+    }
+
+    private void UpdateText()
+    {
         if (levelText == null)
         {
             return;
         }
         levelText.text = "Lv" + Level;
         levelText.enabled = !(hideTextAtLevel1 && Level <= 1);
+    }
+
+    private void UpdateFrame()
+    {
+        if(frameImage == null)
+        {
+            return;
+        }
+
+        Color color = LevelUtil.PickColor(frameColorByLevel, Level);
+        frameImage.color = color;
+        frameImage.enabled = color.a > 0f;
     }
 }
 
@@ -62,6 +93,18 @@ public static class LevelUtil
             return fallback;
         }
         GameObject picked = table[Mathf.Clamp(level, 1, table.Length) - 1];
+        return table[Mathf.Clamp(level, 1, table.Length) - 1];
+    }
+
+    /// <summary>
+    /// 色の表から、レベルに合う色を取ります。表が空なら白(変えない)
+    /// </summary>
+    public static Color PickColor(Color[] table, int level)
+    {
+        if (table == null || table.Length == 0)
+        {
+            return Color.white;
+        }
         return table[Mathf.Clamp(level, 1, table.Length) - 1];
     }
 
