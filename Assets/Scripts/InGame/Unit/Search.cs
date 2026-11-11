@@ -97,16 +97,16 @@ public class Search : MonoBehaviour
             }
         }
 
-        Debug.LogError(
-            $"{name} : 相手のMain Towerを自動取得できませんでした。"
-        );
+        //Debug.LogError(
+        //    $"{name} : 相手のMain Towerを自動取得できませんでした。"
+        //);
     }
     /// <summary>
     /// タワーに移動中敵を探す
     /// </summary>
     private void SearchEnemy()
     {
-        Debug.Log("タワーへ移動中。敵を索敵しています。");
+        //Debug.Log("タワーへ移動中。敵を索敵しています。");
 
 
         Collider[] hits = Physics.OverlapSphere(
@@ -146,21 +146,21 @@ public class Search : MonoBehaviour
             controller.SetTarget(nearestTarget);
 
             //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
-            Debug.Log(
-                $"{name} : 敵を発見しました → {nearestTarget.name}"
-            );
+            //Debug.Log(
+            //    $"{name} : 敵を発見しました → {nearestTarget.name}"
+            //);
 
             //文字列補間...文字列の中に変数や式を直接埋め込み、実行時にその部分を実際の値に置き換えて1つの文字列にする仕組み
-            Debug.Log(
-      $"{name} : Movementにターゲットを渡しました → {nearestTarget.name}"
-  );
+  //          Debug.Log(
+  //    $"{name} : Movementにターゲットを渡しました → {nearestTarget.name}"
+  //);
         }
 
         else
         {
-            Debug.Log(
-                $"{name} : SearchEnemyで敵を発見できませんでした"
-            );
+            //Debug.Log(
+            //    $"{name} : SearchEnemyで敵を発見できませんでした"
+            //);
         }
     }
 
@@ -169,7 +169,7 @@ public class Search : MonoBehaviour
     /// </summary>
     private void SearchTarget()
     {
-        Debug.Log("索敵中。");
+        //Debug.Log("索敵中。");
 
 
         Collider[] hits = Physics.OverlapSphere(
@@ -208,9 +208,9 @@ public class Search : MonoBehaviour
             // ターゲットを設定(Movement・Attackもこのターゲットを参照する)
             controller.SetTarget(foundTarget);
 
-            Debug.Log(
-               $"敵を発見しました。 {foundTarget.name}"
-               );
+            //Debug.Log(
+            //   $"敵を発見しました。 {foundTarget.name}"
+            //   );
         }
 
 
@@ -220,9 +220,9 @@ public class Search : MonoBehaviour
             // タワーが設定されているか確認
             if (controller.MainTower == null)
             {
-                Debug.LogError(
-            $"{name} : 相手のMain Towerを自動取得できませんでした。"
-                );
+            //    Debug.LogError(
+            //$"{name} : 相手のMain Towerを自動取得できませんでした。"
+            //    );
 
                 return;
             }
@@ -230,7 +230,7 @@ public class Search : MonoBehaviour
             // タワーをターゲットにする
             controller.SetTarget(controller.MainTower);
 
-            Debug.Log($"敵がいないため、{controller.Target.name}をターゲットにします。");
+            //Debug.Log($"敵がいないため、{controller.Target.name}をターゲットにします。");
 
 
         }

@@ -54,7 +54,8 @@ public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware
 
         foreach(TowerController controller in tower.GetComponentsInChildren<TowerController>())
         {
-            
+            controller.SetFireRateMultiplier(LevelUtil.Pick(fireRateMultiplierByLevel, level));
+            controller.SetRangeMultiplier(LevelUtil.Pick(rangeMultiplierByLevel, level));
         }
     }
 }

@@ -21,14 +21,14 @@ public class CardRemovalItemUI : MonoBehaviour
 
         GameObject prefab = cardCount.cardPrefab;
 
-        if(nameText != null)
-        {
-            nameText.text = levelText != null ? prefab.name : prefab.name + "Lv" + cardCount.level;
-        }
-
-        if (levelText != null) 
+        if (levelText != null)
         {
             levelText.text = "Lv" + cardCount.level;
+        }
+
+        if (nameText != null)
+        {
+            nameText.text = levelText != null ? prefab.name : "[Lv" + cardCount.level + "]" +prefab.name;
         }
 
         if(countText != null)

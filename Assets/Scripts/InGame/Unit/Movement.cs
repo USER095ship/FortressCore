@@ -58,9 +58,9 @@ public class Movement : MonoBehaviour
         {
             agent.isStopped = true;
 
-            Debug.Log(
-           $"{name} : UŒ‚”ÍˆÍ“à‚È‚Ì‚Å’â~"
-       );
+       //     Debug.Log(
+       //    $"{name} : UŒ‚”ÍˆÍ“à‚È‚Ì‚Å’â~"
+       //);
         }
         //‚à‚µUŒ‚”ÍˆÍŠO‚È‚çˆÚ“®‚³‚¹‚é
         else
@@ -71,11 +71,11 @@ public class Movement : MonoBehaviour
       agent.SetDestination(target.position);
 
 
-            Debug.Log(
-                $"{name} : " +
-                $"target={target.name}, " +
-                $"SetDestination={result}, "
-            );
+            //Debug.Log(
+            //    $"{name} : " +
+            //    $"target={target.name}, " +
+            //    $"SetDestination={result}, "
+            //);
         }
     }
 

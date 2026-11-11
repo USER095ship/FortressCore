@@ -207,7 +207,7 @@ public class CardRemovalShop : MonoBehaviour
         }
         else
         {
-            selectedText.text = "Selecting:" + selectedCard.Value.prefab.name + "Lv" + selectedCard.Value.level;
+            selectedText.text = "Selecting:[Lv" + selectedCard.Value.level + "]" + selectedCard.Value.prefab.name;
             confirmButton.interactable = true;
         }
     }

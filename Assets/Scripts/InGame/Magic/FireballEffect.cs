@@ -9,7 +9,10 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
     [Header("ダメージ設定")]
     [SerializeField] private int fireDamage = 10;
     [Header("レベルごとのダメージ倍率")]
+    [Tooltip("ダメージの倍率")]
     [SerializeField] private float[] damageMultiplierByLevel = { 1f, 1.5f, 2f };
+    [Tooltip("爆発範囲の倍率")]
+    [SerializeField] private float[] radiusMultiplierByLevel = { 1f, 1.3f, 1.7f };
 
     [Header("発射する弾のPrefab")]
     public GameObject projectilePrefab;
@@ -58,9 +61,11 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
             yield break;
         }
 
-        // レベルに応じたダメージで、着弾地点に向けて発射する
+        // レベルに応じた範囲を設定して、ダメージを渡して発射する
+        projectile.SetRadiusMultiplier(LevelUtil.Pick(radiusMultiplierByLevel, level));
+
         int damage = Mathf.RoundToInt(fireDamage * LevelUtil.Pick(damageMultiplierByLevel, level));
-        projectile.Launch(targetPosition, fireDamage);
+        projectile.Launch(targetPosition, damage);
 
         // 弾が存在している間は処理を待つ
         float elapsed = 0f;

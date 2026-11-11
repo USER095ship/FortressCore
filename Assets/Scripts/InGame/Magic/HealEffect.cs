@@ -42,11 +42,14 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware
             yield break;
         }
 
-        GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
-        Destroy(impact, 2f);                                                                               // 2•bŒã‚ÉÁ‚·
-
+        float radiusMultiplier = LevelUtil.Pick(radiusMultiplierByLevel, level);
         int power = Mathf.RoundToInt(healPower * LevelUtil.Pick(healMultiplierByLevel, level));
-        float radius = hitRadius * LevelUtil.Pick(radiusMultiplierByLevel, level);
+        float radius = hitRadius * radiusMultiplier;
+
+        GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
+        LevelUtil.StyleEffect(impact, radiusMultiplier);
+        Destroy(impact, 2f);                                                                           // 2•bŒã‚ÉÁ‚·
+
 
         // ’…’e’n“_ü•Ó‚É‚¢‚é‘ÎÛ‚É Health ‚ª‚Â‚¢‚Ä‚¢‚½‚ç ColliderŒ^‚Ì”z—ñ hits ‚ÉŠi”[‚·‚é
         Collider[] hits = Physics.OverlapSphere(targetPosition, radius);

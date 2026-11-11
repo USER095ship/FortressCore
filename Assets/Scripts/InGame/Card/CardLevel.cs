@@ -110,4 +110,20 @@ public static class LevelUtil
             tower.SetDamageMultiplier(multiplier);
         }
     }
+
+    /// <summary>
+    /// 生成したエフェクトの大きさを、レベルに合わせて変えます。
+    /// </summary>
+    public static void StyleEffect(GameObject obj, float scale)
+    {
+        if (obj == null)
+        {
+            return;
+        }
+
+        if (!Mathf.Approximately(scale, 1f))
+        {
+            obj.transform.localScale *= scale;
+        }
+    }
 }
