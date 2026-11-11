@@ -302,6 +302,23 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         {
             effectObj = Instantiate(magicEffectPrefab, effectSpawnPos, effectSpawnRot);     // nullのままでなければ、effectObjのクローンを作る
             effect = effectObj.GetComponent<ICardEffect>();
+
+            // カードのレベルを、効果に渡す(ILevelAwareを実装していれば)
+            CardLevel cardLevelComponent = GetComponent<CardLevel>();
+            int cardLevel;
+            if(cardLevelComponent != null)
+            {
+                cardLevel = cardLevelComponent.Level;
+            }
+            else
+            {
+                cardLevel = 1;
+            }
+            foreach(ILevelAware aware in effectObj.GetComponentsInChildren<ILevelAware>())
+            {
+                aware.SetLevel(cardLevel);
+            }
+            
         }
 
         GameObject cardObj = gameObject;

@@ -90,6 +90,13 @@ public class Attack : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// カードのレベルによってダメージを変えます
+    /// </summary>
+    public void SetDamageMultiplier(float multiplier)
+    {
+        damage = Mathf.Max(1, Mathf.RoundToInt(damage * multiplier));
+    }
 
     // Animation Eventから呼び出す
     // 実際の攻撃タイミング

@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
-using UnityEngine.Rendering.Universal;
 
 public class CardRemovalShop : MonoBehaviour
 {
@@ -21,11 +20,13 @@ public class CardRemovalShop : MonoBehaviour
     [Header("料金")]
     [SerializeField] private int price = 100;                           // 初期回収料金
     [SerializeField] private int priceIncrease = 50;                    // 回収するごとに上がる額
+    [Tooltip("レベルが1上がるごとに加算される額(0なら全レベル同額)")]
+    [SerializeField] private int extraPricePerLevel = 0;
     [SerializeField] private int minDeckSize = 1;                       // 最小デッキ枚数
 
     private readonly List<CardRemovalItemUI> itemUIs = new List<CardRemovalItemUI>();
     private int removedCount;                                           // 回収した回数(値上がり計算用)
-    private GameObject selectedPrefab;
+    private CardKey? selectedCard;
 
     public bool IsOpen => shopPanel != null && shopPanel.activeSelf;
 
@@ -54,7 +55,7 @@ public class CardRemovalShop : MonoBehaviour
         }
 
         shopPanel.SetActive(true);
-        selectedPrefab = null;
+        selectedCard = null;
         RebuildList();
         UpdateTexts();
     }
@@ -87,9 +88,14 @@ public class CardRemovalShop : MonoBehaviour
     /// <summary>
     /// カードを選ぶ(カードUIのボタンから呼ばれます)
     /// </summary>
-    public void SelectCard(GameObject cardPrefab)
+    public void SelectCard(CardCount card)
     {
-        selectedPrefab = cardPrefab;
+        if(card == null || card.cardPrefab == null)
+        {
+            return;
+        }
+
+        selectedCard = new CardKey(card.cardPrefab, card.level);
         UpdateTexts();
     }
 
@@ -98,7 +104,7 @@ public class CardRemovalShop : MonoBehaviour
     /// </summary>
     public void ConfirmRemove()
     {
-        if(selectedPrefab == null)
+        if(!selectedCard.HasValue)
         {
             Debug.Log("カードが選ばれていません");
             return;
@@ -110,7 +116,8 @@ public class CardRemovalShop : MonoBehaviour
             return;
         }
 
-        int currentPrice = GetPrice();
+        CardKey target = selectedCard.Value;
+        int currentPrice = GetPrice(target.level);
 
         if(!wallet.TrySpend(currentPrice))
         {
@@ -118,9 +125,9 @@ public class CardRemovalShop : MonoBehaviour
             return;
         }
 
-        string removedName = selectedPrefab.name;
+        string removedName = target.prefab.name + "(Lv" + target.level + ")";
 
-        if(!deckManager.RemoveCardFromeDeck(selectedPrefab))
+        if(!deckManager.RemoveCardFromeDeck(target.prefab, target.level))
         {
             wallet.AddMoney(currentPrice);
             Debug.Log(removedName + " を回収できませんでした");
@@ -133,11 +140,11 @@ public class CardRemovalShop : MonoBehaviour
     }
 
     /// <summary>
-    /// 現在の回収料金です(基本料金 + 値上がり分)
+    /// 現在の回収料金です(基本料金 + 値上がり分 + レベル分)
     /// </summary>
-    private int GetPrice()
+    private int GetPrice(int level)
     {
-        return price + priceIncrease * removedCount;
+        return price + priceIncrease * removedCount + extraPricePerLevel * Mathf.Max(0, level -1);
     }
 
     /// <summary>
@@ -150,20 +157,20 @@ public class CardRemovalShop : MonoBehaviour
             return;
         }
 
-        if(selectedPrefab != null && !DeckContains(selectedPrefab))
+        if(selectedCard.HasValue && !DeckContains(selectedCard.Value))
         {
-            selectedPrefab = null;
+            selectedCard = null;
         }
 
         RebuildList();
         UpdateTexts();
     }
 
-    private bool DeckContains(GameObject cardPrefab)
+    private bool DeckContains(CardKey key)
     {
         foreach(CardCount cc in deckManager.GetDeckContents())
         {
-            if(cc.cardPrefab == cardPrefab)
+            if(cc.cardPrefab == key.prefab && cc.level == key.level)
             {
                 return true;
             }
@@ -190,16 +197,17 @@ public class CardRemovalShop : MonoBehaviour
 
     private void UpdateTexts()
     {
-        priceText.text = "price:" + GetPrice() + "G";
+        int shownLevel = selectedCard.HasValue ? selectedCard.Value.level : 1;
+        priceText.text = "price:" + GetPrice(shownLevel) + "G";
 
-        if(selectedPrefab == null)
+        if(!selectedCard.HasValue)
         {
             selectedText.text = "Please select a card";
             confirmButton.interactable = false;
         }
         else
         {
-            selectedText.text = "Selecting:" + selectedPrefab.name;
+            selectedText.text = "Selecting:[Lv" + selectedCard.Value.level + "]" + selectedCard.Value.prefab.name;
             confirmButton.interactable = true;
         }
     }

@@ -3,11 +3,14 @@ using UnityEngine;
 
 /// <summary>
 /// 回復魔法。プレイした周辺のモブを回復します
+/// レベルが上がると、回復量と範囲が増えます
 /// </summary>
-public class HealEffect : MonoBehaviour, ICardEffect
+public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware
 {
     [Header("回復量設定")]
     public int healPower = 10;
+    [Tooltip("レベルごとの回復倍率")]
+    [SerializeField] private float[] healMultiplierByLevel = { 1f, 1.5f, 2f };
 
     [Header("回復エフェクト設定")]
     public GameObject healEffectPrefab;
@@ -15,22 +18,18 @@ public class HealEffect : MonoBehaviour, ICardEffect
 
     [Header("回復範囲設定")]
     public float hitRadius = 0.5f;
+    [Header("レベルごとの範囲の倍率")]
+    [SerializeField] private float[] radiusMultiplierByLevel = { 1f, 1.2f, 1.5f };
 
-    // 当たったかどうか判定するフラグ
-    private bool hasHit = false;
+    private int level = 1;
 
-
-    void Update()
+    public void SetLevel(int newLevel)
     {
-        // 当たっていたら処理をせず終える
-        if (hasHit) return;
+        level = Mathf.Max(1, newLevel);
     }
 
     public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
-        // 当たったフラグを入れる
-        hasHit = true;
-
         if (healEffectPrefab == null)
         {
             Debug.LogWarning("[HealEffect] healEffectPrefabが設定されていません");
@@ -43,16 +42,22 @@ public class HealEffect : MonoBehaviour, ICardEffect
             yield break;
         }
 
+        float radiusMultiplier = LevelUtil.Pick(radiusMultiplierByLevel, level);
+        int power = Mathf.RoundToInt(healPower * LevelUtil.Pick(healMultiplierByLevel, level));
+        float radius = hitRadius * radiusMultiplier;
+
         GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefabのクローンを作る
-        Destroy(impact, 2f);                                                                               // 2秒後に消す
+        LevelUtil.StyleEffect(impact, radiusMultiplier);
+        Destroy(impact, 2f);                                                                           // 2秒後に消す
+
 
         // 着弾地点周辺にいる対象に Health がついていたら Collider型の配列 hits に格納する
-        Collider[] hits = Physics.OverlapSphere(targetPosition, hitRadius);
+        Collider[] hits = Physics.OverlapSphere(targetPosition, radius);
         // hits に格納されている対象に一つずつ処理をする
         foreach (var collider in hits)
         {
             // もし当たったcolliderのタグがAlly以外なら以降の処理をスキップする
-            if (!collider.CompareTag("Ally")&& !collider.CompareTag("AllyTower"))
+            if (!collider.CompareTag("Ally"))
             {
                 continue;
             }
@@ -60,15 +65,7 @@ public class HealEffect : MonoBehaviour, ICardEffect
             Health health = collider.GetComponent<Health>();     // Healthがついている物を探す
             if (health != null)
             {
-                health.Heal(healPower);
-                //health.currentHP += healPower;              // health 内の変数 currentHP(現在体力) に healPower を足す(回復する)
-                //if(health.currentHP > health.maxHP)         // もし maxHP(最大体力) を越した場合は maxHP と同じ体力にします
-                //{
-                //    health.currentHP = health.maxHP;
-                //    Debug.Log("最大HPを越しての回復になりました");
-                //}
-                //health.UpdateHPBar();
-                //Debug.Log($"[HealEffect]{health.name} HP : {health.currentHP}");
+                health.Heal(power);
             }
         }
 

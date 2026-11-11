@@ -1,29 +1,13 @@
 using UnityEngine;
-using System.Collections;
 
 /// <summary>
-/// 兵士を召喚する魔法です
+/// 魔法使いを召喚する魔法です
 /// </summary>
-public class MageEffect : MonoBehaviour, ICardEffect
+public class MageEffect : SummonEffectBase
 {
     [Header("呼び出す兵士")]
     public GameObject magePrefab;
 
-    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
-    {
-        if (magePrefab == null)
-        {
-            Debug.LogWarning("[MageEffect] magePrefabが設定されていません");
-            yield break;
-        }
-
-        if (field == null)
-        {
-            Debug.LogWarning("[MageEffect] fieldが渡されていません");
-            yield break;
-        }
-        // soldierPrefabのクローンを作る
-        Instantiate(magePrefab, targetPosition, Quaternion.identity);
-    }
-
+    protected override GameObject BasePrefab => magePrefab;
+    protected override string EffectName => "MageEffect";
 }

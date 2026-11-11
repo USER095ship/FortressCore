@@ -6,18 +6,29 @@ public class CardRemovalItemUI : MonoBehaviour
 {
     [SerializeField] private Button selectButton;
     [SerializeField] private TMP_Text nameText;
+    [Tooltip("レベル表示用")]
+    [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text countText;
     [SerializeField] private RectTransform previewParent;
 
     public void Setup(CardCount cardCount, CardRemovalShop shop)
     {
-        if (selectButton == null) Debug.LogError("Select Button が未割り当てです", this);
+        if (selectButton == null)
+        {
+            Debug.LogError("Select Button が未割り当てです", this);
+            return;
+        }
 
         GameObject prefab = cardCount.cardPrefab;
 
-        if(nameText != null)
+        if (levelText != null)
         {
-            nameText.text = prefab.name;
+            levelText.text = "Lv" + cardCount.level;
+        }
+
+        if (nameText != null)
+        {
+            nameText.text = levelText != null ? prefab.name : "[Lv" + cardCount.level + "]" +prefab.name;
         }
 
         if(countText != null)
@@ -27,17 +38,17 @@ public class CardRemovalItemUI : MonoBehaviour
 
         if(previewParent != null)
         {
-            CreatePreview(prefab);
+            CreatePreview(prefab, cardCount.level);
         }
 
         selectButton.onClick.RemoveAllListeners();
-        selectButton.onClick.AddListener(() => shop.SelectCard(prefab));
+        selectButton.onClick.AddListener(() => shop.SelectCard(cardCount));
     }
 
     /// <summary>
     /// カード Prefab を見本として生成する。操作はできないようにする
     /// </summary>
-    private void CreatePreview(GameObject prefab)
+    private void CreatePreview(GameObject prefab, int level)
     {
         GameObject preview = Instantiate(prefab, previewParent);
 
@@ -45,6 +56,13 @@ public class CardRemovalItemUI : MonoBehaviour
         if(drag != null)
         {
             drag.enabled = false;
+        }
+
+        // 見本にもレベルを反映する
+        CardLevel cardLevel = preview.GetComponent<CardLevel>();
+        if(cardLevel != null)
+        {
+            cardLevel.SetLevel(level);
         }
 
         CanvasGroup group = preview.GetComponent<CanvasGroup>();

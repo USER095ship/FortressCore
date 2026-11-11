@@ -4,10 +4,15 @@ using UnityEngine;
 /// <summary>
 /// 攻撃魔法。弾を発射し命中した周囲にダメージを与えます
 /// </summary>
-public class FireballEffect : MonoBehaviour, ICardEffect
+public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
 {
     [Header("ダメージ設定")]
     [SerializeField] private int fireDamage = 10;
+    [Header("レベルごとのダメージ倍率")]
+    [Tooltip("ダメージの倍率")]
+    [SerializeField] private float[] damageMultiplierByLevel = { 1f, 1.5f, 2f };
+    [Tooltip("爆発範囲の倍率")]
+    [SerializeField] private float[] radiusMultiplierByLevel = { 1f, 1.3f, 1.7f };
 
     [Header("発射する弾のPrefab")]
     public GameObject projectilePrefab;
@@ -23,6 +28,13 @@ public class FireballEffect : MonoBehaviour, ICardEffect
 
     public ParticleSystem fireParticle;
     public float effectDuration = 1.5f;
+
+    private int level = 1;
+
+    public void SetLevel(int newLevel)
+    {
+        level = Mathf.Max(1, newLevel);
+    }
 
     public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
@@ -49,8 +61,11 @@ public class FireballEffect : MonoBehaviour, ICardEffect
             yield break;
         }
 
-        // projectileが null じゃなければ着弾地点に向けて発射する
-        projectile.Launch(targetPosition, fireDamage);
+        // レベルに応じた範囲を設定して、ダメージを渡して発射する
+        projectile.SetRadiusMultiplier(LevelUtil.Pick(radiusMultiplierByLevel, level));
+
+        int damage = Mathf.RoundToInt(fireDamage * LevelUtil.Pick(damageMultiplierByLevel, level));
+        projectile.Launch(targetPosition, damage);
 
         // 弾が存在している間は処理を待つ
         float elapsed = 0f;

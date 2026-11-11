@@ -16,6 +16,15 @@ public class FireballProjectile : MonoBehaviour
     private Vector3 direction;              // 方向
     private bool hasHit = false;            // 当たったかどうかの判定
 
+    private float baseHitRadius;            // 元の半径
+    private float effectScale = 1f;         // 着弾エフェクトの大きさの倍率
+
+    private void Awake()
+    {
+        baseHitRadius = hitRadius;
+    }
+
+
     /// <summary>
     /// 発射時に呼び出す。狙う対象と与えるダメージを設定する
     /// </summary>
@@ -31,6 +40,16 @@ public class FireballProjectile : MonoBehaviour
         {
             transform.rotation = Quaternion.LookRotation(direction);
         }
+    }
+
+    /// <summary>
+    /// カードのレベルによって爆発の範囲を変えます
+    /// </summary>
+    /// <param name="multiplier"></param>
+    public void SetRadiusMultiplier(float multiplier)
+    {
+        hitRadius = baseHitRadius * multiplier;
+        effectScale = multiplier;
     }
 
     void Update()
@@ -66,6 +85,7 @@ public class FireballProjectile : MonoBehaviour
         if (impactEffectPrefab != null)
         {
             GameObject impact = Instantiate(impactEffectPrefab, transform.position, Quaternion.identity);     // 着弾時のエフェクトを出す
+            LevelUtil.StyleEffect(impact, effectScale);
             Destroy(impact, 2f);        // 2秒立ったら消す
         }
 
@@ -84,6 +104,7 @@ public class FireballProjectile : MonoBehaviour
             if(health != null)
             {
                 health.Damage(damage);                      // もしついていればダメージを与える
+                Debug.Log($"[FireballProjectile] {damage}ダメージを与えました");
             }
         }
 

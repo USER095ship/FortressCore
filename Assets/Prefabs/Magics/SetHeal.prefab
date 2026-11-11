@@ -45,6 +45,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealEffect
   healPower: 300
+  healMultiplierByLevel:
+  - 1
+  - 1.5
+  - 2
   healEffectPrefab: {fileID: 6809944706259094419, guid: 527078bbc1c119d49822ee829f88ba9a, type: 3}
   effectDuration: 1.5
   hitRadius: 5
+  radiusMultiplierByLevel:
+  - 1
+  - 1.2
+  - 1.5

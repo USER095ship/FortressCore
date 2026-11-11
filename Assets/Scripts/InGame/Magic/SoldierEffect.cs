@@ -1,29 +1,13 @@
 using UnityEngine;
-using System.Collections;
 
 /// <summary>
 /// 兵士を召喚する魔法です
 /// </summary>
-public class SoldierEffect : MonoBehaviour, ICardEffect
+public class SoldierEffect : SummonEffectBase
 {
     [Header("呼び出す兵士")]
     public GameObject soldierPrefab;
 
-    public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
-    {
-        if(soldierPrefab == null)
-        {
-            Debug.LogWarning("[SoldierEffect] soldierPrefabが設定されていません");
-            yield break;
-        }
-
-        if(field == null)
-        {
-            Debug.LogWarning("[SoldierEffect] fieldが渡されていません");
-            yield break;
-        }
-        // soldierPrefabのクローンを作る
-        Instantiate(soldierPrefab, targetPosition, Quaternion.identity);
-    }
-
+    protected override GameObject BasePrefab => soldierPrefab;
+    protected override string EffectName => "SoldierEffect";
 }

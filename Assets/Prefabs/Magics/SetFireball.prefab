@@ -45,6 +45,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireballEffect
   fireDamage: 200
+  damageMultiplierByLevel:
+  - 1
+  - 1.5
+  - 2
   projectilePrefab: {fileID: 1947871717301538, guid: 9a0af5e3c43491447b6afe12c2e59572, type: 3}
   targetPosition: {x: 0, y: 0, z: 0}
   spawnOffset: {x: -5, y: 6, z: -1}
