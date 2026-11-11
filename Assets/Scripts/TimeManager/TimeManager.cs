@@ -205,7 +205,7 @@ public class TimeManager : MonoBehaviour
         Freeze();
 
         yield return transition.Uncover();
-        yield return transition.ShowBanner(string.Format(dayBannerFormat, days));
+        yield return transition.ShowBanner(GetBannerText(false));
 
         Unfreeze();
         isTransitioning = false;
@@ -300,7 +300,7 @@ public class TimeManager : MonoBehaviour
         if (transition != null)
         {
             yield return transition.Uncover();
-            yield return transition.ShowBanner(string.Format(dayBannerFormat, days));
+            yield return transition.ShowBanner(GetBannerText(false));
         }
 
         Unfreeze();

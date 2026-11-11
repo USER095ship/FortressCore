@@ -75,7 +75,7 @@ public class TowerController : MonoBehaviour
             if(distance > attackRange || !currentTarget.gameObject.activeInHierarchy)
             {
                 currentTarget = null;
-                Debug.Log("[TowerContoller]ターゲットを見失いました");
+                //Debug.Log("[TowerContoller]ターゲットを見失いました");
             }
         }
 
@@ -83,7 +83,7 @@ public class TowerController : MonoBehaviour
         if(hits.Length == 0)
         {
             currentTarget = null;
-            Debug.Log("[TowerContoller]ターゲットを見失いました");
+            //Debug.Log("[TowerContoller]ターゲットを見失いました");
             return;
         }
 
@@ -103,7 +103,7 @@ public class TowerController : MonoBehaviour
         }
         // 一番近いターゲットを格納する
         currentTarget = nearest;
-        Debug.Log($"[TowerController] 現在のターゲット：{currentTarget.name}");
+        //Debug.Log($"[TowerController] 現在のターゲット：{currentTarget.name}");
     }
 
     /// <summary>

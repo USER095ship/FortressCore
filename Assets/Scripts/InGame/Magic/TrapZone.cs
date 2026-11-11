@@ -16,6 +16,10 @@ public class TrapZone : MonoBehaviour
     [Tooltip("0なら踏んだ敵だけ。triggerRadiusより大きくすると周囲の敵も巻き込む")]
     [SerializeField] private float stunRadius = 0f;
 
+    [Header("レベル強化")]
+    [Tooltip("ONなら、範囲を広げたとき、罠の見た目も同じ倍率で大きくする")]
+    [SerializeField] private bool scaleVisualWithRange = true;
+
     [Header("スタンエフェクト(未設定なら何も出さない)")]
     [SerializeField] private GameObject stunEffectPrefab;
     [Tooltip("敵の足元からのずらし量。頭上に出したいなら Y を大きくする")]
@@ -42,6 +46,26 @@ public class TrapZone : MonoBehaviour
     public void SetStunMultiplier(float multiplier)
     {
         stunDuration *= multiplier;
+    }
+
+    /// <summary>
+    /// カードのレベルによって、発動範囲を変えます。
+    /// stunRadiusのみ 0 の場合は 0 のままです
+    /// </summary>
+    public void SetRangeMultiplier(float multiplier)
+    {
+        if(Mathf.Approximately(multiplier, 1f))
+        {
+            return;
+        }
+
+        triggerRadius *= multiplier;
+        stunRadius *= multiplier;
+
+        if(scaleVisualWithRange)
+        {
+            transform.localScale *= multiplier;
+        }
     }
 
     /// <summary>

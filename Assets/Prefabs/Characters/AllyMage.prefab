@@ -296,6 +296,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       insertIndex: -1
       addedObject: {fileID: -830255239202234888}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3605167174166960833}
   m_SourcePrefab: {fileID: 100100000, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
 --- !u!4 &368726437931025406 stripped
 Transform:
@@ -434,6 +437,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479537cfd480954c90fbbf51354eaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
+--- !u!114 &3605167174166960833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033059419088017732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3650d39c384bb60469c8a1179227d49b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OccludedHighlight
+  allyColor: {r: 0.2, g: 0.5, b: 1, a: 0.6}
+  enemyColor: {r: 1, g: 0.25, b: 0.25, a: 0.6}
+  skipTowers: 1
+  excludeRenderers: []
 --- !u!1001 &5213425179953980656
 PrefabInstance:
   m_ObjectHideFlags: 0

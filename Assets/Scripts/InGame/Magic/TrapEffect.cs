@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using Unity.VisualScripting;
 
 /// <summary>
 /// 罠カードの効果の処理です。ドロップした位置に罠を設置します
@@ -14,6 +13,8 @@ public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware
     [Header("レベルごとの強化倍率")]
     [Tooltip("スタン時間の倍率")]
     [SerializeField] private float[] stunMultiplierByLevel = { 1f, 1.5f, 2f };
+    [Tooltip("発動範囲の倍率")]
+    [SerializeField] private float[] rangeMultiplierByLevel = { 1f, 1.3f, 1.6f };
 
     private int level = 1;
 
@@ -36,6 +37,7 @@ public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware
         if(zone != null)
         {
             zone.SetStunMultiplier(LevelUtil.Pick(stunMultiplierByLevel, level));
+            zone.SetRangeMultiplier(LevelUtil.Pick(rangeMultiplierByLevel, level));
         }
 
         yield break;
