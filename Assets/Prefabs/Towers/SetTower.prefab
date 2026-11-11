@@ -46,3 +46,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerEffect
   towerPrefab: {fileID: 7842888822707930003, guid: 7eae984dbd3561245993b9c7eb16a012, type: 3}
   rotationOffset: {x: 0, y: 90, z: 0}
+  hpMultiplierByLevel:
+  - 1
+  - 1.5
+  - 2
+  attackMultiplierByLevel:
+  - 1
+  - 1.5
+  - 2
+  fireRateMultiplierByLevel:
+  - 1
+  - 1.2
+  - 1.5
+  rangeMultiplierByLevel:
+  - 1
+  - 1.2
+  - 1.5
