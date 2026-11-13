@@ -11,7 +11,7 @@ public class Attack : MonoBehaviour
     // ターゲットと状態を持つ司令塔
     private UnitController controller;
 
-    // 現在のターゲット(UnitControllerが持っている)
+    // 現在のターゲット(UnitControllerから読み取る)
     protected Transform target => controller.Target;
 
     // 現在再生中の攻撃の対象
@@ -194,7 +194,7 @@ public class Attack : MonoBehaviour
         if (animator == null)
             return;
 
-        // 中身が"Attack"というTriggerをONにする
+        // アニメーションを再生
         animator.SetTrigger(AttackHash);
     }
 
@@ -211,7 +211,7 @@ public class Attack : MonoBehaviour
         if (attackTarget == null)
             return;
 
-
+        // 注意：このtargetをattackTargetに変更しないでください。
         Health health = target.GetComponent<Health>();
 
         // Healthがない場合も攻撃しない

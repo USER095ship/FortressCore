@@ -17,7 +17,8 @@ public enum UnitState
 
 /// <summary>
 /// ターゲットと状態を1か所で持つ司令塔スクリプト
-/// Search / Movement / Attack はここからターゲットを読み取る
+/// Search / Movement / Attack がここからターゲットを読み取るのがメインの役割
+/// ステイトマシーンとしての役割は無く、ただ状態を切り替えているだけ
 /// </summary>
 public class UnitController : MonoBehaviour
 {

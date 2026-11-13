@@ -33,8 +33,8 @@ public class OrbitCamera : MonoBehaviour
         // 現在位置から初期角度を計算
         Vector3 offset = transform.position - target.position;
 
-        // XのズレとZのズレから、数学的な角度 ラジアン を計算し
-        // *Mathf.Rad2Degをして「度 0度?360度 」に変換する
+        // XのズレとZのズレから、ラジアンを計算し
+        // *Mathf.Rad2Degで度に変換
         //「真上」から見ると、z,x
         angle = Mathf.Atan2(offset.z, offset.x) * Mathf.Rad2Deg;
     }
@@ -45,14 +45,13 @@ public class OrbitCamera : MonoBehaviour
         if (target == null)
             return;
 
-        // 旋回
+        // 旋回の方向、基本時計回りにする
         float direction = clockwise ? 1f : -1f;
 
-        // 現在の角度 angle に対して、設定されたスピードで、指定された向きdirection へ、時間の経過に合わせて角度を変化させる
+        // 現在角度を時間の経過で時計回りに変化させる
         angle += orbitSpeed * direction * Time.deltaTime;
 
 
-        // 円周上の位置を計算
         // Deg2Radでラジアンに戻す
         float rad = angle * Mathf.Deg2Rad;
 
@@ -71,7 +70,7 @@ public class OrbitCamera : MonoBehaviour
         transform.position = targetPosition;
 
 
-        // 中心を見る
+        // 中心（target）を見る
         Vector3 lookDirection =
             target.position - transform.position;
 

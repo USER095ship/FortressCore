@@ -155,7 +155,7 @@ public class GameManager : MonoBehaviour
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
-        // BGM変更
+        // BGM変更を追加しました
         BGMManager.Instance.ChangeBGM(DayTime);
 
         if (nightCameraController != null) nightCameraController.End();
@@ -181,7 +181,7 @@ public class GameManager : MonoBehaviour
 
         enemyGenerator.SetActive(true);
 
-        // BGM変更
+        // BGM変更を追加しました
         BGMManager.Instance.ChangeBGM(NightTime);
 
         MoveCamera(nightCameraPosition, nightCameraRotation);

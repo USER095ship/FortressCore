@@ -9,7 +9,7 @@ public class BGMManager : MonoBehaviour
     [System.Serializable]
     public class SceneBGM
     {
-        public string sceneName;   // ä¾‹: "TitleScene"
+        public string sceneName;   // —á: "TitleScene"
         public AudioClip clip;
     }
 
@@ -24,14 +24,18 @@ public class BGMManager : MonoBehaviour
     private void Awake()
     {
         // singleton
-        // ã‚·ãƒ¼ãƒ³ã®åˆ‡ã‚Šæ›¿ãˆæ™‚ã«ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãŒé‡è¤‡ã—ãªã„ã‚ˆã†ã«ã™ã‚‹
+        // ƒV[ƒ“‚ÌØ‚è‘Ö‚¦‚ÉƒCƒ“ƒXƒ^ƒ“ƒX‚ªd•¡‚µ‚È‚¢‚æ‚¤‚É‚·‚é
+        // Å‰‚ÌƒV[ƒ“‚É‚µ‚©’u‚©‚È‚¢‚Ì‚ÅŠî–{“I‚Ég‚í‚È‚¢
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
+        // ã‹L‚Ìƒ`ƒFƒbƒN‚É—p‚¢‚é
+        // BGMManager.Instance.ChangeBGM();‚Æ‚¢‚¤Œ`‚ÅŒÄ‚Ño‚µ‚½‚¢
         Instance = this;
-        // BGMãŒé³´ã‚Šç¶šã‘ã‚‹
+
+        // ƒV[ƒ“‚ğŒ×‚¢‚Å‚àc‚·
         DontDestroyOnLoad(gameObject);
 
         for (int index = 0; index < sources.Length; index++)
@@ -41,47 +45,54 @@ public class BGMManager : MonoBehaviour
             sources[index].playOnAwake = false;
             sources[index].volume = 0f;
         }
-        // ã‚·ãƒ¼ãƒ³ã®èª­ã¿è¾¼ã¿ãŒç¢ºå®Ÿã«çµ‚äº†ã—ãŸã¨ãã«OnSceneLoadedã‚’ç™»éŒ²ã—ã€å®Ÿè¡Œã™ã‚‹
+        // ƒV[ƒ“‚Ì“Ç‚İ‚İ‚ªŠmÀ‚ÉI—¹‚µ‚½‚Æ‚«‚ÉOnSceneLoaded‚ğ“o˜^‚µAÀs‚·‚é
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
     }
 
-    // ã“ã“ã¯bootãŒéããŸã‚‰ä¸€å€‹å‰ã®BGMãŒæµã‚Œã¦ã„ã‚‹å‰æã¨ãªã‚‹
+    // ‚±‚±‚Íboot‚ª‰ß‚¬‚½‚çˆêŒÂ‘O‚ÌBGM‚ª—¬‚ê‚Ä‚¢‚é‘O’ñ‚Æ‚È‚é
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        //foreachã§ä¸€è‡´ã—ãŸã‚·ãƒ¼ãƒ³ã®æ›²ã‚’æ¢ã™
+        //foreach‚Åˆê’v‚µ‚½ƒV[ƒ“‚Ì‹È‚ğ’T‚·
         foreach (var bgm in sceneBgms)
         {
-            if (bgm.sceneName == scene.name)ã€€//ã‚¯ãƒ©ã‚¹ã®sceneNameã¨ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ãƒãƒ¼ãƒ ã‚’æ¯”ã¹ã‚‹
+            if (bgm.sceneName == scene.name)@//ƒNƒ‰ƒX‚ÌsceneName‚ÆŒ»İ‚ÌƒV[ƒ“ƒl[ƒ€‚ğ”ä‚×‚é
             {
-                ChangeBGM(bgm.clip); //ç¾åœ¨ã®ã‚·ãƒ¼ãƒ³ã®clipã‚’æ¸¡ã™
+                ChangeBGM(bgm.clip); //Œ»İ‚ÌƒV[ƒ“‚Ìclip‚ğ“n‚·
                 return;
             }
         }
-        // ç™»éŒ²ã®ãªã„ã‚·ãƒ¼ãƒ³(bootSceneãªã©)ã§ã¯ä½•ã‚‚ã›ãšã€ä»Šã®BGMã‚’æµã—ç¶šã‘ã‚‹
+        // “o˜^‚Ì‚È‚¢ƒV[ƒ“(bootScene‚È‚Ç)‚Å‚Í‰½‚à‚¹‚¸A¡‚ÌBGM‚ğ—¬‚µ‘±‚¯‚é
     }
 
     public void ChangeBGM(AudioClip clip)
     {
-        // ã™ã§ã«åŒã˜æ›²ãŒæµã‚Œã¦ã„ã‚‹ãªã‚‰ä½•ã‚‚ã—ãªã„
-        if (sources[activeIndex].clip == clip && sources[activeIndex].isPlaying) return;
-        // ã‚³ãƒ«ãƒ¼ãƒãƒ³ä¸­ãªã‚‰æ­¢ã‚ã‚‹
-        if (fadeRoutine != null) { 
+        // ‚·‚Å‚É“¯‚¶‹È‚ª—¬‚ê‚Ä‚¢‚é‚È‚ç‰½‚à‚µ‚È‚¢
+        if (sources[activeIndex].clip == clip && sources[activeIndex].isPlaying)
+        {
+            return;
+        }
+        // ƒRƒ‹[ƒ`ƒ“’†‚È‚ç~‚ß‚é
+        if (fadeRoutine != null)
+        {
             StopCoroutine(fadeRoutine);
         }
-        // ã‚³ãƒ«ãƒ¼ãƒãƒ³ã‚’å§‹ã‚ã‚‹
+        // ƒRƒ‹[ƒ`ƒ“‚ğn‚ß‚é
         fadeRoutine = StartCoroutine(CrossFade(clip));
     }
 
-    // ã‚³ãƒ«ãƒ¼ãƒãƒ³
+    // ƒRƒ‹[ƒ`ƒ“
     private IEnumerator CrossFade(AudioClip newClip)
     {
-        // ç¾åœ¨ã®BGMãŒ[0]ã«å…¥ã£ã¦ã„ãŸã‚‰æ¬¡ã¯[1]ã«ãªã‚‹
-        // ç¾åœ¨ã®BGMãŒ[1]ã«å…¥ã£ã¦ã„ãŸã‚‰æ¬¡ã¯[0]ã«ãªã‚‹
+        // Œ»İ‚ÌBGM‚ª[0]‚É“ü‚Á‚Ä‚¢‚½‚çŸ‚Í[1]‚É‚È‚é
+        // Œ»İ‚ÌBGM‚ª[1]‚É“ü‚Á‚Ä‚¢‚½‚çŸ‚Í[0]‚É‚È‚é
         AudioSource from = sources[activeIndex];
         activeIndex = 1 - activeIndex;
         AudioSource to = sources[activeIndex];
@@ -91,14 +102,14 @@ public class BGMManager : MonoBehaviour
         to.Play();
 
         float startVolume = from.volume;
-        float t = 0f;
-        while (t < fadeDuration)
+        float timer = 0f;
+        while (timer < fadeDuration)
         {
-            t += Time.unscaledDeltaTime;
-            float rate = Mathf.Clamp01(t / fadeDuration); // 0ã‹ã‚‰å§‹ã‚ã¦1ã«æŠ‘ãˆã¦çµŒéæ™‚é–“ã‚’å…¨ä½“ã®æ™‚é–“ã§å‰²ã‚‹
+            timer += Time.unscaledDeltaTime;
+            float rate = Mathf.Clamp01(timer / fadeDuration); // 0‚©‚çn‚ß‚Ä1‚É—}‚¦‚ÄŒo‰ßŠÔ‚ğ‘S‘Ì‚ÌŠÔ‚ÅŠ„‚é
             from.volume = Mathf.Lerp(startVolume, 0f, rate);
             to.volume = Mathf.Lerp(0f, targetVolume, rate);
-            yield return null; // ï¼‘ãƒ•ãƒ¬ãƒ¼ãƒ ãšã¤å‡¦ç†ã‚’é€²ã‚ã‚‹
+            yield return null; // ‚PƒtƒŒ[ƒ€‚¸‚Âˆ—‚ği‚ß‚é
         }
 
         from.Stop();
@@ -107,10 +118,13 @@ public class BGMManager : MonoBehaviour
         fadeRoutine = null;
     }
 
-    // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆã—ã¦åœæ­¢
+    // ƒtƒF[ƒhƒAƒEƒg‚µ‚Ä’â~
     public void Stop(float duration = 1f)
     {
-        if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+        if (fadeRoutine != null)
+        {
+            StopCoroutine(fadeRoutine);
+        }
         fadeRoutine = StartCoroutine(FadeOut(duration));
     }
 

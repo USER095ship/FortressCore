@@ -2520,6 +2520,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyMainTower
       objectReference: {fileID: 0}
+    - target: {fileID: 4824906517582547964, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
+      propertyPath: VelocityModule.orbitalZ.scalar
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5107064223292930731, guid: 9c862ef0f06eef74eb6f40a2b6e1105a, type: 3}
       propertyPath: m_RaycastTarget
       value: 0
