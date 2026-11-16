@@ -10,12 +10,20 @@ public class TowerProjectile : MonoBehaviour
     [Header("寿命")]
     [SerializeField] private float lifeTime = 5f;
 
-    [Header("エフェクト")]
-    [SerializeField] private GameObject hitEffectPrefab;
-
     private Transform target;
     private int damage;
     private Vector3 lastKnownPosition;
+
+    [Header("effect")]
+    [SerializeField]
+    private GameObject hitEffectPrefab;
+    [SerializeField] 
+    private float hitEffectDestroyTime = 2f;
+    [Header("SE")]
+    [SerializeField] 
+    private AudioClip hitSE;
+    [SerializeField, Range(0f, 1f)] 
+    private float seVolume = 1f;
 
     /// <summary>
     /// タワー側から呼ばれる初期化処理です。
@@ -99,7 +107,23 @@ public class TowerProjectile : MonoBehaviour
 
         if(hitEffectPrefab != null)
         {
-            Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
+            GameObject effect = Instantiate(
+                        hitEffectPrefab,
+                        transform.position,
+                        Quaternion.LookRotation(-transform.forward) // 飛んできた方向へ向ける
+                    );
+
+            foreach (ParticleSystem particle in effect.GetComponentsInChildren<ParticleSystem>())
+            {
+                particle.Play();
+            }
+
+            Destroy(effect, hitEffectDestroyTime);
+        }
+
+        if (hitSE != null && BGMManager.Instance != null)
+        {
+            BGMManager.Instance.PlaySE(hitSE, seVolume);
         }
 
         // 一連の処理が終われば弾を消す

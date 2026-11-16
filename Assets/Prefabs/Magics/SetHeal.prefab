@@ -56,3 +56,5 @@ MonoBehaviour:
   - 1
   - 1.2
   - 1.5
+  hitSE: {fileID: 8300000, guid: 257302d14716de64ea0f7aec94803132, type: 3}
+  seVolume: 1

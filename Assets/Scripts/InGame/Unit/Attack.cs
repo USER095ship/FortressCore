@@ -64,13 +64,20 @@ public class Attack : MonoBehaviour
 
     [Header("Attack_Effect")]
     [SerializeField]
-    private GameObject attackEffectPrefab;
+    protected GameObject attackEffectPrefab;
 
     [SerializeField]
-    private Transform attackEffectPoint;
+    protected Transform attackEffectPoint;
 
     [SerializeField]
-    private float attackEffectDestroyTime = 2f;
+    protected float attackEffectDestroyTime = 2f;
+
+    [Header("Attack_SE")]
+    [SerializeField] 
+    protected AudioClip hitSE;     // 当たった音
+
+    [SerializeField, Range(0f, 1f)]
+    protected float seVolume = 1f;
 
 
 
@@ -100,10 +107,8 @@ public class Attack : MonoBehaviour
 
     // Animation Eventから呼び出す
     // 実際の攻撃タイミング
-    public void AnimationAttack()
+    private void AnimationAttack()
     {
-        AnimationAttackEffect();
-
         ActualAttack();
     }
 
@@ -143,7 +148,7 @@ public class Attack : MonoBehaviour
 
 
     /// <summary>
-    /// 現在のターゲットが攻撃範囲内にいるか確認
+    /// 現在のターゲットが攻撃範囲内にいるか確認する処理
     /// </summary>
     public bool InRange()
     {
@@ -211,6 +216,13 @@ public class Attack : MonoBehaviour
         if (attackTarget == null)
             return;
 
+        // 攻撃が当たる瞬間に、まだ範囲内にいるか確認
+        if (!InRange())
+        {
+            attackTarget = null;
+            return;
+        }
+
         // 注意：このtargetをattackTargetに変更しないでください。
         Health health = target.GetComponent<Health>();
 
@@ -227,6 +239,8 @@ public class Attack : MonoBehaviour
         // HealthのDamage()を呼び出してダメージを与える
         health.Damage(damage);
 
+        // 当たった位置にエフェクトを出す
+        PlayHitEffect(attackTarget);
 
         // 攻撃ログ
         Debug.Log(
@@ -237,39 +251,65 @@ public class Attack : MonoBehaviour
         attackTarget = null;
     }
 
-    // 攻撃演出の再生
-    public void AnimationAttackEffect()
+    // 当たった位置でエフェクトを再生
+    private void PlayHitEffect(Transform hitTarget)
     {
         if (attackEffectPrefab == null)
             return;
 
-        if (attackEffectPoint == null)
-            return;
+        // 相手のColliderの表面で、自分に一番近い点を当たった位置にする
+        Vector3 hitPosition;
 
-        GameObject effect = Instantiate(
-            attackEffectPrefab,
-            attackEffectPoint.position,
-            attackEffectPoint.rotation
-        );
+        Collider collider = hitTarget.GetComponentInChildren<Collider>();
 
-        // Particle Systemを再生
-        ParticleSystem[] particles =
-            effect.GetComponentsInChildren<ParticleSystem>();
+        //Colliderがあった場合
+        if (collider != null)
+        {
+            //　敵の体の表面に近い位置にエフェクトを表示
+            hitPosition = collider.ClosestPoint(transform.position + Vector3.up);
+        }
+        //なかった場合
+        else
+        {
+            // 敵の中心位置より少し上にエフェクトを表示
+            hitPosition = hitTarget.position + Vector3.up;
+        }
 
-        foreach (ParticleSystem particle in particles)
+        // SEを流す
+        PlaySE(hitSE);
+
+        // 自分から相手へ向かう向きにする
+        Vector3 direction = hitTarget.position - transform.position;
+        direction.y = 0f;
+
+        //回転方向があれば、その方向を向く回転をし、方向がほぼゼロなら現在の回転をそのまま使う
+        Quaternion rotation = direction.sqrMagnitude > 0.001f
+            ? Quaternion.LookRotation(direction)
+            : transform.rotation;
+
+        GameObject effect = Instantiate(attackEffectPrefab, hitPosition, rotation);
+
+        foreach (ParticleSystem particle in effect.GetComponentsInChildren<ParticleSystem>())
         {
             particle.Play();
         }
 
-        // 一定時間後に削除
         Destroy(effect, attackEffectDestroyTime);
     }
 
-    // 攻撃範囲の可視化
-    /// <summary>
-    /// GameObjectが選択されているとき
-    /// 攻撃範囲をSceneビューに表示
-    /// </summary>
+    protected void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (BGMManager.Instance == null)
+            return;
+
+        BGMManager.Instance.PlaySE(clip, seVolume);
+    }
+
+    // GameObjectが選択されているとき
+    // 攻撃範囲をSceneビューに表示
     private void OnDrawGizmosSelected()
     {
         // 攻撃範囲の中心

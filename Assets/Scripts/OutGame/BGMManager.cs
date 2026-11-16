@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Audio;
 
 public class BGMManager : MonoBehaviour
 {
@@ -20,6 +21,12 @@ public class BGMManager : MonoBehaviour
     private AudioSource[] sources = new AudioSource[2];
     private int activeIndex = 0;
     private Coroutine fadeRoutine;
+
+    [Header("SE")]
+    [SerializeField, Range(0f, 1f)] private float seVolume = 1f;
+    [SerializeField] private AudioMixerGroup seMixerGroup; 
+
+    private AudioSource seSource;
 
     private void Awake()
     {
@@ -45,6 +52,14 @@ public class BGMManager : MonoBehaviour
             sources[index].playOnAwake = false;
             sources[index].volume = 0f;
         }
+
+        // SE専用のAudioSource(2D)
+        seSource = gameObject.AddComponent<AudioSource>();
+        seSource.loop = false;
+        seSource.playOnAwake = false;
+        seSource.spatialBlend = 0f; // 2D：カメラの距離・向きに関係なく聞こえる
+        seSource.outputAudioMixerGroup = seMixerGroup;
+
         // シーンの読み込みが確実に終了したときにOnSceneLoadedを登録し、実行する
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
@@ -149,6 +164,17 @@ public class BGMManager : MonoBehaviour
             activeSource.volume = 0f;
         }
         fadeRoutine = null;
+    }
+
+    /// <summary>
+    /// SEを再生する（2D、同時に何個でも重ねて鳴らせる）
+    /// </summary>
+    public void PlaySE(AudioClip clip, float volumeScale = 1f)
+    {
+        if (clip == null)
+            return;
+
+        seSource.PlayOneShot(clip, seVolume * volumeScale);
     }
 
 }

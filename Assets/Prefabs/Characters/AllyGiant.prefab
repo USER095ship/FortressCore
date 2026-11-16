@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2114706482462144318
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2348108841318503238}
+  m_Layer: 6
+  m_Name: AttackEffectPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2348108841318503238
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114706482462144318}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4294948713893134613}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &536316908118301625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -411,6 +442,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 858671081319771825}
+    - targetCorrespondingSourceObject: {fileID: 6502182839619065283, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2348108841318503238}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
       insertIndex: -1
@@ -437,6 +471,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1860796341780441385}
   m_SourcePrefab: {fileID: 100100000, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
+--- !u!4 &4294948713893134613 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6502182839619065283, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
+  m_PrefabInstance: {fileID: 7036555345455322326}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7362370212122915645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
@@ -466,9 +505,11 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 10
   attackInterval: 1
-  attackEffectPrefab: {fileID: 0}
-  attackEffectPoint: {fileID: 0}
-  attackEffectDestroyTime: 2
+  attackEffectPrefab: {fileID: 4994997792314849709, guid: 0a72a51ab88070447a81f90eee0f55ac, type: 3}
+  attackEffectPoint: {fileID: 2348108841318503238}
+  attackEffectDestroyTime: 1
+  hitSE: {fileID: 8300000, guid: 26c8914d23eb30246a59e3615454d01b, type: 3}
+  seVolume: 1
 --- !u!114 &6231985771888825266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -587,5 +628,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OccludedHighlight
   allyColor: {r: 0.2, g: 0.5, b: 1, a: 0.6}
   enemyColor: {r: 1, g: 0.25, b: 0.25, a: 0.6}
+  raycastLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  checkHeight: 1
+  checkInterval: 0.1
   skipTowers: 1
   excludeRenderers: []

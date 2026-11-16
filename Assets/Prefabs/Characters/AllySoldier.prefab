@@ -118,9 +118,11 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 50
   attackInterval: 0.5
-  attackEffectPrefab: {fileID: 7904898002847524615, guid: 1daeee584c7dfe4418d8bec6c806da40, type: 3}
+  attackEffectPrefab: {fileID: 5024009746357069194, guid: 8dbc5c00dedbf20419b1cbc862d18ce3, type: 3}
   attackEffectPoint: {fileID: 7494988839643447151}
-  attackEffectDestroyTime: 11
+  attackEffectDestroyTime: 1.2
+  hitSE: {fileID: 8300000, guid: 230aad32ec93c1b4b9c0aa8578564e40, type: 3}
+  seVolume: 1
 --- !u!114 &4539936439063966848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,6 +241,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OccludedHighlight
   allyColor: {r: 0.2, g: 0.5, b: 1, a: 0.6}
   enemyColor: {r: 1, g: 0.25, b: 0.25, a: 0.6}
+  raycastLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  checkHeight: 1
+  checkInterval: 0.1
   skipTowers: 1
   excludeRenderers: []
 --- !u!1 &885959098735596613

@@ -129,7 +129,10 @@ MonoBehaviour:
   rotationSpeed: 720
   hitRadius: 0.3
   lifeTime: 5
-  hitEffectPrefab: {fileID: 0}
+  hitEffectPrefab: {fileID: 358637981425055526, guid: 030b533447c8d4442a869b7eed93ed13, type: 3}
+  hitEffectDestroyTime: 0.5
+  hitSE: {fileID: 8300000, guid: a64f1eb37f365bb429fc8c9fb3b11d62, type: 3}
+  seVolume: 0.8
 --- !u!54 &-7895156398393581797
 Rigidbody:
   m_ObjectHideFlags: 0

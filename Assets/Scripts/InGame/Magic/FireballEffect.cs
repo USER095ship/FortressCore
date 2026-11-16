@@ -29,6 +29,12 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
     public ParticleSystem fireParticle;
     public float effectDuration = 1.5f;
 
+    [Header("SE")]
+    [SerializeField]
+    private AudioClip hitSE;
+    [SerializeField, Range(0f, 1f)]
+    private float seVolume = 1f;
+
     private int level = 1;
 
     public void SetLevel(int newLevel)
@@ -54,6 +60,9 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
         GameObject projectileObj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);        // projectilePrefabÇÃÉNÉçÅ[ÉìÇê∂ê¨Ç∑ÇÈ
         FireballProjectile projectile = projectileObj.GetComponent<FireballProjectile>();               // projectileObj Ç©ÇÁ FireballProjectile ÇéÊìæÇµ projectile Ç…äiî[Ç∑ÇÈ
 
+        // SEí«â¡
+        PlaySE(hitSE);
+
         if (projectile == null)
         {
             Debug.LogWarning("[FireballEffect] projectilePrefab Ç… FireballProjectile Ç™Ç¬Ç¢ÇƒÇ¢Ç‹ÇπÇÒ");
@@ -74,5 +83,15 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
             elapsed += Time.deltaTime;
             yield return null;
         }
+    }
+    private void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (BGMManager.Instance == null)
+            return;
+
+        BGMManager.Instance.PlaySE(clip, seVolume);
     }
 }

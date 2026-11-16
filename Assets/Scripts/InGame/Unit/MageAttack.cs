@@ -11,6 +11,9 @@ public class MageAttack : Attack
         if (attackTarget == null)
             return;
 
+        // 発射時のエフェクトの処理
+        SpawnEffect();
+
         Shooting(target);
 
         // 攻撃ログ
@@ -21,6 +24,8 @@ public class MageAttack : Attack
         // 今回の攻撃対象をクリア
         attackTarget = null;
     }
+
+
 
     private void Shooting(Transform target)
     {
@@ -35,4 +40,38 @@ public class MageAttack : Attack
             }
         }
     }
+
+
+
+    // エフェクトを指定した位置・向きで出す
+    private void SpawnEffect()
+    {
+        if (attackEffectPrefab == null)
+            return;
+
+        if (attackEffectPoint == null)
+            return;
+
+        GameObject effect = Instantiate(
+            attackEffectPrefab,
+            attackEffectPoint.position,
+            attackEffectPoint.rotation
+        );
+
+        // Particle Systemを再生
+        ParticleSystem[] particles =
+            effect.GetComponentsInChildren<ParticleSystem>();
+
+        foreach (ParticleSystem particle in particles)
+        {
+            particle.Play();
+        }
+
+        PlaySE(hitSE);
+
+        // 一定時間後に削除
+        Destroy(effect, attackEffectDestroyTime);
+    }
+
+
 }

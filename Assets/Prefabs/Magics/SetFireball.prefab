@@ -49,9 +49,15 @@ MonoBehaviour:
   - 1
   - 1.5
   - 2
+  radiusMultiplierByLevel:
+  - 1
+  - 1.3
+  - 1.7
   projectilePrefab: {fileID: 1947871717301538, guid: 9a0af5e3c43491447b6afe12c2e59572, type: 3}
   targetPosition: {x: 0, y: 0, z: 0}
   spawnOffset: {x: -5, y: 6, z: -1}
   maxWaitTime: 2
   fireParticle: {fileID: 198679442476388764, guid: 95e851bdbf627b347a2c9abdfd3d61dd, type: 3}
   effectDuration: 1
+  hitSE: {fileID: 8300000, guid: 7a94ea17cc7536740a8cf0232042c130, type: 3}
+  seVolume: 1

@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7851512396631172468
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2858948151119866184}
+  m_Layer: 7
+  m_Name: AttackEffectPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2858948151119866184
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7851512396631172468}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7786042857336211788}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2486528597243046316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -403,6 +434,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7461956204941029019}
+    - targetCorrespondingSourceObject: {fileID: 6502182839619065283, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2858948151119866184}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
       insertIndex: -1
@@ -458,9 +492,11 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 10
   attackInterval: 1
-  attackEffectPrefab: {fileID: 0}
-  attackEffectPoint: {fileID: 0}
-  attackEffectDestroyTime: 2
+  attackEffectPrefab: {fileID: 4994997792314849709, guid: 0a72a51ab88070447a81f90eee0f55ac, type: 3}
+  attackEffectPoint: {fileID: 2858948151119866184}
+  attackEffectDestroyTime: 1
+  hitSE: {fileID: 8300000, guid: 26c8914d23eb30246a59e3615454d01b, type: 3}
+  seVolume: 1
 --- !u!195 &3476644540755710236
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -588,3 +624,8 @@ MonoBehaviour:
   checkInterval: 0.1
   skipTowers: 1
   excludeRenderers: []
+--- !u!4 &7786042857336211788 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6502182839619065283, guid: e1ac5da1277206843b01635f75611a3d, type: 3}
+  m_PrefabInstance: {fileID: 3905166708374805647}
+  m_PrefabAsset: {fileID: 0}

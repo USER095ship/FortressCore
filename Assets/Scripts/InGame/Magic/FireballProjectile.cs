@@ -19,6 +19,7 @@ public class FireballProjectile : MonoBehaviour
     private float baseHitRadius;            // Œ³‚Ì”¼Œa
     private float effectScale = 1f;         // ’…’eƒGƒtƒFƒNƒg‚Ì‘å‚«‚³‚Ì”{—¦
 
+
     private void Awake()
     {
         baseHitRadius = hitRadius;

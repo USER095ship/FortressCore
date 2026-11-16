@@ -20,6 +20,9 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware
     public float hitRadius = 0.5f;
     [Header("レベルごとの範囲の倍率")]
     [SerializeField] private float[] radiusMultiplierByLevel = { 1f, 1.2f, 1.5f };
+    [Header("SE")]
+    [SerializeField] private AudioClip hitSE;
+    [SerializeField, Range(0f, 1f)] private float seVolume = 1f;
 
     private int level = 1;
 
@@ -47,6 +50,10 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware
         float radius = hitRadius * radiusMultiplier;
 
         GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefabのクローンを作る
+
+        // SE追加
+        PlaySE(hitSE);
+
         LevelUtil.StyleEffect(impact, radiusMultiplier);
         Destroy(impact, 2f);                                                                           // 2秒後に消す
 
@@ -70,6 +77,20 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware
         }
 
         yield return new WaitForSeconds(effectDuration);    // エフェクト時間分処理を待つ
+    }
+
+    /// <summary>
+    /// SEを再生する（2D、同時に何個でも重ねて鳴らせる）
+    /// </summary>
+    private void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (BGMManager.Instance == null)
+            return;
+
+        BGMManager.Instance.PlaySE(clip, seVolume);
     }
 
     // 選択したときに指定した範囲に色を付けるやつ

@@ -257,9 +257,11 @@ MonoBehaviour:
   attackRangeOffset: 2
   damage: 50
   attackInterval: 1
-  attackEffectPrefab: {fileID: 0}
-  attackEffectPoint: {fileID: 0}
-  attackEffectDestroyTime: 2
+  attackEffectPrefab: {fileID: 5024009746357069194, guid: 8dbc5c00dedbf20419b1cbc862d18ce3, type: 3}
+  attackEffectPoint: {fileID: 8357057937738788434}
+  attackEffectDestroyTime: 1.2
+  hitSE: {fileID: 8300000, guid: 230aad32ec93c1b4b9c0aa8578564e40, type: 3}
+  seVolume: 1
 --- !u!195 &5484015836135878118
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -576,6 +578,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8545001042710496726}
+  - {fileID: 8357057937738788434}
   m_Father: {fileID: 2604195952699619032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3185645266197530973
@@ -1539,6 +1542,37 @@ Transform:
   m_Children:
   - {fileID: 3443306745327834584}
   m_Father: {fileID: 5454548856864624042}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8803453608361876121
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8357057937738788434}
+  m_Layer: 7
+  m_Name: AttackEffectPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8357057937738788434
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8803453608361876121}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2163139907170614456}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8834771541095690103
 GameObject:

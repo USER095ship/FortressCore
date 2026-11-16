@@ -108,7 +108,10 @@ MonoBehaviour:
   rotationSpeed: 720
   hitRadius: 0.3
   lifeTime: 5
-  hitEffectPrefab: {fileID: 0}
+  hitEffectPrefab: {fileID: 4924508274929071776, guid: dba0d8d8fc8489d47989886c9a37c635, type: 3}
+  hitEffectDestroyTime: 0.5
+  hitSE: {fileID: 8300000, guid: 943034250d41c124aa0f2f98c613cff4, type: 3}
+  seVolume: 1
 --- !u!65 &6479190923687990394
 BoxCollider:
   m_ObjectHideFlags: 0
