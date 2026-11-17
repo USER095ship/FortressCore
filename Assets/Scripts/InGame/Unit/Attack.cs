@@ -297,6 +297,10 @@ public class Attack : MonoBehaviour
         Destroy(effect, attackEffectDestroyTime);
     }
 
+    /// <summary>
+    /// SEを出すためのメソッド、BGMMangerの同名のメソッドを使用する
+    /// </summary>
+    /// <param name="clip">使用するSE</param>
     protected void PlaySE(AudioClip clip)
     {
         if (clip == null)

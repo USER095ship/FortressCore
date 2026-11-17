@@ -204,6 +204,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a74d51a41e856a0438c0f094f44a2e9e, type: 3}
   - {fileID: 21300000, guid: 20067d53361a9fb49aa4be51ec0e7902, type: 3}
   - {fileID: 21300000, guid: 025f9d976d023b640937946c95049950, type: 3}
+  hitSE: {fileID: 8300000, guid: b3530f9da61881d40aed3c458cf3623e, type: 3}
+  seVolume: 1
 --- !u!1 &3715038125836249488
 GameObject:
   m_ObjectHideFlags: 0

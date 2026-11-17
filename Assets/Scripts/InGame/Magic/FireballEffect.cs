@@ -44,13 +44,13 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
 
     public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
-        if(projectilePrefab == null)
+        if (projectilePrefab == null)
         {
             Debug.LogWarning("[FireballEffect] projectilePrefabが設定されていません");
             yield break;
         }
 
-        if(field == null)
+        if (field == null)
         {
             Debug.LogWarning("[FireballEffect] fieldが渡されていません");
             yield break;
@@ -61,7 +61,7 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
         FireballProjectile projectile = projectileObj.GetComponent<FireballProjectile>();               // projectileObj から FireballProjectile を取得し projectile に格納する
 
         // SE追加
-        PlaySE(hitSE);
+        PlaySE(hitSE, seVolume, SEType.Battle);
 
         if (projectile == null)
         {
@@ -78,13 +78,19 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
 
         // 弾が存在している間は処理を待つ
         float elapsed = 0f;
-        while(projectileObj != null && elapsed < maxWaitTime)
+        while (projectileObj != null && elapsed < maxWaitTime)
         {
             elapsed += Time.deltaTime;
             yield return null;
         }
     }
-    private void PlaySE(AudioClip clip)
+    /// <summary>
+    /// SEを出すためのメソッド、BGMMangerの同名のメソッドを使用する
+    /// </summary>
+    /// <param name="clip">使用するSE</param>
+    /// <param name="seVolume">音量の割合</param>
+    /// <param name="type">SEの種類(戦闘/システム)。何も書かず省略するとシステムSE</param>
+    private void PlaySE(AudioClip clip, float seVolume, SEType type)
     {
         if (clip == null)
             return;
@@ -92,6 +98,6 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
         if (BGMManager.Instance == null)
             return;
 
-        BGMManager.Instance.PlaySE(clip, seVolume);
+        BGMManager.Instance.PlaySE(clip, seVolume, type);
     }
 }

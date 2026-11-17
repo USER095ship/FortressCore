@@ -3,51 +3,82 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// éŠã³æ–¹ãƒ‘ãƒãƒ«æœ¬ä½“ã€‚ãƒ—ãƒ¬ãƒãƒ–ã®ãƒ«ãƒ¼ãƒˆã«ã‚¢ã‚¿ãƒƒãƒ
-/// ç”»åƒ(Sprite)ã‚’å‰ã¸/æ¬¡ã¸ã§ã‚ãã‚Šã€é–‰ã˜ã‚‹ãƒœã‚¿ãƒ³ã§ãƒ‘ãƒãƒ«ã‚’ç ´æ£„
+/// —V‚Ñ•ûƒpƒlƒ‹–{‘ÌBƒvƒŒƒnƒu‚Ìƒ‹[ƒg‚ÉƒAƒ^ƒbƒ`
+/// ‰æ‘œ(Sprite)‚ğ‘O‚Ö/Ÿ‚Ö‚Å‚ß‚­‚èA•Â‚¶‚éƒ{ƒ^ƒ“‚Åƒpƒlƒ‹‚ğ”jŠü
 /// </summary>
 public class HowToPlayPanel : MonoBehaviour
 {
     [Header("Display")]
-    [SerializeField] private Image pageImage;      // èª¬æ˜ç”»åƒã‚’è¡¨ç¤ºã™ã‚‹Image
-    [SerializeField] private TMP_Text pageText;    // ã€Œ1 / 5ã€è¡¨ç¤º
+    [SerializeField]
+    private Image pageImage;      // à–¾‰æ‘œ‚ğ•\¦‚·‚éImage
+    [SerializeField]
+    private TMP_Text pageText;    // u1 / 5v•\¦
 
     [Header("Button")]
-    [SerializeField] private Button prevButton;
-    [SerializeField] private Button nextButton;
-    [SerializeField] private Button closeButton;
+    [SerializeField]
+    private Button prevButton;
+    [SerializeField]
+    private Button nextButton;
+    [SerializeField]
+    private Button closeButton;
 
     [Header("Coach")]
-    [SerializeField] private Sprite[] pages;
+    [SerializeField]
+    private Sprite[] pages;
+
+    [Header("SE")]
+    [SerializeField]
+    private AudioClip hitSE;
+    [SerializeField, Range(0f, 1f)]
+    private float seVolume = 1f;
 
     private int index;
 
     private void Awake()
     {
-        if (prevButton != null) prevButton.onClick.AddListener(Prev);
-        if (nextButton != null) nextButton.onClick.AddListener(Next);
-        if (closeButton != null) closeButton.onClick.AddListener(Close);
+        if (prevButton != null)
+        {
+            prevButton.onClick.AddListener(Prev);
+        }
+        if (nextButton != null)
+        {
+            nextButton.onClick.AddListener(Next);
+        }
+        if (closeButton != null)
+        {
+            closeButton.onClick.AddListener(Close);
+        }
     }
 
     private void OnEnable()
     {
         index = 0;
 
-        // ãƒšãƒ¼ã‚¸ã‚’å®Ÿéš›ã«å‡ºã™
+        // ƒy[ƒW‚ğÀÛ‚Éo‚·
         Refresh();
     }
 
     private void Prev()
     {
-        if (index <= 0) return;
+        if (index <= 0)
+            return;
+
+        PlaySE(hitSE);
+
         index--;
+
         Refresh();
     }
 
     private void Next()
     {
-        if (pages == null || index >= pages.Length - 1) return;
+        if (pages == null || index >= pages.Length - 1)
+            return;
+
+        PlaySE(hitSE);
+
         index++;
+
         Refresh();
     }
 
@@ -57,17 +88,41 @@ public class HowToPlayPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// ãƒšãƒ¼ã‚¸ã®è¡¨ç¤ºã€ä½•ãƒšãƒ¼ã‚¸ç›®ã‹ã€ç¯„å›²ä»¥ä¸Šã®ãƒšãƒ¼ã‚¸ã«ã„ã‹ãªã„ã‚ˆã†ã«ã™ã‚‹å½¹å‰²ã®ãƒ¡ã‚½ãƒƒãƒ‰
+    /// ƒy[ƒW‚Ì•\¦A‰½ƒy[ƒW–Ú‚©A”ÍˆÍˆÈã‚Ìƒy[ƒW‚É‚¢‚©‚È‚¢‚æ‚¤‚É‚·‚é–ğŠ„‚Ìƒƒ\ƒbƒh
     /// </summary>
     private void Refresh()
     {
-        if (pages == null || pages.Length == 0) return;
+        if (pages == null || pages.Length == 0)
+            return;
 
         index = Mathf.Clamp(index, 0, pages.Length - 1);
         pageImage.sprite = pages[index];
 
-        if (pageText != null) pageText.text = $"{index + 1} / {pages.Length}";
-        if (prevButton != null) prevButton.interactable = index > 0;
-        if (nextButton != null) nextButton.interactable = index < pages.Length - 1;
+        if (pageText != null)
+        {
+            pageText.text = $"{index + 1} / {pages.Length}";
+        }
+        if (prevButton != null)
+        {
+            prevButton.interactable = index > 0;
+        }
+        if (nextButton != null)
+        {
+            nextButton.interactable = index < pages.Length - 1;
+        }
+    }
+    /// <summary>
+    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
+    /// </summary>
+    /// <param name="clip">g—p‚·‚éSE</param>
+    private void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (BGMManager.Instance == null)
+            return;
+
+        BGMManager.Instance.PlaySE(clip, seVolume);
     }
 }

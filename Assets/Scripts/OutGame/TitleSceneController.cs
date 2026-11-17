@@ -1,4 +1,34 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
 public class TitleSceneController : BaseSceneController
 {
- 
+    [Header("SE")]
+    [SerializeField]
+    private AudioClip hitSE; // 使用するSE
+    [SerializeField, Range(0f, 1f)]
+    private float seVolume = 1f;　// 音量の割合
+
+
+    public override void OnClickedNextScene()
+    {
+        PlaySE(hitSE);
+
+        SceneManager.LoadScene(sceneName);
+    }
+
+    /// <summary>
+    /// SEを出すためのメソッド、BGMMangerの同名のメソッドを使用する
+    /// </summary>
+    /// <param name="clip">使用するSE</param>
+    private void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+
+        if (BGMManager.Instance == null)
+            return;
+
+        BGMManager.Instance.PlaySE(clip, seVolume);
+    }
 }

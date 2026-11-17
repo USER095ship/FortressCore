@@ -10,7 +10,7 @@ public class BaseSceneController : MonoBehaviour
     {
 
     }
-    public void OnClickedNextScene()
+    public virtual void OnClickedNextScene()
     {
         SceneManager.LoadScene(sceneName);
     }

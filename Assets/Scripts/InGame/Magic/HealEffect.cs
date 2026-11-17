@@ -80,8 +80,9 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware
     }
 
     /// <summary>
-    /// SEを再生する（2D、同時に何個でも重ねて鳴らせる）
+    /// SEを出すためのメソッド、BGMMangerの同名のメソッドを使用する
     /// </summary>
+    /// <param name="clip">使用するSE</param>
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)

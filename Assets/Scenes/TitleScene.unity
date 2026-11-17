@@ -1334,6 +1334,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleSceneController
   sceneName: GameScene
+  hitSE: {fileID: 8300000, guid: 06afa2dc9b5c6b74682d8a563073f54b, type: 3}
+  seVolume: 1
 --- !u!4 &1196745234
 Transform:
   m_ObjectHideFlags: 0
@@ -1507,12 +1509,17 @@ MonoBehaviour:
   nightStartHour: 18
   dawnHour: 6
   transitionSeconds: 5
+  sunsetToNightHour: 19
+  sunsetToNightMinutes: 60
   transition: {fileID: 0}
   nightMessage: Night is Coming Soon
   dawnMessage: The Night Ends
   gameStartMessage: Game Start
   nightBannerFormat: '{0}Day NightTime'
   dayBannerFormat: '{0}Day DayTime'
+  finalDay: 3
+  finalDayBanner: FinalDay DayTime
+  finalNightBanner: FinalDay NightTime
   freezeGameDuringTransition: 1
   timeSpeed: 12.6
 --- !u!4 &1259738916
@@ -1677,6 +1684,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HowToPlayOpener
   panelPrefab: {fileID: 3048808581518530463, guid: 6c6c72404af4cf642af87ebd51966125, type: 3}
   parent: {fileID: 0}
+  hitSE: {fileID: 8300000, guid: 4121ef60e3e34dc48b3d3133e1dc32f2, type: 3}
+  seVolume: 1
 --- !u!1 &1297197797
 GameObject:
   m_ObjectHideFlags: 0

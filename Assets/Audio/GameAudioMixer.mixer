@@ -25,7 +25,7 @@ AudioMixerGroupController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SE
+  m_Name: BattleSE
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: b6998373857fbee47a0f09a2c4fbe409
   m_Children: []
@@ -34,6 +34,25 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 3682668730348890322}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!243 &-3692133857627643876
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SystemSE
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 5d756e4914e9fc64f8810fb057904808
+  m_Children: []
+  m_Volume: af6399817c3865441ab598252d03cf27
+  m_Pitch: a7fbf22d863226b47b7f4195a0423a03
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 3359039651014774821}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0
@@ -53,12 +72,21 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 4556cf993c69fd74bb6eaa9513d63c37
+    name: BGMVolume
+  - guid: 3de0681077f5a0a4dbb5c03d3ab87f02
+    name: BattleSEVolume
+  - guid: 6cace26aba88b144bbdc5624f3ce5788
+    name: MasterVolume
+  - guid: af6399817c3865441ab598252d03cf27
+    name: SystemSEVolume
   m_AudioMixerGroupViews:
   - guids:
     - 67319e5b6660b5a499767e1472ea4df9
     - ae4ea54cae977714f8b5f2e3ae467070
     - b6998373857fbee47a0f09a2c4fbe409
+    - 5d756e4914e9fc64f8810fb057904808
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -74,6 +102,7 @@ AudioMixerGroupController:
   m_Children:
   - {fileID: -5341867325102748837}
   - {fileID: -3945218991668172228}
+  - {fileID: -3692133857627643876}
   m_Volume: 6cace26aba88b144bbdc5624f3ce5788
   m_Pitch: b0037de0609498940ad6393a3e1cbb02
   m_Send: 00000000000000000000000000000000
@@ -109,6 +138,20 @@ AudioMixerSnapshotController:
   m_FloatValues:
     3de0681077f5a0a4dbb5c03d3ab87f02: -0.5421045
   m_TransitionOverrides: {}
+--- !u!244 &3359039651014774821
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 23bdc2881ed5c3745bef922e72c6b110
+  m_EffectName: Attenuation
+  m_MixLevel: 6d083734970c1c5428562dce8515305c
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &3682668730348890322
 AudioMixerEffectController:
   m_ObjectHideFlags: 3
