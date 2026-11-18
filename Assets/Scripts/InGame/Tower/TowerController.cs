@@ -20,6 +20,13 @@ public class TowerController : MonoBehaviour
     private float fireCooldown = 0f;
 
     /// <summary>
+    /// Prefab上の元の値
+    /// </summary>
+    public int BaseDamage => damage;
+    public float BaseRange => attackRange;
+    public float BaseFireRate => fireRate;
+
+    /// <summary>
     /// カードのレベルによってダメージを変えます
     /// </summary>
     public void SetDamageMultiplier(float multiplier)

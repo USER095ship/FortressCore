@@ -37,6 +37,13 @@ public class TrapZone : MonoBehaviour
     private readonly HashSet<Health> found = new HashSet<Health>();
     private float timer;
 
+    /// <summary>
+    /// Prefabè„ÇÃå≥ÇÃíl
+    /// </summary>
+    public float BaseStunDuration => stunDuration;
+    public float BaseTriggerRadius => triggerRadius;
+
+
     private void OnEnable() { activeTraps.Add(this); }
     private void OnDisable() { activeTraps.Remove(this); }
 
