@@ -6,7 +6,7 @@ using System.Collections;
 /// 魔法カードとは違いFieldの子として配置されます
 /// レベルが上がると、建造物の最大HPが増えます
 /// </summary>
-public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware
+public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
 {
     [Header("生成する建造物")]
     public GameObject towerPrefab;
@@ -30,6 +30,34 @@ public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware
     public void SetLevel(int newLevel)
     {
         level = Mathf.Max(1, newLevel);
+    }
+
+    /// <summary>
+    /// 説明文に出せる数値 {hp}:最大HP {attack}:攻撃力 {range}:射程 {rate}:攻撃速度
+    /// </summary>
+    public System.Collections.Generic.Dictionary<string, string> GetStats(int lv)
+    {
+        var stats = new System.Collections.Generic.Dictionary<string, string>();
+        if(towerPrefab == null)
+        {
+            return stats;
+        }
+
+        Health health = towerPrefab.GetComponentInChildren<Health>(true);
+        if(health != null)
+        {
+            stats["hp"] = Mathf.RoundToInt(health.maxHP * LevelUtil.Pick(hpMultiplierByLevel, lv)).ToString();
+        }
+
+        TowerController tower = towerPrefab.GetComponentInChildren<TowerController>(true);
+        if(tower != null)
+        {
+            stats["attack"] = Mathf.RoundToInt(tower.BaseDamage * LevelUtil.Pick(attackMultiplierByLevel, lv)).ToString();
+            stats["range"] = (tower.BaseRange * LevelUtil.Pick(rangeMultiplierByLevel, lv)).ToString("0.#");
+            stats["rate"] = (tower.BaseFireRate * LevelUtil.Pick(fireRateMultiplierByLevel, lv)).ToString("0.#");
+        }
+
+        return stats;
     }
 
     public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
