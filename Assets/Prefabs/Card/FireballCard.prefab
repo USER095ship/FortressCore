@@ -89,6 +89,7 @@ GameObject:
   - component: {fileID: -5618704004209562004}
   - component: {fileID: -5919706065155823667}
   - component: {fileID: 6161462433631059722}
+  - component: {fileID: 7205908958016436226}
   m_Layer: 5
   m_Name: FireballCard
   m_TagString: Magic
@@ -185,6 +186,7 @@ MonoBehaviour:
   zoomScale: 1.5
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
+  dragScale: 0.6
   magicEffectPrefab: {fileID: 6087081256983819970, guid: 2a1d053ae5e2cc64cb6d1ef2888d2c86, type: 3}
 --- !u!114 &6161462433631059722
 MonoBehaviour:
@@ -205,3 +207,20 @@ MonoBehaviour:
   - {r: 1, g: 1, b: 1, a: 0}
   - {r: 0.78, g: 0.82, b: 0.9, a: 1}
   - {r: 1, g: 0.82, b: 0.2, a: 1}
+--- !u!114 &7205908958016436226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832728148559567569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3014d599bc51b49b2325e3a17469ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardInfo
+  displayName: "\u30D5\u30A1\u30A4\u30E4\u30FC\u30DC\u30FC\u30EB"
+  description: "\u30D5\u30A1\u30A4\u30E4\u30FC\u30DC\u30FC\u30EB\u3092\u51FA\u3057\u3066\u7740\u5F3E\u3057\u305F\u5468\u56F2\u306B\u30C0\u30E1\u30FC\u30B8\u3092\u4E0E\u3048\u307E\u3059\n\u653B\u6483\u529B
+    {damage} \u30C0\u30E1\u30FC\u30B8\n\u7BC4\u56F2 {radius} \u500D"
+  descriptionByLevel: []
+  effectPrefab: {fileID: 0}

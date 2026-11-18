@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -5618704004209562004}
   - component: {fileID: -5919706065155823667}
   - component: {fileID: 2833344841560244977}
+  - component: {fileID: -4836565760983487691}
   m_Layer: 5
   m_Name: TrapCard
   m_TagString: Magic
@@ -110,6 +111,7 @@ MonoBehaviour:
   zoomScale: 1.5
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
+  dragScale: 0.6
   magicEffectPrefab: {fileID: 7258964273060119346, guid: 24cb91400e0173b4097238c43f6710a8, type: 3}
 --- !u!114 &2833344841560244977
 MonoBehaviour:
@@ -130,6 +132,23 @@ MonoBehaviour:
   - {r: 1, g: 1, b: 1, a: 0}
   - {r: 0.78, g: 0.82, b: 0.9, a: 1}
   - {r: 1, g: 0.82, b: 0.2, a: 1}
+--- !u!114 &-4836565760983487691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832728148559567569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3014d599bc51b49b2325e3a17469ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardInfo
+  displayName: "\u30C8\u30E9\u30C3\u30D7\u8A2D\u7F6E"
+  description: "\u8E0F\u3093\u3060\u6575\u3092\u30B9\u30BF\u30F3\u3055\u305B\u308B\u7F60\u3092\u4ED5\u639B\u3051\u307E\u3059\n\u30B9\u30BF\u30F3\u6642\u9593
+    {stun} (\u79D2)\n\u611F\u77E5\u7BC4\u56F2 {radius}"
+  descriptionByLevel: []
+  effectPrefab: {fileID: 0}
 --- !u!1 &8946494889711084552
 GameObject:
   m_ObjectHideFlags: 0

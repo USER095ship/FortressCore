@@ -89,6 +89,7 @@ GameObject:
   - component: {fileID: -5618704004209562004}
   - component: {fileID: -5919706065155823667}
   - component: {fileID: 1316663238950370927}
+  - component: {fileID: -7494894260674870519}
   m_Layer: 5
   m_Name: MageCard
   m_TagString: Magic
@@ -185,6 +186,7 @@ MonoBehaviour:
   zoomScale: 1.5
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
+  dragScale: 0.6
   magicEffectPrefab: {fileID: 7733088767915612264, guid: 99feb5971c8c8a44188e6caac501e4c9, type: 3}
 --- !u!114 &1316663238950370927
 MonoBehaviour:
@@ -205,3 +207,20 @@ MonoBehaviour:
   - {r: 1, g: 1, b: 1, a: 0}
   - {r: 0.78, g: 0.82, b: 0.9, a: 1}
   - {r: 1, g: 0.82, b: 0.2, a: 1}
+--- !u!114 &-7494894260674870519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832728148559567569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3014d599bc51b49b2325e3a17469ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardInfo
+  displayName: "\u9B54\u6CD5\u4F7F\u3044\u53EC\u559A"
+  description: "\u9060\u8DDD\u96E2\u653B\u6483\u3092\u4ED5\u639B\u3051\u308B\u9B54\u6CD5\u4F7F\u3044\u3092\u53EC\u559A\u3057\u307E\u3059\n\u4F53\u529B
+    {hp} HP\n\u653B\u6483\u529B {attack} \u30C0\u30E1\u30FC\u30B8"
+  descriptionByLevel: []
+  effectPrefab: {fileID: 0}
