@@ -1,10 +1,10 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// ƒVƒ‡ƒbƒv“à‚Ì1¤•i‚Ìu¡‚ÌİŒÉv‚ğ•Û‚µ‚Ü‚·
+/// ã‚·ãƒ§ãƒƒãƒ—å†…ã®1å•†å“ã®ã€Œä»Šã®åœ¨åº«ã€ã‚’ä¿æŒã—ã¾ã™
 /// </summary>
 public class ShopEntry
 {
@@ -13,23 +13,23 @@ public class ShopEntry
 }
 
 /// <summary>
-/// ƒVƒ‡ƒbƒv‚ÌŠÇ—‚ğ‚·‚éˆ—‚Å‚·
+/// ã‚·ãƒ§ãƒƒãƒ—ã®ç®¡ç†ã‚’ã™ã‚‹å‡¦ç†ã§ã™
 /// </summary>
 public class ShopManager : MonoBehaviour
 {
-    [Header("QÆ")]
+    [Header("å‚ç…§")]
     [SerializeField] private Wallet moneyText;
     [SerializeField] private ShopItemUI itemUIPrefab;
-    [SerializeField] private Transform container;           // ¤•iUI‚Ìe
-    // [SerializeField] private Transform purchasedParent;     // w“ü‚µ‚½Œ©–{•i‚ğ’u‚­e
-    // [SerializeField] private HandLayout handLayout;         // w“ü‚µ‚½ƒJ[ƒh‚ğ•À‚Ñ•Ï‚¦‚é—p
-    [SerializeField] private DeckManager deckManager;       // w“ü‚µ‚½ƒJ[ƒh‚ğƒfƒbƒL‚É“ü‚ê‚é‚½‚ß
+    [SerializeField] private Transform container;           // å•†å“UIã®è¦ª
+    // [SerializeField] private Transform purchasedParent;     // è³¼å…¥ã—ãŸè¦‹æœ¬å“ã‚’ç½®ãè¦ª
+    // [SerializeField] private HandLayout handLayout;         // è³¼å…¥ã—ãŸã‚«ãƒ¼ãƒ‰ã‚’ä¸¦ã³å¤‰ãˆã‚‹ç”¨
+    [SerializeField] private DeckManager deckManager;       // è³¼å…¥ã—ãŸã‚«ãƒ¼ãƒ‰ã‚’ãƒ‡ãƒƒã‚­ã«å…¥ã‚Œã‚‹ãŸã‚
 
-    [Header("¤•iƒŠƒXƒg")]
+    [Header("å•†å“ãƒªã‚¹ãƒˆ")]
     [SerializeField] private List<ShopItemData> items = new List<ShopItemData>();
-    [SerializeField] private int displayCount = 5;          // ˆê“x‚É•À‚×‚é”
+    [SerializeField] private int displayCount = 5;          // ä¸€åº¦ã«ä¸¦ã¹ã‚‹æ•°
 
-    [Header("•\¦")]
+    [Header("è¡¨ç¤º")]
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private bool pauseGameWhileOpen = false;
 
@@ -39,7 +39,7 @@ public class ShopManager : MonoBehaviour
 
     private readonly List<ShopItemUI> itemUIs = new List<ShopItemUI>();
 
-    /// <summary>w“ü‚ª¬Œ÷‚µ‚½‚Æ‚«‚ÉŒÄ‚Î‚ê‚é(ƒCƒ“ƒxƒ“ƒgƒŠ˜AŒg—p)</summary>
+    /// <summary>è³¼å…¥ãŒæˆåŠŸã—ãŸã¨ãã«å‘¼ã°ã‚Œã‚‹(ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒªé€£æºç”¨)</summary>
     public event Action<ShopItemData> OnItemPurchased;
 
     private void Start()
@@ -91,7 +91,7 @@ public class ShopManager : MonoBehaviour
     }
 
     /// <summary>
-    /// •i‘µ‚¦‚ğÄ’Š‘I‚µ‚Ä•À‚×’¼‚µ‚Ü‚·BİŒÉ‚à‰Šú’l‚É–ß‚µ‚Ü‚·B
+    /// å“æƒãˆã‚’å†æŠ½é¸ã—ã¦ä¸¦ã¹ç›´ã—ã¾ã™ã€‚åœ¨åº«ã‚‚åˆæœŸå€¤ã«æˆ»ã—ã¾ã™ã€‚
     /// </summary>
     private void RefreshShop()
     {
@@ -103,7 +103,7 @@ public class ShopManager : MonoBehaviour
         }
         itemUIs.Clear();
 
-        // ƒŠƒXƒg‚ğƒRƒs[‚µ‚ÄƒVƒƒƒbƒtƒ‹
+        // ãƒªã‚¹ãƒˆã‚’ã‚³ãƒ”ãƒ¼ã—ã¦ã‚·ãƒ£ãƒƒãƒ•ãƒ«
         List<ShopItemData> pool = new List<ShopItemData>(items);
         for(int i = pool.Count -1; i > 0; i--)
         {
@@ -113,7 +113,7 @@ public class ShopManager : MonoBehaviour
             pool[j] = temp;
         }
 
-        // æ“ª‚©‚ç displayCount ŒÂ‚¾‚¯•À‚×‚é
+        // å…ˆé ­ã‹ã‚‰ displayCount å€‹ã ã‘ä¸¦ã¹ã‚‹
         int count = Math.Min(displayCount, pool.Count);
         for (int i = 0; i < count; i++)
         {
@@ -128,19 +128,19 @@ public class ShopManager : MonoBehaviour
     }
 
     /// <summary>
-    /// w“üˆ—B¬Œ÷‚·‚ê‚Î true ‚Å•Ô‚µ‚Ü‚·B
+    /// è³¼å…¥å‡¦ç†ã€‚æˆåŠŸã™ã‚Œã° true ã§è¿”ã—ã¾ã™ã€‚
     /// </summary>
     public bool Buy(ShopEntry entry)
     {
         if(entry.stock <= 0)
         {
-            Debug.Log(entry.data.itemName + " ‚Í”„‚èØ‚ê‚Å‚·");
+            Debug.Log(entry.data.itemName + " ã¯å£²ã‚Šåˆ‡ã‚Œã§ã™");
             return false;
         }
 
         if(!moneyText.TrySpend(entry.data.price))
         {
-            Debug.Log("‚¨‹à‚ª‘«‚è‚Ü‚¹‚ñ");
+            Debug.Log("ãŠé‡‘ãŒè¶³ã‚Šã¾ã›ã‚“");
             return false;
         }
 
@@ -148,7 +148,7 @@ public class ShopManager : MonoBehaviour
         SpawnPurchasedItem(entry.data);
         // handLayout.ArrangeCards();
 
-        Debug.Log(entry.data.itemName + " ‚ğw“ü‚µ‚Ü‚µ‚½");
+        Debug.Log(entry.data.itemName + " ã‚’è³¼å…¥ã—ã¾ã—ãŸ");
         if(OnItemPurchased != null)
         {
             OnItemPurchased.Invoke(entry.data);
@@ -157,19 +157,19 @@ public class ShopManager : MonoBehaviour
     }
 
     /// <summary>
-    /// w“ü‚µ‚½Œ©–{•i‚ğ purchasedParent ‚Ìq‚Æ‚µ‚Ä¶¬‚·‚éB
+    /// è³¼å…¥ã—ãŸè¦‹æœ¬å“ã‚’ purchasedParent ã®å­ã¨ã—ã¦ç”Ÿæˆã™ã‚‹ã€‚
     /// </summary>
     private void SpawnPurchasedItem(ShopItemData data)
     {
         if(data.itemPrefab == null)
         {
-            Debug.LogWarning(data.itemName + " ‚É ItemPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning(data.itemName + " ã« ItemPrefabãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
             return;
         }
         
         if(deckManager == null)
         {
-            Debug.LogWarning("deckManager ‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning("deckManager ãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
             return;
         }
 
@@ -178,7 +178,7 @@ public class ShopManager : MonoBehaviour
     }
 
     /// <summary>
-    /// •i‘µ‚¦‚ÆİŒÉ‚ğƒŠƒZƒbƒg‚Å‚«‚Ü‚·BƒŠƒZƒbƒg‚µ‚½‚¢ƒ^ƒCƒ~ƒ“ƒO‚Å‚±‚ê‚ğŒÄ‚ñ‚Å‚­‚¾‚³‚¢B
+    /// å“æƒãˆã¨åœ¨åº«ã‚’ãƒªã‚»ãƒƒãƒˆã§ãã¾ã™ã€‚ãƒªã‚»ãƒƒãƒˆã—ãŸã„ã‚¿ã‚¤ãƒŸãƒ³ã‚°ã§ã“ã‚Œã‚’å‘¼ã‚“ã§ãã ã•ã„ã€‚
     /// </summary>
     public void ResetShop()
     {

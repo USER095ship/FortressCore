@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
 using System.Collections;
@@ -14,14 +14,14 @@ public class GameManager : MonoBehaviour
         Clear
     }
 
-    [Header("QÆ")]
+    [Header("å‚ç…§")]
     [SerializeField] private TimeManager timeManager;
     [SerializeField] private ShopManager shopManager;
     [SerializeField] private DeckManager deckManager;
     [SerializeField] private CardRemovalShop removeShopManager;
     [SerializeField] private DeckViewUI deckUI;
 
-    [Header("•\¦İ’è")]
+    [Header("è¡¨ç¤ºè¨­å®š")]
     [SerializeField] private GameObject startNightButton;
     [SerializeField] private GameObject playerHand;
     [SerializeField] private GameObject dropPlace;
@@ -30,12 +30,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject nightTimeline;
     [SerializeField] private GameObject hpBarAllyMainTower;
     [SerializeField] private GameObject hpBarEnemyMainTower;
+    [SerializeField] private GameObject optionButton;
 
 
-    [Header("ó‘Ô")]
+
+    [Header("çŠ¶æ…‹")]
     [SerializeField] private GameState currentState = GameState.Playing;
 
-    [Header("ƒJƒƒ‰")]
+    [Header("ã‚«ãƒ¡ãƒ©")]
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Vector3 dayCameraPosition = new Vector3(5f, 15f, 205f);
     [SerializeField] private Vector3 dayCameraRotation = new Vector3(30f, -85f, 0f);
@@ -51,7 +53,7 @@ public class GameManager : MonoBehaviour
 
     private Coroutine cameraMoveCoroutine;
 
-    [Header("ƒ‰ƒEƒ“ƒhŠJnİ’è")]
+    [Header("ãƒ©ã‚¦ãƒ³ãƒ‰é–‹å§‹è¨­å®š")]
     [SerializeField] private int startDrawCount = 5;
 
     public GameState CurrentState => currentState;
@@ -75,14 +77,14 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        // ƒfƒoƒbƒO—pH
+        // ãƒ‡ãƒãƒƒã‚°ç”¨ï¼Ÿ
         shopManager.ResetShop();
         playerHand.SetActive(false);
         startNightButton.SetActive(true);
         dropPlace.SetActive(false);
         enemyGenerator.SetActive(false);
 
-        // •K—v•ª
+        // å¿…è¦åˆ†
         currentState = GameState.Playing;
 
         SnapCamera(dayCameraPosition, dayCameraRotation);
@@ -108,7 +110,7 @@ public class GameManager : MonoBehaviour
         timeManager.OnFinalNightEnded -= HandleFinalNightEnded;
     }
 
-    // ===== ’‹–é‚Ìˆ— =====
+    // ===== æ˜¼å¤œã®å‡¦ç† =====
 
     private void HandleDayStarted(int day)
     {
@@ -142,7 +144,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ’‹‚ªn‚Ü‚Á‚½‚Ìˆ—‚Å‚·B
+    /// æ˜¼ãŒå§‹ã¾ã£ãŸæ™‚ã®å‡¦ç†ã§ã™ã€‚
     /// </summary>
     private void EnterDay(int day)
     {
@@ -155,7 +157,7 @@ public class GameManager : MonoBehaviour
         playerHand.SetActive(false);
         deckManager.ResetDeck();
 
-        // BGM•ÏX‚ğ’Ç‰Á‚µ‚Ü‚µ‚½
+        // BGMå¤‰æ›´ã‚’è¿½åŠ ã—ã¾ã—ãŸ
         BGMManager.Instance.ChangeBGM(DayTime);
 
         if (nightCameraController != null) nightCameraController.End();
@@ -164,7 +166,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// –é‚ªn‚Ü‚Á‚½‚Ìˆ—‚Å‚·B
+    /// å¤œãŒå§‹ã¾ã£ãŸæ™‚ã®å‡¦ç†ã§ã™ã€‚
     /// </summary>
     private void EnterNight(int day)
     {
@@ -181,7 +183,7 @@ public class GameManager : MonoBehaviour
 
         enemyGenerator.SetActive(true);
 
-        // BGM•ÏX‚ğ’Ç‰Á‚µ‚Ü‚µ‚½
+        // BGMå¤‰æ›´ã‚’è¿½åŠ ã—ã¾ã—ãŸ
         BGMManager.Instance.ChangeBGM(NightTime);
 
         MoveCamera(nightCameraPosition, nightCameraRotation);
@@ -189,7 +191,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// –é‚ªI‚í‚Á‚½‚Ìˆ—‚Å‚·B
+    /// å¤œãŒçµ‚ã‚ã£ãŸæ™‚ã®å‡¦ç†ã§ã™ã€‚
     /// </summary>
     private void ExitNight(int day, TimeManager.NightEndReason reason)
     {
@@ -200,10 +202,10 @@ public class GameManager : MonoBehaviour
         AllyDestroy();
     }
 
-    // ===== ŠO•”‚©‚çŒÄ‚ÔAPI =====
+    // ===== å¤–éƒ¨ã‹ã‚‰å‘¼ã¶API =====
 
     /// <summary>
-    /// ’‹‚©‚ç–é‚É‘JˆÚ‚·‚éˆ—‚Å‚·
+    /// æ˜¼ã‹ã‚‰å¤œã«é·ç§»ã™ã‚‹å‡¦ç†ã§ã™
     /// </summary>
     public void RequestStartNight()
     {
@@ -212,7 +214,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// –é‚ğI‚í‚ç‚¹‚é‘¤‚Ìƒ^ƒ[‚ª‰ó‚ê‚½‚Æ‚«
+    /// å¤œã‚’çµ‚ã‚ã‚‰ã›ã‚‹å´ã®ã‚¿ãƒ¯ãƒ¼ãŒå£Šã‚ŒãŸã¨ã
     /// </summary>
     public void NotifyNightTowerDestroyed()
     {
@@ -220,10 +222,10 @@ public class GameManager : MonoBehaviour
         // timeManager.NotifyTowerDestroyed();
     }
 
-    // ===== ƒQ[ƒ€‚ÌŸ”sˆ— =====
+    // ===== ã‚²ãƒ¼ãƒ ã®å‹æ•—å‡¦ç† =====
 
     /// <summary>
-    /// ƒRƒAƒ^ƒ[”j‰ó‚ÉŒÄ‚ÔBó‘Ô‚¾‚¯Šm’è‚µA‰‰o‚ÆƒŠƒUƒ‹ƒg‚Í GameEndDirector ‚É”C‚¹‚é
+    /// ã‚³ã‚¢ã‚¿ãƒ¯ãƒ¼ç ´å£Šæ™‚ã«å‘¼ã¶ã€‚çŠ¶æ…‹ã ã‘ç¢ºå®šã—ã€æ¼”å‡ºã¨ãƒªã‚¶ãƒ«ãƒˆã¯ GameEndDirector ã«ä»»ã›ã‚‹
     /// </summary>
     public void EndGame(bool playerLost)
     {
@@ -231,11 +233,12 @@ public class GameManager : MonoBehaviour
 
         currentState = playerLost ? GameState.GameOver : GameState.Clear;
 
-        // ===== I—¹‚ÉÁ‚µ‚½‚¢ƒIƒuƒWƒFƒNƒgEUI =====
+        // ===== çµ‚äº†æ™‚ã«æ¶ˆã—ãŸã„ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãƒ»UI =====
         playerHand.SetActive(false);
         nightTimeline.SetActive(false);
         hpBarAllyMainTower.SetActive(false);
         hpBarEnemyMainTower.SetActive(false);
+        optionButton.SetActive(false);
         // ==============================================
 
         GamePause.SetEnded(true);
@@ -244,10 +247,10 @@ public class GameManager : MonoBehaviour
         else OnGameClear?.Invoke();
     }
 
-    //  ===== “à•”ˆ— =====
+    //  ===== å†…éƒ¨å‡¦ç† =====
 
     /// <summary>
-    /// ƒJƒƒ‰‚ğw’è‚ÌˆÊ’uEŠp“x‚Ö‚È‚ß‚ç‚©‚ÉˆÚ“®‚·‚é
+    /// ã‚«ãƒ¡ãƒ©ã‚’æŒ‡å®šã®ä½ç½®ãƒ»è§’åº¦ã¸ãªã‚ã‚‰ã‹ã«ç§»å‹•ã™ã‚‹
     /// </summary>
     private void MoveCamera(Vector3 position, Vector3 eulerRotation)
     {
@@ -269,7 +272,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒJƒƒ‰‚ğw’è‚ÌˆÊ’uEŠp“x‚Ö‘¦À‚É’u‚­B
+    /// ã‚«ãƒ¡ãƒ©ã‚’æŒ‡å®šã®ä½ç½®ãƒ»è§’åº¦ã¸å³åº§ã«ç½®ãã€‚
     /// </summary>
     private void SnapCamera(Vector3 position, Vector3 eulerRotation)
     {
@@ -307,7 +310,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// “G‚ğ‘S‚ÄÁ‚·ˆ—‚Å‚·B
+    /// æ•µã‚’å…¨ã¦æ¶ˆã™å‡¦ç†ã§ã™ã€‚
     /// </summary>
     private void EnemyDestroy()
     {
@@ -323,7 +326,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// –¡•û‚ğ‘S‚ÄÁ‚·ˆ—‚Å‚·B
+    /// å‘³æ–¹ã‚’å…¨ã¦æ¶ˆã™å‡¦ç†ã§ã™ã€‚
     /// </summary>
     private void AllyDestroy()
     {

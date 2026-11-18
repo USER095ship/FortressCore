@@ -33,7 +33,7 @@ public class GameSceneController : MonoBehaviour
     /// <summary>
     /// オプションシーンを非同期ロードするための処理です
     /// </summary>
-    private void AdditiveOptionScene()
+    public void AdditiveOptionScene()
     {
         isLoadingOption = true;
         isBusy = true;
@@ -57,4 +57,5 @@ public class GameSceneController : MonoBehaviour
         if (asyncLoad == null) { isBusy = false; return; }
         asyncLoad.completed += _ => isBusy = false;
     }
+
 }

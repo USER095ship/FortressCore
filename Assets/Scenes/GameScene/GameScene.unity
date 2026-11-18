@@ -386,7 +386,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 211977460}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1807028540}
+        m_TargetAssemblyTypeName: GameSceneController, Assembly-CSharp
+        m_MethodName: AdditiveOptionScene
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &289920184 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8417809145165431128, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
@@ -435,6 +447,7 @@ MonoBehaviour:
   nightTimeline: {fileID: 326170742}
   hpBarAllyMainTower: {fileID: 120108663867556944}
   hpBarEnemyMainTower: {fileID: 1988751591}
+  optionButton: {fileID: 211977458}
   currentState: 0
   cameraTransform: {fileID: 330585546}
   dayCameraPosition: {x: 5, y: 15, z: 205}
@@ -496,6 +509,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1464170166569271870, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Name
+      value: OptionButton
+      objectReference: {fileID: 0}
     - target: {fileID: 2575123363808606550, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

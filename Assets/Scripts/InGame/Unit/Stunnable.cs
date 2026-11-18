@@ -1,20 +1,20 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>
-/// ƒLƒƒƒ‰‚ğˆê’èŠÔ~‚ß‚éBNavMeshAgent ‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚Í©“®‚Å~‚ß‚éB
-/// “Æ©‚ÌˆÚ“®EUŒ‚ƒXƒNƒŠƒvƒg‚ª‚ ‚éê‡‚ÍAInspector ‚Ì disableWhileStunned ‚É“ü‚ê‚éB
-/// ƒXƒ^ƒ“—pƒGƒtƒFƒNƒg‚ğ“n‚·‚ÆAƒXƒ^ƒ“’†‚¾‚¯“G‚Ìq‚Æ‚µ‚Ä•\¦‚·‚é(“n‚³‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢)B
+/// ã‚­ãƒ£ãƒ©ã‚’ä¸€å®šæ™‚é–“æ­¢ã‚ã‚‹ã€‚NavMeshAgent ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã¯è‡ªå‹•ã§æ­¢ã‚ã‚‹ã€‚
+/// ç‹¬è‡ªã®ç§»å‹•ãƒ»æ”»æ’ƒã‚¹ã‚¯ãƒªãƒ—ãƒˆãŒã‚ã‚‹å ´åˆã¯ã€Inspector ã® disableWhileStunned ã«å…¥ã‚Œã‚‹ã€‚
+/// ã‚¹ã‚¿ãƒ³ç”¨ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æ¸¡ã™ã¨ã€ã‚¹ã‚¿ãƒ³ä¸­ã ã‘æ•µã®å­ã¨ã—ã¦è¡¨ç¤ºã™ã‚‹(æ¸¡ã•ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„)ã€‚
 /// </summary>
 public class Stunnable : MonoBehaviour
 {
-    [Header("ƒXƒ^ƒ“’†‚É~‚ß‚éƒXƒNƒŠƒvƒg")]
-    [Tooltip("ON‚È‚çA‚±‚Ì“G‚É•t‚¢‚Ä‚¢‚é‘¼‚ÌƒXƒNƒŠƒvƒg‚ğ‘S‚Ä–³Œø‚É‚·‚é(HealthŒn‚Æ‚±‚ÌƒXƒNƒŠƒvƒg‚Íœ‚­)")]
+    [Header("ã‚¹ã‚¿ãƒ³ä¸­ã«æ­¢ã‚ã‚‹ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
+    [Tooltip("ONãªã‚‰ã€ã“ã®æ•µã«ä»˜ã„ã¦ã„ã‚‹ä»–ã®ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’å…¨ã¦ç„¡åŠ¹ã«ã™ã‚‹(Healthç³»ã¨ã“ã®ã‚¹ã‚¯ãƒªãƒ—ãƒˆã¯é™¤ã)")]
     [SerializeField] private bool disableAllOtherScripts = true;
-    [Tooltip("ON‚Ì‚Æ‚«A~‚ß‚½‚­‚È‚¢ƒXƒNƒŠƒvƒg")]
+    [Tooltip("ONã®ã¨ãã€æ­¢ã‚ãŸããªã„ã‚¹ã‚¯ãƒªãƒ—ãƒˆ")]
     [SerializeField] private MonoBehaviour[] keepEnabled;
-    [Tooltip("OFF‚Ì‚Æ‚«A~‚ß‚½‚¢ƒXƒNƒŠƒvƒg‚ğè“®‚Åw’è‚·‚é")]
+    [Tooltip("OFFã®ã¨ãã€æ­¢ã‚ãŸã„ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’æ‰‹å‹•ã§æŒ‡å®šã™ã‚‹")]
     [SerializeField] private MonoBehaviour[] disableWhileStunned;
 
 
@@ -38,11 +38,11 @@ public class Stunnable : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒXƒ^ƒ“‚³‚¹‚éB‚·‚Å‚ÉƒXƒ^ƒ“’†‚È‚çAc‚èŠÔ‚Ì’·‚¢‚Ù‚¤‚ğÌ—p‚·‚é
+    /// ã‚¹ã‚¿ãƒ³ã•ã›ã‚‹ã€‚ã™ã§ã«ã‚¹ã‚¿ãƒ³ä¸­ãªã‚‰ã€æ®‹ã‚Šæ™‚é–“ã®é•·ã„ã»ã†ã‚’æ¡ç”¨ã™ã‚‹
     /// </summary>
-    /// <param name="duration">ƒXƒ^ƒ“ŠÔ(•b)</param>
-    /// <param name="effectPrefab">ƒXƒ^ƒ“’†‚Éo‚·ƒGƒtƒFƒNƒg(null ‚È‚ç‰½‚ào‚³‚È‚¢)</param>
-    /// <param name="effectOffset">“G‚ÌˆÊ’u‚©‚ç‚Ì‚¸‚ç‚µ—Ê(“ªã‚Éo‚·‚È‚Ç)</param>
+    /// <param name="duration">ã‚¹ã‚¿ãƒ³æ™‚é–“(ç§’)</param>
+    /// <param name="effectPrefab">ã‚¹ã‚¿ãƒ³ä¸­ã«å‡ºã™ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ(null ãªã‚‰ä½•ã‚‚å‡ºã•ãªã„)</param>
+    /// <param name="effectOffset">æ•µã®ä½ç½®ã‹ã‚‰ã®ãšã‚‰ã—é‡(é ­ä¸Šã«å‡ºã™ãªã©)</param>
     public void Stun(float duration, GameObject effectPrefab = null, Vector3 effectOffset = default)
     {
         if (duration <= 0f) return;
@@ -51,25 +51,28 @@ public class Stunnable : MonoBehaviour
 
         if (!isStunned) BeginStun();
 
-        // Šù‚ÉƒGƒtƒFƒNƒg‚ªo‚Ä‚¢‚éê‡‚ÍAd‚Ë‚Äo‚³‚È‚¢
+        // æ—¢ã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãŒå‡ºã¦ã„ã‚‹å ´åˆã¯ã€é‡ã­ã¦å‡ºã•ãªã„
         if (effectPrefab != null && currentEffect == null)
         {
             SpawnEffect(effectPrefab, effectOffset);
         }
+
+        // SEè¿½åŠ 
+
     }
 
     private void Update()
     {
         if (!isStunned) return;
 
-        // Time.deltaTime ‚È‚Ì‚ÅA~‚Ü‚Á‚Ä‚¢‚éŠÔ‚ÍŠÔ‚ªi‚Ü‚È‚¢
+        // Time.deltaTime ãªã®ã§ã€æ­¢ã¾ã£ã¦ã„ã‚‹é–“ã¯æ™‚é–“ãŒé€²ã¾ãªã„
         remaining -= Time.deltaTime;
         if (remaining <= 0f) EndStun();
     }
 
     private void OnDestroy()
     {
-        // ƒXƒ^ƒ“’†‚É”jŠü‚³‚ê‚½‚çƒGƒtƒFƒNƒg‚à”jŠü
+        // ã‚¹ã‚¿ãƒ³ä¸­ã«ç ´æ£„ã•ã‚ŒãŸã‚‰ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚‚ç ´æ£„
         RemoveEffect();
     }
 
@@ -109,7 +112,7 @@ public class Stunnable : MonoBehaviour
         RemoveEffect();
     }
 
-    //  ===== ƒXƒNƒŠƒvƒg‚Ì’â~/ÄŠJ =====
+    //  ===== ã‚¹ã‚¯ãƒªãƒ—ãƒˆã®åœæ­¢/å†é–‹ =====
 
     private void DisableScripts()
     {
@@ -129,7 +132,7 @@ public class Stunnable : MonoBehaviour
             }
         }
 
-        // è“®‚Åw’è‚³‚ê‚½‚à‚Ì
+        // æ‰‹å‹•ã§æŒ‡å®šã•ã‚ŒãŸã‚‚ã®
         if (disableWhileStunned != null)
         {
             foreach (MonoBehaviour script in disableWhileStunned)
@@ -151,7 +154,7 @@ public class Stunnable : MonoBehaviour
         disabledByStun.Clear();
     }
 
-    // ===== ƒGƒtƒFƒNƒg =====
+    // ===== ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ =====
 
     private void SpawnEffect(GameObject prefab, Vector3 offset)
     {

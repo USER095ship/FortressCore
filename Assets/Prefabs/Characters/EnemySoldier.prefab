@@ -351,7 +351,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoldierHealth
   maxHP: 200
   hpBar: {fileID: 8677213725970616784}
-  deathEffectPrefab: {fileID: 8915500580573861359, guid: 7508c1afa8f34e34283d291e1f4c6b3a, type: 3}
+  deathEffectPrefab: {fileID: 4277527045646498409, guid: 430fa8691b434b449a89eaa43278d538, type: 3}
   effectLifeTime: 2
   currentHP: 0
   bounty: 50
