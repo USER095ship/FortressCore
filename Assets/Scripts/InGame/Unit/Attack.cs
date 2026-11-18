@@ -47,6 +47,8 @@ public class Attack : MonoBehaviour
     [SerializeField]
     protected int damage = 20;
 
+    public int BaseDamage => damage;
+
     // UŒ‚ŠÔŠu
     [SerializeField]
     private float attackInterval = 1f;
