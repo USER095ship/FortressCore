@@ -1,33 +1,35 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [RequireComponent(typeof(UnitController))]
 public class Attack : MonoBehaviour
 {
-    // UŒ‚‘ÎÛ
+
+
+    // æ”»æ’ƒå¯¾è±¡
     [Header("Attack_Target_Layer")]
     [SerializeField]
     private LayerMask attackTargetLayer;
 
-    // ƒ^[ƒQƒbƒg‚Æó‘Ô‚ğ‚Âi—ß“ƒ
+    // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨çŠ¶æ…‹ã‚’æŒã¤å¸ä»¤å¡”
     private UnitController controller;
 
-    // Œ»İ‚Ìƒ^[ƒQƒbƒg(UnitController‚©‚ç“Ç‚İæ‚é)
+    // ç¾åœ¨ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(UnitControllerã‹ã‚‰èª­ã¿å–ã‚‹)
     protected Transform target => controller.Target;
 
-    // Œ»İÄ¶’†‚ÌUŒ‚‚Ì‘ÎÛ
+    // ç¾åœ¨å†ç”Ÿä¸­ã®æ”»æ’ƒã®å¯¾è±¡
     protected Transform attackTarget;
 
 
-    // UŒ‚”ÍˆÍ
+    // æ”»æ’ƒç¯„å›²
     [Header("Attack_Range")]
-    // Box‚ÌƒTƒCƒY‚ğ’è‹`‚·‚é‚½‚ß‚Ì’†S‚©‚çŠe–Ê‚Ü‚Å‚Ì‹——£i”¼Œaj
-    // ’·•ûŒ`‚Ì”¼•ª‚Ì‘å‚«‚³
-    // —áF
+    // Boxã®ã‚µã‚¤ã‚ºã‚’å®šç¾©ã™ã‚‹ãŸã‚ã®ä¸­å¿ƒã‹ã‚‰å„é¢ã¾ã§ã®è·é›¢ï¼ˆåŠå¾„ï¼‰
+    // é•·æ–¹å½¢ã®åŠåˆ†ã®å¤§ãã•
+    // ä¾‹ï¼š
     // X = 1
     // Y = 1
     // Z = 2
 
-    // ÀÛ‚Ì‘å‚«‚³‚Í
+    // å®Ÿéš›ã®å¤§ãã•ã¯
     // X = 2
     // Y = 2
     // Z = 4
@@ -35,7 +37,7 @@ public class Attack : MonoBehaviour
     private Vector3 boxHalfExtents = new Vector3(1f, 1f, 2f);
 
 
-    // Box‚Ì’†S‚ğ‘O•û‚É‚¸‚ç‚·‹——£,³–Ê•ûŒü‚Ö‚Ç‚ê‚­‚ç‚¢—£‚·‚©
+    // Boxã®ä¸­å¿ƒã‚’å‰æ–¹ã«ãšã‚‰ã™è·é›¢,æ­£é¢æ–¹å‘ã¸ã©ã‚Œãã‚‰ã„é›¢ã™ã‹
     [SerializeField]
     private float attackRangeOffset = 2f;
 
@@ -43,23 +45,23 @@ public class Attack : MonoBehaviour
 
     [Header("Attack_Settings")]
 
-    // 1‰ñ‚ÌUŒ‚‚Å—^‚¦‚éƒ_ƒ[ƒW
+    // 1å›ã®æ”»æ’ƒã§ä¸ãˆã‚‹ãƒ€ãƒ¡ãƒ¼ã‚¸
     [SerializeField]
     protected int damage = 20;
 
     public int BaseDamage => damage;
 
-    // UŒ‚ŠÔŠu
+    // æ”»æ’ƒé–“éš”
     [SerializeField]
     private float attackInterval = 1f;
 
-    // UŒ‚—pƒ^ƒCƒ}[
+    // æ”»æ’ƒç”¨ã‚¿ã‚¤ãƒãƒ¼
     private float attackTimer = 0f;
 
-    // UŒ‚ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶‚·‚éAnimator
+    // æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿã™ã‚‹Animator
     private Animator animator;
 
-    // ƒnƒbƒVƒ…’l‚É•ÏŠ·
+    // ãƒãƒƒã‚·ãƒ¥å€¤ã«å¤‰æ›
     private static readonly int AttackHash =
     Animator.StringToHash("Attack");
 
@@ -75,11 +77,14 @@ public class Attack : MonoBehaviour
     protected float attackEffectDestroyTime = 2f;
 
     [Header("Attack_SE")]
-    [SerializeField] 
-    protected AudioClip hitSE;     // “–‚½‚Á‚½‰¹
+    [SerializeField]
+    protected AudioClip hitSE;     // å½“ãŸã£ãŸéŸ³
 
     [SerializeField, Range(0f, 1f)]
     protected float seVolume = 1f;
+
+    // ButtleSEã«è¿½åŠ ã—ã¦ãã ã•ã„ã€ã“ã‚Œä»¥ä¸Šã®è¿½åŠ ã¯ä¸è¦ã§ã™
+    public SEType type => SEType.Battle;
 
 
 
@@ -87,28 +92,28 @@ public class Attack : MonoBehaviour
     {
         controller = GetComponent<UnitController>();
 
-        // qƒIƒuƒWƒFƒNƒg‚ğŠÜ‚ß‚ÄAnimator‚ğæ“¾
+        // å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å«ã‚ã¦Animatorã‚’å–å¾—
         animator = GetComponentInChildren<Animator>();
 
-        // Animator‚ªŒ©‚Â‚©‚ç‚È‚©‚Á‚½ê‡
+        // AnimatorãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸå ´åˆ
         if (animator == null)
         {
             Debug.LogError(
-                $"{name} ‚ÌqƒIƒuƒWƒFƒNƒg‚ÉAnimator‚ª‚ ‚è‚Ü‚¹‚ñB"
+                $"{name} ã®å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«AnimatorãŒã‚ã‚Šã¾ã›ã‚“ã€‚"
             );
         }
     }
 
     /// <summary>
-    /// ƒJ[ƒh‚ÌƒŒƒxƒ‹‚É‚æ‚Á‚Äƒ_ƒ[ƒW‚ğ•Ï‚¦‚Ü‚·
+    /// ã‚«ãƒ¼ãƒ‰ã®ãƒ¬ãƒ™ãƒ«ã«ã‚ˆã£ã¦ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å¤‰ãˆã¾ã™
     /// </summary>
     public void SetDamageMultiplier(float multiplier)
     {
         damage = Mathf.Max(1, Mathf.RoundToInt(damage * multiplier));
     }
 
-    // Animation Event‚©‚çŒÄ‚Ño‚·
-    // ÀÛ‚ÌUŒ‚ƒ^ƒCƒ~ƒ“ƒO
+    // Animation Eventã‹ã‚‰å‘¼ã³å‡ºã™
+    // å®Ÿéš›ã®æ”»æ’ƒã‚¿ã‚¤ãƒŸãƒ³ã‚°
     private void AnimationAttack()
     {
         ActualAttack();
@@ -116,33 +121,33 @@ public class Attack : MonoBehaviour
 
     private void Update()
     {
-        // ƒ^[ƒQƒbƒg‚ª‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
         if (target == null)
             return;
 
 
-        // UŒ‚ƒ^ƒCƒ}[‚ği‚ß‚é
+        // æ”»æ’ƒã‚¿ã‚¤ãƒãƒ¼ã‚’é€²ã‚ã‚‹
         attackTimer += Time.deltaTime;
 
 
-        // UŒ‚”ÍˆÍŠO‚È‚ç‰½‚à‚µ‚È‚¢
+        // æ”»æ’ƒç¯„å›²å¤–ãªã‚‰ä½•ã‚‚ã—ãªã„
         if (!InRange())
             return;
 
 
-        // UŒ‚ŠÔŠu‚É’B‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+        // æ”»æ’ƒé–“éš”ã«é”ã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
         if (attackTimer < attackInterval)
             return;
 
 
-        // ƒ^ƒCƒ}[‚ğƒŠƒZƒbƒg
+        // ã‚¿ã‚¤ãƒãƒ¼ã‚’ãƒªã‚»ãƒƒãƒˆ
         attackTimer = 0f;
 
-        // UŒ‚‚ğŠJn‚µ‚½uŠÔ‚Ìƒ^[ƒQƒbƒg‚ğ•Û‘¶
+        // æ”»æ’ƒã‚’é–‹å§‹ã—ãŸç¬é–“ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ä¿å­˜
         attackTarget = target;
 
 
-        // UŒ‚ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+        // æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
         PlayAttackAnimation();
 
 
@@ -150,35 +155,35 @@ public class Attack : MonoBehaviour
 
 
     /// <summary>
-    /// Œ»İ‚Ìƒ^[ƒQƒbƒg‚ªUŒ‚”ÍˆÍ“à‚É‚¢‚é‚©Šm”F‚·‚éˆ—
+    /// ç¾åœ¨ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒæ”»æ’ƒç¯„å›²å†…ã«ã„ã‚‹ã‹ç¢ºèªã™ã‚‹å‡¦ç†
     /// </summary>
     public bool InRange()
     {
-        // ƒ^[ƒQƒbƒg‚ª‚¢‚È‚¯‚ê‚ÎUŒ‚”ÍˆÍŠO
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒã„ãªã‘ã‚Œã°æ”»æ’ƒç¯„å›²å¤–
         if (target == null)
             return false;
 
 
-        // Unit‚Ì‘O•û‚ÉBox‚ğì‚é
-        Vector3 boxCenter = //Box‚Ì’†SˆÊ’u‚ğ“ü‚ê‚é•Ï”
-            transform.position //Unit©g‚ÌŒ»İˆÊ’u
-            + transform.forward * attackRangeOffset; //Unit‚ªŒü‚¢‚Ä‚¢‚é³–Ê•ûŒü*³–Ê•ûŒü‚Ö‚Ç‚ê‚­‚ç‚¢—£‚·‚©
+        // Unitã®å‰æ–¹ã«Boxã‚’ä½œã‚‹
+        Vector3 boxCenter = //Boxã®ä¸­å¿ƒä½ç½®ã‚’å…¥ã‚Œã‚‹å¤‰æ•°
+            transform.position //Unitè‡ªèº«ã®ç¾åœ¨ä½ç½®
+            + transform.forward * attackRangeOffset; //UnitãŒå‘ã„ã¦ã„ã‚‹æ­£é¢æ–¹å‘*æ­£é¢æ–¹å‘ã¸ã©ã‚Œãã‚‰ã„é›¢ã™ã‹
 
 
-        // ’·•ûŒ`‚Ì’†‚É‚ ‚éCollider‚ğæ“¾
+        // é•·æ–¹å½¢ã®ä¸­ã«ã‚ã‚‹Colliderã‚’å–å¾—
         Collider[] hits = Physics.OverlapBox(
-            boxCenter, //Box‚Ì’†SˆÊ’u‚ğ“ü‚ê‚é•Ï”
-            boxHalfExtents, //Physics.OverlapBox‚ÍBox‚Ì”¼•ª‚Ì‘å‚«‚³‚ğ“n‚·
-            transform.rotation, //Unit‚Ì‰ñ“]
-            attackTargetLayer //UŒ‚‘ÎÛ‚ÌƒŒƒCƒ„[
+            boxCenter, //Boxã®ä¸­å¿ƒä½ç½®ã‚’å…¥ã‚Œã‚‹å¤‰æ•°
+            boxHalfExtents, //Physics.OverlapBoxã¯Boxã®åŠåˆ†ã®å¤§ãã•ã‚’æ¸¡ã™
+            transform.rotation, //Unitã®å›è»¢
+            attackTargetLayer //æ”»æ’ƒå¯¾è±¡ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼
         );
 
 
-        // ƒ^[ƒQƒbƒg‚ª”ÍˆÍ“à‚É‚¢‚é‚©Šm”F
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒç¯„å›²å†…ã«ã„ã‚‹ã‹ç¢ºèª
         foreach (Collider hit in hits)
         {
-            // Œ©‚Â‚©‚Á‚½Collider‚ª
-            // Œ»İ‚Ìƒ^[ƒQƒbƒg‚È‚çUŒ‚”ÍˆÍ“à
+            // è¦‹ã¤ã‹ã£ãŸColliderãŒ
+            // ç¾åœ¨ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãªã‚‰æ”»æ’ƒç¯„å›²å†…
             if (hit.transform == target)
             {
                 return true;
@@ -186,105 +191,105 @@ public class Attack : MonoBehaviour
         }
 
 
-        // ƒ^[ƒQƒbƒg‚ªŒ©‚Â‚©‚ç‚È‚©‚Á‚½
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ
         return false;
     }
 
 
 
     /// <summary>
-    /// UŒ‚ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+    /// æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
     /// </summary>
     private void PlayAttackAnimation()
     {
-        // Animator‚ª‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+        // AnimatorãŒãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
         if (animator == null)
             return;
 
-        // ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÄ¶
+        // ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å†ç”Ÿ
         animator.SetTrigger(AttackHash);
     }
 
 
 
     /// <summary>
-    /// ƒ^[ƒQƒbƒg‚ÉUŒ‚‚·‚é
+    /// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã«æ”»æ’ƒã™ã‚‹
     /// </summary>
     protected virtual void ActualAttack()
     {
 
-        // UŒ‚ŠJn‚Ìƒ^[ƒQƒbƒg‚ª
-        // ‚·‚Å‚ÉÁ–Å‚µ‚Ä‚¢‚éê‡‚ÍUŒ‚‚µ‚È‚¢
+        // æ”»æ’ƒé–‹å§‹æ™‚ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒ
+        // ã™ã§ã«æ¶ˆæ»…ã—ã¦ã„ã‚‹å ´åˆã¯æ”»æ’ƒã—ãªã„
         if (attackTarget == null)
             return;
 
-        // UŒ‚‚ª“–‚½‚éuŠÔ‚ÉA‚Ü‚¾”ÍˆÍ“à‚É‚¢‚é‚©Šm”F
+        // æ”»æ’ƒãŒå½“ãŸã‚‹ç¬é–“ã«ã€ã¾ã ç¯„å›²å†…ã«ã„ã‚‹ã‹ç¢ºèª
         if (!InRange())
         {
             attackTarget = null;
             return;
         }
 
-        // ’ˆÓF‚±‚Ìtarget‚ğattackTarget‚É•ÏX‚µ‚È‚¢‚Å‚­‚¾‚³‚¢B
+        // æ³¨æ„ï¼šã“ã®targetã‚’attackTargetã«å¤‰æ›´ã—ãªã„ã§ãã ã•ã„ã€‚
         Health health = target.GetComponent<Health>();
 
-        // Health‚ª‚È‚¢ê‡‚àUŒ‚‚µ‚È‚¢
+        // HealthãŒãªã„å ´åˆã‚‚æ”»æ’ƒã—ãªã„
         if (health == null)
         {
             Debug.LogWarning(
-                $"{target.name} ‚ÉHealth.cs‚ª‚ ‚è‚Ü‚¹‚ñB"
+                $"{target.name} ã«Health.csãŒã‚ã‚Šã¾ã›ã‚“ã€‚"
             );
 
             return;
         }
 
-        // Health‚ÌDamage()‚ğŒÄ‚Ño‚µ‚Äƒ_ƒ[ƒW‚ğ—^‚¦‚é
+        // Healthã®Damage()ã‚’å‘¼ã³å‡ºã—ã¦ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã‚‹
         health.Damage(damage);
 
-        // “–‚½‚Á‚½ˆÊ’u‚ÉƒGƒtƒFƒNƒg‚ğo‚·
+        // å½“ãŸã£ãŸä½ç½®ã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å‡ºã™
         PlayHitEffect(attackTarget);
 
-        // UŒ‚ƒƒO
+        // æ”»æ’ƒãƒ­ã‚°
         Debug.Log(
-            $"{name} ‚ª {target.name} ‚ğUŒ‚‚µ‚Ü‚µ‚½B"
+            $"{name} ãŒ {target.name} ã‚’æ”»æ’ƒã—ã¾ã—ãŸã€‚"
         );
 
-        // ¡‰ñ‚ÌUŒ‚‘ÎÛ‚ğƒNƒŠƒA
+        // ä»Šå›ã®æ”»æ’ƒå¯¾è±¡ã‚’ã‚¯ãƒªã‚¢
         attackTarget = null;
     }
 
-    // “–‚½‚Á‚½ˆÊ’u‚ÅƒGƒtƒFƒNƒg‚ğÄ¶
+    // å½“ãŸã£ãŸä½ç½®ã§ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿ
     private void PlayHitEffect(Transform hitTarget)
     {
         if (attackEffectPrefab == null)
             return;
 
-        // ‘Šè‚ÌCollider‚Ì•\–Ê‚ÅA©•ª‚Éˆê”Ô‹ß‚¢“_‚ğ“–‚½‚Á‚½ˆÊ’u‚É‚·‚é
+        // ç›¸æ‰‹ã®Colliderã®è¡¨é¢ã§ã€è‡ªåˆ†ã«ä¸€ç•ªè¿‘ã„ç‚¹ã‚’å½“ãŸã£ãŸä½ç½®ã«ã™ã‚‹
         Vector3 hitPosition;
 
         Collider collider = hitTarget.GetComponentInChildren<Collider>();
 
-        //Collider‚ª‚ ‚Á‚½ê‡
+        //ColliderãŒã‚ã£ãŸå ´åˆ
         if (collider != null)
         {
-            //@“G‚Ì‘Ì‚Ì•\–Ê‚É‹ß‚¢ˆÊ’u‚ÉƒGƒtƒFƒNƒg‚ğ•\¦
+            //ã€€æ•µã®ä½“ã®è¡¨é¢ã«è¿‘ã„ä½ç½®ã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’è¡¨ç¤º
             hitPosition = collider.ClosestPoint(transform.position + Vector3.up);
         }
-        //‚È‚©‚Á‚½ê‡
+        //ãªã‹ã£ãŸå ´åˆ
         else
         {
-            // “G‚Ì’†SˆÊ’u‚æ‚è­‚µã‚ÉƒGƒtƒFƒNƒg‚ğ•\¦
+            // æ•µã®ä¸­å¿ƒä½ç½®ã‚ˆã‚Šå°‘ã—ä¸Šã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’è¡¨ç¤º
             hitPosition = hitTarget.position + Vector3.up;
         }
 
-        // SE‚ğ—¬‚·
+        // SEã‚’æµã™
         PlaySE(hitSE);
 
-        // ©•ª‚©‚ç‘Šè‚ÖŒü‚©‚¤Œü‚«‚É‚·‚é
+        // è‡ªåˆ†ã‹ã‚‰ç›¸æ‰‹ã¸å‘ã‹ã†å‘ãã«ã™ã‚‹
         Vector3 direction = hitTarget.position - transform.position;
         direction.y = 0f;
 
-        //‰ñ“]•ûŒü‚ª‚ ‚ê‚ÎA‚»‚Ì•ûŒü‚ğŒü‚­‰ñ“]‚ğ‚µA•ûŒü‚ª‚Ù‚Úƒ[ƒ‚È‚çŒ»İ‚Ì‰ñ“]‚ğ‚»‚Ì‚Ü‚Üg‚¤
+        //å›è»¢æ–¹å‘ãŒã‚ã‚Œã°ã€ãã®æ–¹å‘ã‚’å‘ãå›è»¢ã‚’ã—ã€æ–¹å‘ãŒã»ã¼ã‚¼ãƒ­ãªã‚‰ç¾åœ¨ã®å›è»¢ã‚’ãã®ã¾ã¾ä½¿ã†
         Quaternion rotation = direction.sqrMagnitude > 0.001f
             ? Quaternion.LookRotation(direction)
             : transform.rotation;
@@ -300,9 +305,11 @@ public class Attack : MonoBehaviour
     }
 
     /// <summary>
-    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
+    /// ãƒãƒˆãƒ«SEç”¨
+    /// ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã§ãƒãƒˆãƒ«ã‚¿ã‚¤ãƒ—ã‚’æŒãŸã›ã‚‹
+    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹
     /// </summary>
-    /// <param name="clip">g—p‚·‚éSE</param>
+    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
     protected void PlaySE(AudioClip clip)
     {
         if (clip == null)
@@ -311,33 +318,33 @@ public class Attack : MonoBehaviour
         if (BGMManager.Instance == null)
             return;
 
-        BGMManager.Instance.PlaySE(clip, seVolume);
+        BGMManager.Instance.PlaySE(clip, seVolume, type);
     }
 
-    // GameObject‚ª‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚«
-    // UŒ‚”ÍˆÍ‚ğSceneƒrƒ…[‚É•\¦
+    // GameObjectãŒé¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ã
+    // æ”»æ’ƒç¯„å›²ã‚’Sceneãƒ“ãƒ¥ãƒ¼ã«è¡¨ç¤º
     private void OnDrawGizmosSelected()
     {
-        // UŒ‚”ÍˆÍ‚Ì’†S
+        // æ”»æ’ƒç¯„å›²ã®ä¸­å¿ƒ
         Vector3 boxCenter =
             transform.position
             + transform.forward * attackRangeOffset;
 
 
-        // Box‚ÌˆÊ’uE‰ñ“]E‘å‚«‚³‚ğİ’è
-        Gizmos.matrix = //uÀ•W•ÏŠ·s—ñv‚ğİ’è‚·‚é‚½‚ß‚ÌƒvƒƒpƒeƒB
-            Matrix4x4.TRS( //Translation,Rotation,Scale‚Ì“ª•¶š
+        // Boxã®ä½ç½®ãƒ»å›è»¢ãƒ»å¤§ãã•ã‚’è¨­å®š
+        Gizmos.matrix = //ã€Œåº§æ¨™å¤‰æ›è¡Œåˆ—ã€ã‚’è¨­å®šã™ã‚‹ãŸã‚ã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
+            Matrix4x4.TRS( //Translation,Rotation,Scaleã®é ­æ–‡å­—
                 boxCenter,
                 transform.rotation,
-                Vector3.one //(1, 1, 1)AXEYEZ•ûŒü‚Ì‘å‚«‚³‚ğ1”{‚É‚·‚é
+                Vector3.one //(1, 1, 1)ã€Xãƒ»Yãƒ»Zæ–¹å‘ã®å¤§ãã•ã‚’1å€ã«ã™ã‚‹
             );
 
         Gizmos.color = Color.red;
 
-        // Box‚ğ•\¦
+        // Boxã‚’è¡¨ç¤º
         Gizmos.DrawWireCube(
-            Vector3.zero, // Gizmos.matrix‚ÌŒ´“_
-            boxHalfExtents * 2f@//Gizmos.DrawWireCube‚Í2”{‚µ‚ÄBox‘S‘Ì‚Ì‘å‚«‚³‚ğ“n‚·
+            Vector3.zero, // Gizmos.matrixã®åŸç‚¹
+            boxHalfExtents * 2fã€€//Gizmos.DrawWireCubeã¯2å€ã—ã¦Boxå…¨ä½“ã®å¤§ãã•ã‚’æ¸¡ã™
         );
     }
 
