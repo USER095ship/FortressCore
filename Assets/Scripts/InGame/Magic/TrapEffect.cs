@@ -4,7 +4,7 @@ using System.Collections;
 /// <summary>
 /// 罠カードの効果の処理です。ドロップした位置に罠を設置します
 /// </summary>
-public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware
+public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
 {
     [SerializeField] private GameObject trapPrefab;
     [Tooltip("地面にめり込まないよう、少し浮かせる")]
@@ -22,6 +22,28 @@ public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware
     {
         level = Mathf.Max(1, newLevel);
     }
+
+    /// <summary>
+    /// 説明文に出せる数値 {stun}:スタン時間 {radius}:発動範囲
+    /// </summary>
+    public System.Collections.Generic.Dictionary<string, string> GetStats(int lv)
+    {
+        var stats = new System.Collections.Generic.Dictionary<string, string>();
+        if (trapPrefab == null)
+        {
+            return stats;
+        }
+
+        TrapZone zone = trapPrefab.GetComponent<TrapZone>();
+        if (zone != null)
+        {
+            stats["stun"] = (zone.BaseStunDuration * LevelUtil.Pick(stunMultiplierByLevel, lv)).ToString("0.#");
+            stats["radius"] = (zone.BaseTriggerRadius * LevelUtil.Pick(rangeMultiplierByLevel, lv)).ToString("0.#");
+        }
+
+        return stats;
+    }
+
 
     public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
     {
