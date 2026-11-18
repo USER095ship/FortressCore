@@ -12,6 +12,17 @@ public interface ILevelAware
 }
 
 /// <summary>
+/// 効果が「説明文に出せる数値」を返すためのインターフェース
+/// </summary>
+public interface ICardStats
+{
+    /// <summary>
+    /// 指定したレベルでの数値の一覧(名前 → 表示する文字列)
+    /// </summary>
+    System.Collections.Generic.Dictionary<string, string> GetStats(int level);
+}
+
+/// <summary>
 /// 手札のカードを持つレベル。DeckManager がカードを生成するときに設定する。
 /// 付け忘れていても、DeckManager が自動で付ける。
 /// </summary>
