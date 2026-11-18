@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// —V‚Ñ•ûƒpƒlƒ‹–{‘ÌBƒvƒŒƒnƒu‚Ìƒ‹[ƒg‚ÉƒAƒ^ƒbƒ`
-/// ‰æ‘œ(Sprite)‚ğ‘O‚Ö/Ÿ‚Ö‚Å‚ß‚­‚èA•Â‚¶‚éƒ{ƒ^ƒ“‚Åƒpƒlƒ‹‚ğ”jŠü
+/// éŠã³æ–¹ãƒ‘ãƒãƒ«æœ¬ä½“ã€‚ãƒ—ãƒ¬ãƒãƒ–ã®ãƒ«ãƒ¼ãƒˆã«ã‚¢ã‚¿ãƒƒãƒ
+/// ç”»åƒ(Sprite)ã‚’å‰ã¸/æ¬¡ã¸ã§ã‚ãã‚Šã€é–‰ã˜ã‚‹ãƒœã‚¿ãƒ³ã§ãƒ‘ãƒãƒ«ã‚’ç ´æ£„
 /// </summary>
 public class HowToPlayPanel : MonoBehaviour
 {
     [Header("Display")]
     [SerializeField]
-    private Image pageImage;      // à–¾‰æ‘œ‚ğ•\¦‚·‚éImage
+    private Image pageImage;      // èª¬æ˜ç”»åƒã‚’è¡¨ç¤ºã™ã‚‹Image
     [SerializeField]
-    private TMP_Text pageText;    // u1 / 5v•\¦
+    private TMP_Text pageText;    // ã€Œ1 / 5ã€è¡¨ç¤º
 
     [Header("Button")]
     [SerializeField]
@@ -54,7 +54,7 @@ public class HowToPlayPanel : MonoBehaviour
     {
         index = 0;
 
-        // ƒy[ƒW‚ğÀÛ‚Éo‚·
+        // ãƒšãƒ¼ã‚¸ã‚’å®Ÿéš›ã«å‡ºã™
         Refresh();
     }
 
@@ -88,7 +88,7 @@ public class HowToPlayPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒy[ƒW‚Ì•\¦A‰½ƒy[ƒW–Ú‚©A”ÍˆÍˆÈã‚Ìƒy[ƒW‚É‚¢‚©‚È‚¢‚æ‚¤‚É‚·‚é–ğŠ„‚Ìƒƒ\ƒbƒh
+    /// ãƒšãƒ¼ã‚¸ã®è¡¨ç¤ºã€ä½•ãƒšãƒ¼ã‚¸ç›®ã‹ã€ç¯„å›²ä»¥ä¸Šã®ãƒšãƒ¼ã‚¸ã«ã„ã‹ãªã„ã‚ˆã†ã«ã™ã‚‹å½¹å‰²ã®ãƒ¡ã‚½ãƒƒãƒ‰
     /// </summary>
     private void Refresh()
     {
@@ -112,9 +112,11 @@ public class HowToPlayPanel : MonoBehaviour
         }
     }
     /// <summary>
-    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
+    /// ã‚·ã‚¹ãƒ†ãƒ SEç”¨
+    /// typeã‚’çœã„ã¦ã„ã‚‹
+    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹
     /// </summary>
-    /// <param name="clip">g—p‚·‚éSE</param>
+    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)

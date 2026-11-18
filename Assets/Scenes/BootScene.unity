@@ -732,6 +732,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5337755594579941743, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: audioMixer
+      value: 
+      objectReference: {fileID: 24100000, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+    - target: {fileID: 5337755594579941743, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: bgmMixerGroup
+      value: 
+      objectReference: {fileID: -5341867325102748837, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+    - target: {fileID: 5337755594579941743, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: battleSeMixerGroup
+      value: 
+      objectReference: {fileID: -3945218991668172228, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+    - target: {fileID: 5337755594579941743, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
+      propertyPath: systemSeMixerGroup
+      value: 
+      objectReference: {fileID: -3692133857627643876, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
     - target: {fileID: 8874791081580652292, guid: 395893dfcc73daa43a770ce57d08befd, type: 3}
       propertyPath: m_Name
       value: BGMManager

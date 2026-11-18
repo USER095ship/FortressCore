@@ -1,13 +1,13 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class TowerProjectile : MonoBehaviour
 {
-    [Header("ˆÚ“®İ’è")]
+    [Header("ç§»å‹•è¨­å®š")]
     [SerializeField] private float speed = 15f;
     [SerializeField] private float rotationSpeed = 720f;
     [SerializeField] private float hitRadius = 0.3f;
 
-    [Header("õ–½")]
+    [Header("å¯¿å‘½")]
     [SerializeField] private float lifeTime = 5f;
 
     private Transform target;
@@ -25,23 +25,27 @@ public class TowerProjectile : MonoBehaviour
     [SerializeField, Range(0f, 1f)] 
     private float seVolume = 1f;
 
+    // ButtleSEã«è¿½åŠ ã—ã¦ãã ã•ã„ã€ã“ã‚Œä»¥ä¸Šã®è¿½åŠ ã¯ä¸è¦ã§ã™
+    public SEType type => SEType.Battle;
+
+
     /// <summary>
-    /// ƒ^ƒ[‘¤‚©‚çŒÄ‚Î‚ê‚é‰Šú‰»ˆ—‚Å‚·B
+    /// ã‚¿ãƒ¯ãƒ¼å´ã‹ã‚‰å‘¼ã°ã‚Œã‚‹åˆæœŸåŒ–å‡¦ç†ã§ã™ã€‚
     /// </summary>
-    /// <param name="target">‰½‚ğ‘_‚¤‚©</param>
-    /// <param name="damage">“–‚½‚Á‚½‘ÎÛ‚Ö‚Ç‚Ì‚­‚ç‚¢‚Ìƒ_ƒ[ƒW‚ğ“ü‚ê‚é‚©</param>
+    /// <param name="target">ä½•ã‚’ç‹™ã†ã‹</param>
+    /// <param name="damage">å½“ãŸã£ãŸå¯¾è±¡ã¸ã©ã®ãã‚‰ã„ã®ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å…¥ã‚Œã‚‹ã‹</param>
     public void Initialize(Transform target, int damage)
     {
         this.target = target;
         this.damage = damage;
 
-        // ‚à‚µƒ^[ƒQƒbƒg‚ª•s–¾‚¶‚á‚È‚¯‚ê‚Î lastKnownPosition ‚Éƒ^[ƒQƒbƒg‚ÌˆÊ’u‚ğŠi”[‚·‚é
+        // ã‚‚ã—ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒä¸æ˜ã˜ã‚ƒãªã‘ã‚Œã° lastKnownPosition ã«ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ä½ç½®ã‚’æ ¼ç´ã™ã‚‹
         if (target != null)
         {
             lastKnownPosition = target.position;
         }
 
-        // •ÛŒ¯—pB“–‚½‚ç‚È‚¯‚ê‚Îˆê’èŠÔŒã‚ÉÁ‚¦‚é
+        // ä¿é™ºç”¨ã€‚å½“ãŸã‚‰ãªã‘ã‚Œã°ä¸€å®šæ™‚é–“å¾Œã«æ¶ˆãˆã‚‹
         Destroy(gameObject, lifeTime);
     }
 
@@ -51,7 +55,7 @@ public class TowerProjectile : MonoBehaviour
         {
             MoveTowards();
 
-            // ‚à‚µA’e‚ÌˆÊ’u‚ªUŒ‚”ÍˆÍ“à‚É“ü‚Á‚½‚ç’e‚ğÁ‚·
+            // ã‚‚ã—ã€å¼¾ã®ä½ç½®ãŒæ”»æ’ƒç¯„å›²å†…ã«å…¥ã£ãŸã‚‰å¼¾ã‚’æ¶ˆã™
             if (Vector3.Distance(transform.position, lastKnownPosition) < hitRadius)
             {
                 Destroy(gameObject);
@@ -61,28 +65,28 @@ public class TowerProjectile : MonoBehaviour
 
         lastKnownPosition = target.position;
 
-        // ’Ç”ö‚µ‚È‚ª‚çˆÚ“®
+        // è¿½å°¾ã—ãªãŒã‚‰ç§»å‹•
         RotateTowards(target.position);
         MoveTowards();
     }
 
     /// <summary>
-    /// ’e‚ª‘Šè‚Ì‚Ù‚¤‚ÉŒü‚­ˆ—‚Å‚·
+    /// å¼¾ãŒç›¸æ‰‹ã®ã»ã†ã«å‘ãå‡¦ç†ã§ã™
     /// </summary>
     private void RotateTowards(Vector3 targetPosition)
     {
-        // Œü‚«‚ğŒˆ‚ß‚é
+        // å‘ãã‚’æ±ºã‚ã‚‹
         Vector3 direction = targetPosition - transform.position;
 
         if (direction.sqrMagnitude < 0.001f) return;
 
-        // Œü‚«‚©‚ç‚Ç‚Ì‚­‚ç‚¢‰ñ“]‚·‚é‚©ŒvZ‚·‚é
+        // å‘ãã‹ã‚‰ã©ã®ãã‚‰ã„å›è»¢ã™ã‚‹ã‹è¨ˆç®—ã™ã‚‹
         Quaternion targetRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
     }
 
     /// <summary>
-    /// ”­Ë‚³‚ê‚½’e‚ª‘Šè‚ğ’Ç‚¤ˆ—‚Å‚·
+    /// ç™ºå°„ã•ã‚ŒãŸå¼¾ãŒç›¸æ‰‹ã‚’è¿½ã†å‡¦ç†ã§ã™
     /// </summary>
     private void MoveTowards()
     {
@@ -92,16 +96,16 @@ public class TowerProjectile : MonoBehaviour
 
 
     /// <summary>
-    /// ’e‚ª“–‚½‚Á‚½Û‚Ìˆ—‚Å‚·
+    /// å¼¾ãŒå½“ãŸã£ãŸéš›ã®å‡¦ç†ã§ã™
     /// </summary>
     private void HitTarget()
     {
-        Debug.Log("[HitTarget]’…’e‚ğŠm”F");
+        Debug.Log("[HitTarget]ç€å¼¾ã‚’ç¢ºèª");
 
-        // “–‚½‚Á‚½‘Šè‚©‚ç Health ‚ğ“Ç‚ñ‚Åƒ_ƒ[ƒWˆ—‚ğŒÄ‚Ño‚·
+        // å½“ãŸã£ãŸç›¸æ‰‹ã‹ã‚‰ Health ã‚’èª­è¾¼ã‚“ã§ãƒ€ãƒ¡ãƒ¼ã‚¸å‡¦ç†ã‚’å‘¼ã³å‡ºã™
         if (target.TryGetComponent<Health>(out var damageable))
         {
-            Debug.Log($"[TowerProjectile] Target:{target.name} ‚ÌHealth‚ğ“Ç‚İæ‚è‚Ü‚µ‚½");
+            Debug.Log($"[TowerProjectile] Target:{target.name} ã®Healthã‚’èª­ã¿å–ã‚Šã¾ã—ãŸ");
             damageable.Damage(damage);
         }
 
@@ -110,7 +114,7 @@ public class TowerProjectile : MonoBehaviour
             GameObject effect = Instantiate(
                         hitEffectPrefab,
                         transform.position,
-                        Quaternion.LookRotation(-transform.forward) // ”ò‚ñ‚Å‚«‚½•ûŒü‚ÖŒü‚¯‚é
+                        Quaternion.LookRotation(-transform.forward) // é£›ã‚“ã§ããŸæ–¹å‘ã¸å‘ã‘ã‚‹
                     );
 
             foreach (ParticleSystem particle in effect.GetComponentsInChildren<ParticleSystem>())
@@ -123,10 +127,10 @@ public class TowerProjectile : MonoBehaviour
 
         if (hitSE != null && BGMManager.Instance != null)
         {
-            BGMManager.Instance.PlaySE(hitSE, seVolume);
+            BGMManager.Instance.PlaySE(hitSE, seVolume,type);
         }
 
-        // ˆê˜A‚Ìˆ—‚ªI‚í‚ê‚Î’e‚ğÁ‚·
+        // ä¸€é€£ã®å‡¦ç†ãŒçµ‚ã‚ã‚Œã°å¼¾ã‚’æ¶ˆã™
         Destroy(gameObject);
     }
 

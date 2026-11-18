@@ -1,13 +1,13 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class TitleSceneController : BaseSceneController
 {
     [Header("SE")]
     [SerializeField]
-    private AudioClip hitSE; // g—p‚·‚éSE
+    private AudioClip hitSE; // ä½¿ç”¨ã™ã‚‹SE
     [SerializeField, Range(0f, 1f)]
-    private float seVolume = 1f;@// ‰¹—Ê‚ÌŠ„‡
+    private float seVolume = 1f;ã€€// éŸ³é‡ã®å‰²åˆ
 
 
     public override void OnClickedNextScene()
@@ -18,9 +18,11 @@ public class TitleSceneController : BaseSceneController
     }
 
     /// <summary>
-    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
+    /// ã‚·ã‚¹ãƒ†ãƒ SEç”¨
+    /// typeã‚’çœã„ã¦ã„ã‚‹
+    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹
     /// </summary>
-    /// <param name="clip">g—p‚·‚éSE</param>
+    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)

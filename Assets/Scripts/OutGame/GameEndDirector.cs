@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.LowLevel;
@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// ƒƒCƒ“ƒ^ƒ[”j‰ó‰‰o‚ğŠÇ—‚·‚éƒNƒ‰ƒX
+/// ãƒ¡ã‚¤ãƒ³ã‚¿ãƒ¯ãƒ¼ç ´å£Šæ¼”å‡ºã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
 /// </summary>
 public class GameEndDirector : MonoBehaviour
 {
@@ -15,33 +15,33 @@ public class GameEndDirector : MonoBehaviour
     [System.Serializable]
     public class TowerEffects
     {
-        public Transform tower;                 // ƒ^ƒ[–{‘Ì
-        public Transform focusPoint;            // ƒJƒƒ‰‚ª’†S‚É‘¨‚¦‚éˆÊ’u(ƒ^ƒ[ã•”‚Ì…»‚È‚ÇB–¢İ’è‚È‚çtower)
-        public ParticleSystem chargeEffects;         // ƒGƒlƒ‹ƒM[‚ª‚½‚Ü‚é‰‰o
-        public ParticleSystem explosionEffects;      // ”š”­‰‰o
-        public GameObject[] hideOnExplode;      // ”š”­‚ÉÁ‚·ƒIƒuƒWƒFƒNƒg(ƒ^ƒ[ƒ‚ƒfƒ‹A…»‚È‚Ç)
+        public Transform tower;                 // ã‚¿ãƒ¯ãƒ¼æœ¬ä½“
+        public Transform focusPoint;            // ã‚«ãƒ¡ãƒ©ãŒä¸­å¿ƒã«æ‰ãˆã‚‹ä½ç½®(ã‚¿ãƒ¯ãƒ¼ä¸Šéƒ¨ã®æ°´æ™¶ãªã©ã€‚æœªè¨­å®šãªã‚‰tower)
+        public ParticleSystem chargeEffects;         // ã‚¨ãƒãƒ«ã‚®ãƒ¼ãŒãŸã¾ã‚‹æ¼”å‡º
+        public ParticleSystem explosionEffects;      // çˆ†ç™ºæ¼”å‡º
+        public GameObject[] hideOnExplode;      // çˆ†ç™ºæ™‚ã«æ¶ˆã™ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ(ã‚¿ãƒ¯ãƒ¼ãƒ¢ãƒ‡ãƒ«ã€æ°´æ™¶ãªã©)
     }
 
     [Header("Towers")]
-    [SerializeField] private TowerEffects playerTower;   // ©•ª‘¤
-    [SerializeField] private TowerEffects enemyTower;    // “G‘¤
+    [SerializeField] private TowerEffects playerTower;   // è‡ªåˆ†å´
+    [SerializeField] private TowerEffects enemyTower;    // æ•µå´
 
     [Header("Camera")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float cameraMoveDuration = 2.0f;
-    [SerializeField] private float focusDistance = 14f;     // ƒ^ƒ[‚©‚ç‚Ì‹——£
+    [SerializeField] private float focusDistance = 14f;     // ã‚¿ãƒ¯ãƒ¼ã‹ã‚‰ã®è·é›¢
     [SerializeField] private AnimationCurve cameraEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     [Header("Timing")]
-    [SerializeField] private float chargeAfterCameraDuration = 3.0f;  // ƒJƒƒ‰ˆÚ“®Œã‚Ìƒ`ƒƒ[ƒWŒp‘±ŠÔ
-    [SerializeField] private float explosionDuration = 3.0f;          // ”š”­‰‰o‚Ì’·‚³
-    [SerializeField] private float fadeStartDelayAfterExplosion = 0.8f; // ”š”­ŠJn‚©‚çˆÃ“]ŠJn‚Ü‚Å‚Ì’x‰„(explosionDuration‚æ‚è’Z‚­‚·‚é)
+    [SerializeField] private float chargeAfterCameraDuration = 3.0f;  // ã‚«ãƒ¡ãƒ©ç§»å‹•å¾Œã®ãƒãƒ£ãƒ¼ã‚¸ç¶™ç¶šæ™‚é–“
+    [SerializeField] private float explosionDuration = 3.0f;          // çˆ†ç™ºæ¼”å‡ºã®é•·ã•
+    [SerializeField] private float fadeStartDelayAfterExplosion = 0.8f; // çˆ†ç™ºé–‹å§‹ã‹ã‚‰æš—è»¢é–‹å§‹ã¾ã§ã®é…å»¶(explosionDurationã‚ˆã‚ŠçŸ­ãã™ã‚‹)
     [SerializeField] private float fadeDuration = 2.0f;
 
     [Header("UI")]
-    [SerializeField] private CanvasGroup fadeOverlay;       // ‘S‰æ–Ê‚Ì•Image + CanvasGroup(Å‰‚Íalpha 0)
+    [SerializeField] private CanvasGroup fadeOverlay;       // å…¨ç”»é¢ã®é»’Image + CanvasGroup(æœ€åˆã¯alpha 0)
     [SerializeField, Range(0f, 1f)] private float fadeMaxAlpha = 0.65f;
-    [SerializeField] private RectTransform resultPanel;     // ‰æ‘œ‚Æƒ{ƒ^ƒ“‚Ìe(Å‰‚Í”ñƒAƒNƒeƒBƒu)
+    [SerializeField] private RectTransform resultPanel;     // ç”»åƒã¨ãƒœã‚¿ãƒ³ã®è¦ª(æœ€åˆã¯éã‚¢ã‚¯ãƒ†ã‚£ãƒ–)
     [SerializeField] private GameObject gameClearImage;
     [SerializeField] private GameObject gameOverImage;
     [SerializeField] private Button titleButton;
@@ -55,9 +55,9 @@ public class GameEndDirector : MonoBehaviour
     [SerializeField] private AudioSource jingleSource;
     [SerializeField] private AudioClip winJingle;
     [SerializeField] private AudioClip loseJingle;
-    [SerializeField] private AudioSource chargeSeSource;  // ƒ`ƒƒ[ƒW’†‚Éƒ‹[ƒvÄ¶‚·‚éAudioSource
-    [SerializeField] private AudioSource explosionSeSource;  // ”š”­SE—p‚ÌAudioSource
-    [SerializeField] private AudioClip explosionSe;          // ”š”­SE‚Ìwav
+    [SerializeField] private AudioSource chargeSeSource;  // ãƒãƒ£ãƒ¼ã‚¸ä¸­ã«ãƒ«ãƒ¼ãƒ—å†ç”Ÿã™ã‚‹AudioSource
+    [SerializeField] private AudioSource explosionSeSource;  // çˆ†ç™ºSEç”¨ã®AudioSource
+    [SerializeField] private AudioClip explosionSe;          // çˆ†ç™ºSEã®wav
 
     private bool isPlaying;
 
@@ -90,13 +90,13 @@ public class GameEndDirector : MonoBehaviour
         {
             jingleSource.playOnAwake = false;
             jingleSource.loop = false;
-            jingleSource.ignoreListenerPause = true;  // ƒ|[ƒYˆ—‚ÅAudioListener.pause‚ğg‚Á‚Ä‚¢‚Ä‚à–Â‚ç‚·
+            jingleSource.ignoreListenerPause = true;  // ãƒãƒ¼ã‚ºå‡¦ç†ã§AudioListener.pauseã‚’ä½¿ã£ã¦ã„ã¦ã‚‚é³´ã‚‰ã™
         }
 
         if (chargeSeSource != null)
         {
             chargeSeSource.playOnAwake = false;
-            chargeSeSource.loop = true;                  // ƒ‹[ƒvÄ¶
+            chargeSeSource.loop = true;                  // ãƒ«ãƒ¼ãƒ—å†ç”Ÿ
             chargeSeSource.ignoreListenerPause = true;
         }
 
@@ -107,15 +107,18 @@ public class GameEndDirector : MonoBehaviour
             explosionSeSource.ignoreListenerPause = true;
         }
 
-        // ƒ^ƒCƒ€ƒXƒP[ƒ‹0‚Ìó‘Ô‚Å‚à‰‰o‚ğ“®‚©‚¹‚é‚æ‚¤‚É‚·‚é
+        // ã‚¿ã‚¤ãƒ ã‚¹ã‚±ãƒ¼ãƒ«0ã®çŠ¶æ…‹ã§ã‚‚æ¼”å‡ºã‚’å‹•ã‹ã›ã‚‹ã‚ˆã†ã«ã™ã‚‹
         SetUnscaled(playerTower);
         SetUnscaled(enemyTower);
     }
 
     private void SetUnscaled(TowerEffects tower_)
     {
-        if (tower_ == null) return;
+        if (tower_ == null)
+            return;
+
         SetUnscaled(tower_.chargeEffects);
+
         SetUnscaled(tower_.explosionEffects);
     }
 
@@ -125,7 +128,7 @@ public class GameEndDirector : MonoBehaviour
         {
             return;
         }
-        // true ‚ğ“n‚·‚ÆA”ñƒAƒNƒeƒBƒu‚Èq‚àŠÜ‚ß‚Äæ“¾‚Å‚«‚é
+        // true ã‚’æ¸¡ã™ã¨ã€éã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªå­ã‚‚å«ã‚ã¦å–å¾—ã§ãã‚‹
         foreach (var childEffects in effects.GetComponentsInChildren<ParticleSystem>(true))
         {
             var main = childEffects.main;
@@ -133,7 +136,7 @@ public class GameEndDirector : MonoBehaviour
         }
     }
 
-    /// <summary>HP‚ª0‚É‚È‚Á‚½ƒ^ƒ[‚ğ“n‚µ‚ÄŒÄ‚ÔB</summary>
+    /// <summary>HPãŒ0ã«ãªã£ãŸã‚¿ãƒ¯ãƒ¼ã‚’æ¸¡ã—ã¦å‘¼ã¶ã€‚</summary>
     public void PlayStart(bool playerLost)
     {
         if (isPlaying)
@@ -142,20 +145,25 @@ public class GameEndDirector : MonoBehaviour
         }
         isPlaying = true;
 
-        TowerEffects target = playerLost ? playerTower : enemyTower;
+        TowerEffects target = 
+            playerLost 
+            ? playerTower 
+            : enemyTower;
 
         StartCoroutine(Sequence(target, playerLost));
     }
 
     private IEnumerator Sequence(TowerEffects target, bool playerLost)
     {
-        // BGM‚ğ~‚ß‚é
-        if (BGMManager.Instance != null) BGMManager.Instance.Stop(3f);
+        // BGMã‚’æ­¢ã‚ã‚‹
+        if (BGMManager.Instance != null) { 
+            BGMManager.Instance.Stop(3f); 
+        }
 
-        // ‘¼‚ÌƒQ[ƒ€ƒƒWƒbƒN‚ğ~‚ß‚é
+        // ä»–ã®ã‚²ãƒ¼ãƒ ãƒ­ã‚¸ãƒƒã‚¯ã‚’æ­¢ã‚ã‚‹
         GamePause.SetEnded(true);
 
-        // ƒ`ƒƒ[ƒWŠJnAƒJƒƒ‰ˆÚ“®‚ğ“¯‚É
+        // ãƒãƒ£ãƒ¼ã‚¸é–‹å§‹ã€ã‚«ãƒ¡ãƒ©ç§»å‹•ã‚’åŒæ™‚ã«
         if (target.chargeEffects != null)
         {
             target.chargeEffects.Play();
@@ -167,7 +175,7 @@ public class GameEndDirector : MonoBehaviour
 
         yield return MoveCameraTo(target);
 
-        // ƒJƒƒ‰ˆÚ“®ŒãA”•bƒ`ƒƒ[ƒWŒp‘±‚µ‚Ä”š”­
+        // ã‚«ãƒ¡ãƒ©ç§»å‹•å¾Œã€æ•°ç§’ãƒãƒ£ãƒ¼ã‚¸ç¶™ç¶šã—ã¦çˆ†ç™º
         yield return new WaitForSecondsRealtime(chargeAfterCameraDuration);
 
         if (target.chargeEffects != null)
@@ -187,12 +195,12 @@ public class GameEndDirector : MonoBehaviour
 
         if (target.explosionEffects != null)
         {
-            target.explosionEffects.gameObject.SetActive(true);  // æ‚É—LŒø‰»
-            target.explosionEffects.Play();                      // ‚»‚Ì‚ ‚ÆÄ¶
+            target.explosionEffects.gameObject.SetActive(true);  // å…ˆã«æœ‰åŠ¹åŒ–
+            target.explosionEffects.Play();                      // ãã®ã‚ã¨å†ç”Ÿ
         }
         if (target.hideOnExplode != null)
         {
-            // GaneObjectŒ^‚Ì”z—ñ‚Ìæ“ª‚©‚ç1‚Â‚¸‚Âæ‚èo‚·
+            // GaneObjectå‹ã®é…åˆ—ã®å…ˆé ­ã‹ã‚‰1ã¤ãšã¤å–ã‚Šå‡ºã™
             foreach (var hideTarget in target.hideOnExplode)
             {
                 if (hideTarget != null)
@@ -204,11 +212,13 @@ public class GameEndDirector : MonoBehaviour
 
         StartCoroutine(Shake());
 
-        // ˆÃ“]‚ÆƒŠƒUƒ‹ƒg•\¦
+        // æš—è»¢ã¨ãƒªã‚¶ãƒ«ãƒˆè¡¨ç¤º
         float delay = Mathf.Min(fadeStartDelayAfterExplosion, explosionDuration - 0.1f);
+
         yield return new WaitForSecondsRealtime(Mathf.Max(0f, delay));
 
         yield return FadeBackground();
+
         ShowResult(playerLost);
     }
 
@@ -218,15 +228,16 @@ public class GameEndDirector : MonoBehaviour
         Transform camera = mainCamera.transform;
 
         Vector3 startPosition = camera.position;
-        // Œ»İ‚ÌƒJƒƒ‰‚ÌŒü‚«‚ğ•Û‚Á‚½‚Ü‚ÜAƒ^ƒ[‚ª‰æ–Ê’†‰›‚É—ˆ‚éˆÊ’u‚Ö
+        // ç¾åœ¨ã®ã‚«ãƒ¡ãƒ©ã®å‘ãã‚’ä¿ã£ãŸã¾ã¾ã€ã‚¿ãƒ¯ãƒ¼ãŒç”»é¢ä¸­å¤®ã«æ¥ã‚‹ä½ç½®ã¸
         Vector3 endPosition = focus.position - camera.forward * focusDistance;
 
         float timer = 0f;
         while (timer < 1f)
         {
             timer += Time.unscaledDeltaTime / cameraMoveDuration;
-            // time‚ğƒJ[ƒu‚É’Ê‚µ‚ÄAŠJnˆÊ’u?I—¹ˆÊ’u‚ÌŠÔ‚ÌˆÊ’u‚ğŒvZ‚µAƒJƒƒ‰‚Éİ’è‚·‚é
-            camera.position = Vector3.LerpUnclamped(startPosition, endPosition, cameraEase.Evaluate(Mathf.Clamp01(timer)));
+            // timeã‚’ã‚«ãƒ¼ãƒ–ã«é€šã—ã¦ã€é–‹å§‹ä½ç½®ã‹ã‚‰çµ‚äº†ä½ç½®ã®é–“ã®ä½ç½®ã‚’è¨ˆç®—ã—ã€ã‚«ãƒ¡ãƒ©ã«è¨­å®šã™ã‚‹
+            camera.position =
+                Vector3.LerpUnclamped(startPosition, endPosition, cameraEase.Evaluate(Mathf.Clamp01(timer)));
             yield return null;
         }
         camera.position = endPosition;
@@ -236,15 +247,15 @@ public class GameEndDirector : MonoBehaviour
     {
         Transform camera = mainCamera.transform;
         Vector3 basePosition = camera.position;
-        float elapsed = 0f; // ƒ^ƒCƒ}[
+        float elapsed = 0f; // ã‚¿ã‚¤ãƒãƒ¼
         while (elapsed < shakeDuration)
         {
             elapsed += Time.unscaledDeltaTime;
             float damper = 1f - elapsed / shakeDuration;
-            //Random.insideUnitSphere ‚ªA’·‚³1ˆÈ“à‚Ìƒ‰ƒ“ƒ_ƒ€‚È•ûŒü‚Ì‚¸‚ê‚ğ•Ô‚·
-            //shakeMagnitude ‚ğŠ|‚¯‚ÄA—h‚ê‚Ì‘å‚«‚³‚ğŒˆ‚ß‚é
-            //damper ‚ğŠ|‚¯‚ÄAŠÔŒo‰ß‚Åã‚ß‚é
-            //basePosition ‚É‘«‚µ‚½ˆÊ’u‚ğAƒJƒƒ‰‚Éİ’è
+            //Random.insideUnitSphere ãŒã€é•·ã•1ä»¥å†…ã®ãƒ©ãƒ³ãƒ€ãƒ ãªæ–¹å‘ã®ãšã‚Œã‚’è¿”ã™
+            //shakeMagnitude ã‚’æ›ã‘ã¦ã€æºã‚Œã®å¤§ãã•ã‚’æ±ºã‚ã‚‹
+            //damper ã‚’æ›ã‘ã¦ã€æ™‚é–“çµŒéã§å¼±ã‚ã‚‹
+            //basePosition ã«è¶³ã—ãŸä½ç½®ã‚’ã€ã‚«ãƒ¡ãƒ©ã«è¨­å®š
             camera.position = basePosition + Random.insideUnitSphere * shakeMagnitude * damper;
             yield return null;
         }
@@ -258,7 +269,7 @@ public class GameEndDirector : MonoBehaviour
             yield break;
         }
 
-        fadeOverlay.blocksRaycasts = true;   // Shop‚âStartƒ{ƒ^ƒ“‚ğ‰Ÿ‚¹‚È‚­‚·‚é
+        fadeOverlay.blocksRaycasts = true;   // Shopã‚„Startãƒœã‚¿ãƒ³ã‚’æŠ¼ã›ãªãã™ã‚‹
 
         float timer = 0f;
 
@@ -266,7 +277,7 @@ public class GameEndDirector : MonoBehaviour
         {
             timer += Time.unscaledDeltaTime / fadeDuration;
             fadeOverlay.alpha = Mathf.Lerp(0f, fadeMaxAlpha, timer);
-            yield return null; //1f‚İ
+            yield return null; //1fåˆ»ã¿
         }
         fadeOverlay.alpha = fadeMaxAlpha;
     }
@@ -287,7 +298,7 @@ public class GameEndDirector : MonoBehaviour
         resultPanel.gameObject.SetActive(true);
         StartCoroutine(PopIn(resultPanel));
     }
-    // Šg‘å
+    // æ‹¡å¤§
     private IEnumerator PopIn(RectTransform resultPanel)
     {
         float timer = 0f;
@@ -295,7 +306,7 @@ public class GameEndDirector : MonoBehaviour
         while (timer < 1f)
         {
             timer += Time.unscaledDeltaTime / duration;
-            float scale = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(timer)); // 0‚©‚ç1‚ÖAn‚ß‚ÆI‚í‚è‚ª‚ä‚Á‚­‚èA’†ŠÔ‚ª‘¬‚¢‚È‚ß‚ç‚©‚È‹Èü‚Å•âŠÔ
+            float scale = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(timer)); // 0ã‹ã‚‰1ã¸ã€å§‹ã‚ã¨çµ‚ã‚ã‚ŠãŒã‚†ã£ãã‚Šã€ä¸­é–“ãŒé€Ÿã„ãªã‚ã‚‰ã‹ãªæ›²ç·šã§è£œé–“
             resultPanel.localScale = Vector3.one * scale;
             yield return null;
         }
@@ -304,14 +315,17 @@ public class GameEndDirector : MonoBehaviour
         //PlayJingle(playerLost);
     }
 
-    // ƒWƒ“ƒOƒ‹‚Ìˆ—
+    // ã‚¸ãƒ³ã‚°ãƒ«ã®å‡¦ç†
     private void PlayJingle(bool playerLost)
     {
-        AudioClip clip = playerLost ? loseJingle : winJingle;
+        AudioClip clip = 
+            playerLost 
+            ? loseJingle 
+            : winJingle;
+
         if (jingleSource == null || clip == null)
-        {
             return;
-        }
+       
         jingleSource.PlayOneShot(clip);
     }
 

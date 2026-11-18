@@ -33,6 +33,9 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     public float zoomScale = 1.5f;                      // 拡大率
     public float zoomMoveTime = 0.3f;                   // 中央へ移動する時間
     public float zoomHoldTime = 0.5f;                   // 中央で止めておく時間
+    [Header("掴んだ時の表示")]
+    [Tooltip("掴んでいる間のカードの大きさ")]
+    public float dragScale = 0.6f;
 
     [Header("発動効果")]
     public GameObject magicEffectPrefab;                // ICardEffectを実装したコンポーネント付きのPrefab
@@ -115,6 +118,11 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
     void OnDestroy()
     {
+        if (CardInfoPanel.Instance != null)
+        {
+            CardInfoPanel.Instance.Hide(this);
+        }
+
         DraggingCards.Remove(this);
 
         if (isDropped && !effectStarted && cardParent != null)
@@ -138,6 +146,10 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     private void CancelDrag()
     {
         IsDragging = false;
+        if (CardInfoPanel.Instance != null)
+        {
+            CardInfoPanel.Instance.Hide(this);
+        }
 
         canvasGroup.blocksRaycasts = true;
         ReturnToOriginalPosition();
@@ -161,6 +173,11 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         isDropped = false;
 
         transform.SetParent(playerCanvas, true);                // カードの親をキャンバスに変更する
+        transform.localScale = originalScale * dragScale;
+        if(CardInfoPanel.Instance != null)
+        {
+            CardInfoPanel.Instance.Show(this);
+        }
         canvasGroup.blocksRaycasts = false;                     // 当たり判定を消す
 
         // 手札から抜けた時、残ったカードを詰め直す
@@ -188,6 +205,11 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         if (!IsDragging) return;
 
         IsDragging = false;
+        if (CardInfoPanel.Instance != null)
+        {
+            CardInfoPanel.Instance.Hide(this);
+        }
+
 
         if (isDropped)
         {
@@ -234,6 +256,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     {
         transform.SetParent(originalParent, false);             // カードの親を元の親に戻す
         transform.position = originalPosition;                  // カードの位置を元の位置に戻す
+        transform.localScale = originalScale;
 
         // 手札に戻ったとき、再配置する
         HandLayout handLayout = originalParent.GetComponent<HandLayout>();

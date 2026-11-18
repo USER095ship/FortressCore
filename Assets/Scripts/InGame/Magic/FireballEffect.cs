@@ -1,30 +1,30 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// UŒ‚–‚–@B’e‚ğ”­Ë‚µ–½’†‚µ‚½üˆÍ‚Éƒ_ƒ[ƒW‚ğ—^‚¦‚Ü‚·
+/// æ”»æ’ƒé­”æ³•ã€‚å¼¾ã‚’ç™ºå°„ã—å‘½ä¸­ã—ãŸå‘¨å›²ã«ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ä¸ãˆã¾ã™
 /// </summary>
 public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
 {
-    [Header("ƒ_ƒ[ƒWİ’è")]
+    [Header("ãƒ€ãƒ¡ãƒ¼ã‚¸è¨­å®š")]
     [SerializeField] private int fireDamage = 10;
-    [Header("ƒŒƒxƒ‹‚²‚Æ‚Ìƒ_ƒ[ƒW”{—¦")]
-    [Tooltip("ƒ_ƒ[ƒW‚Ì”{—¦")]
+    [Header("ãƒ¬ãƒ™ãƒ«ã”ã¨ã®ãƒ€ãƒ¡ãƒ¼ã‚¸å€ç‡")]
+    [Tooltip("ãƒ€ãƒ¡ãƒ¼ã‚¸ã®å€ç‡")]
     [SerializeField] private float[] damageMultiplierByLevel = { 1f, 1.5f, 2f };
-    [Tooltip("”š”­”ÍˆÍ‚Ì”{—¦")]
+    [Tooltip("çˆ†ç™ºç¯„å›²ã®å€ç‡")]
     [SerializeField] private float[] radiusMultiplierByLevel = { 1f, 1.3f, 1.7f };
 
-    [Header("”­Ë‚·‚é’e‚ÌPrefab")]
+    [Header("ç™ºå°„ã™ã‚‹å¼¾ã®Prefab")]
     public GameObject projectilePrefab;
 
-    [Header("‘_‚¤À•W")]
-    public Vector3 targetPosition; // ”­“®‘O‚ÉŠO•”‚©‚çİ’è‚·‚é‘z’è
+    [Header("ç‹™ã†åº§æ¨™")]
+    public Vector3 targetPosition; // ç™ºå‹•å‰ã«å¤–éƒ¨ã‹ã‚‰è¨­å®šã™ã‚‹æƒ³å®š
 
-    [Header("”­ËˆÊ’u‚Ì’²®")]
+    [Header("ç™ºå°„ä½ç½®ã®èª¿æ•´")]
     public Vector3 spawnOffset = new Vector3(-1f, 2f, -1f);
 
-    [Header("ƒ^ƒCƒ€ƒAƒEƒgİ’è")]
-    public float maxWaitTime = 3f; // “–‚½‚ç‚È‚©‚Á‚½‚Æ‚«‚Ì•ÛŒ¯
+    [Header("ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆè¨­å®š")]
+    public float maxWaitTime = 3f; // å½“ãŸã‚‰ãªã‹ã£ãŸã¨ãã®ä¿é™º
 
     public ParticleSystem fireParticle;
     public float effectDuration = 1.5f;
@@ -37,6 +37,10 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
 
     private int level = 1;
 
+    // 11/18è¿½åŠ 
+    // ButtleSEã«è¿½åŠ ã—ã¦ãã ã•ã„ã€ã“ã‚Œä»¥ä¸Šã®è¿½åŠ ã¯ä¸è¦ã§ã™
+    public SEType type => SEType.Battle;
+
     public void SetLevel(int newLevel)
     {
         level = Mathf.Max(1, newLevel);
@@ -46,37 +50,39 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
     {
         if (projectilePrefab == null)
         {
-            Debug.LogWarning("[FireballEffect] projectilePrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning("[FireballEffect] projectilePrefabãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
             yield break;
         }
 
         if (field == null)
         {
-            Debug.LogWarning("[FireballEffect] field‚ª“n‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning("[FireballEffect] fieldãŒæ¸¡ã•ã‚Œã¦ã„ã¾ã›ã‚“");
             yield break;
         }
 
         Vector3 spawnPos = targetPosition + spawnOffset;
-        GameObject projectileObj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);        // projectilePrefab‚ÌƒNƒ[ƒ“‚ğ¶¬‚·‚é
-        FireballProjectile projectile = projectileObj.GetComponent<FireballProjectile>();               // projectileObj ‚©‚ç FireballProjectile ‚ğæ“¾‚µ projectile ‚ÉŠi”[‚·‚é
+        GameObject projectileObj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);        // projectilePrefabã®ã‚¯ãƒ­ãƒ¼ãƒ³ã‚’ç”Ÿæˆã™ã‚‹
+        FireballProjectile projectile = projectileObj.GetComponent<FireballProjectile>();               // projectileObj ã‹ã‚‰ FireballProjectile ã‚’å–å¾—ã— projectile ã«æ ¼ç´ã™ã‚‹
 
-        // SE’Ç‰Á
-        PlaySE(hitSE, seVolume, SEType.Battle);
+
+        // 11/18è¿½åŠ 
+        // SEè¿½åŠ 
+        PlaySE(hitSE);
 
         if (projectile == null)
         {
-            Debug.LogWarning("[FireballEffect] projectilePrefab ‚É FireballProjectile ‚ª‚Â‚¢‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning("[FireballEffect] projectilePrefab ã« FireballProjectile ãŒã¤ã„ã¦ã„ã¾ã›ã‚“");
             Destroy(projectileObj);
             yield break;
         }
 
-        // ƒŒƒxƒ‹‚É‰‚¶‚½”ÍˆÍ‚ğİ’è‚µ‚ÄAƒ_ƒ[ƒW‚ğ“n‚µ‚Ä”­Ë‚·‚é
+        // ãƒ¬ãƒ™ãƒ«ã«å¿œã˜ãŸç¯„å›²ã‚’è¨­å®šã—ã¦ã€ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’æ¸¡ã—ã¦ç™ºå°„ã™ã‚‹
         projectile.SetRadiusMultiplier(LevelUtil.Pick(radiusMultiplierByLevel, level));
 
         int damage = Mathf.RoundToInt(fireDamage * LevelUtil.Pick(damageMultiplierByLevel, level));
         projectile.Launch(targetPosition, damage);
 
-        // ’e‚ª‘¶İ‚µ‚Ä‚¢‚éŠÔ‚Íˆ—‚ğ‘Ò‚Â
+        // å¼¾ãŒå­˜åœ¨ã—ã¦ã„ã‚‹é–“ã¯å‡¦ç†ã‚’å¾…ã¤
         float elapsed = 0f;
         while (projectileObj != null && elapsed < maxWaitTime)
         {
@@ -84,13 +90,15 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware
             yield return null;
         }
     }
+
+    // 11/18è¿½åŠ 
     /// <summary>
-    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
+    /// ãƒãƒˆãƒ«SEç”¨
+    /// ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã§ãƒãƒˆãƒ«ã‚¿ã‚¤ãƒ—ã‚’æŒãŸã›ã‚‹
+    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹ 
     /// </summary>
-    /// <param name="clip">g—p‚·‚éSE</param>
-    /// <param name="seVolume">‰¹—Ê‚ÌŠ„‡</param>
-    /// <param name="type">SE‚Ìí—Ş(í“¬/ƒVƒXƒeƒ€)B‰½‚à‘‚©‚¸È—ª‚·‚é‚ÆƒVƒXƒeƒ€SE</param>
-    private void PlaySE(AudioClip clip, float seVolume, SEType type)
+    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
+    private void PlaySE(AudioClip clip)
     {
         if (clip == null)
             return;

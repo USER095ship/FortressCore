@@ -238,7 +238,7 @@ public class BGMManager : MonoBehaviour
     }
 
     /// <summary>
-    /// SEを出すためのメソッド、使う先のクラスで、同名のメソッドを必ず作成する
+    /// SEを出すためのメソッド、使う先のクラスで、同名のメソッドを基本的に作成する
     /// </summary>
     /// <param name="clip">使用するSE</param>
     /// <param name="volumeScale">音量の割合</param>

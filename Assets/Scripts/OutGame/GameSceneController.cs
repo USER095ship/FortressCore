@@ -1,9 +1,9 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// ƒQ[ƒ€ƒV[ƒ““à‚Ì“®ì‚ğŠÇ—‚·‚éƒNƒ‰ƒX‚Å‚·
+/// ã‚²ãƒ¼ãƒ ã‚·ãƒ¼ãƒ³å†…ã®å‹•ä½œã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹ã§ã™
 /// </summary>
 public class GameSceneController : MonoBehaviour
 {
@@ -31,7 +31,7 @@ public class GameSceneController : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒIƒvƒVƒ‡ƒ“ƒV[ƒ“‚ğ”ñ“¯Šúƒ[ƒh‚·‚é‚½‚ß‚Ìˆ—‚Å‚·
+    /// ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚·ãƒ¼ãƒ³ã‚’éåŒæœŸãƒ­ãƒ¼ãƒ‰ã™ã‚‹ãŸã‚ã®å‡¦ç†ã§ã™
     /// </summary>
     private void AdditiveOptionScene()
     {
@@ -45,7 +45,7 @@ public class GameSceneController : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒIƒvƒVƒ‡ƒ“ƒV[ƒ“‚ğ”ñ“¯ŠúƒAƒ“ƒ[ƒh‚·‚é‚½‚ß‚Ìˆ—‚Å‚·
+    /// ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚·ãƒ¼ãƒ³ã‚’éåŒæœŸã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰ã™ã‚‹ãŸã‚ã®å‡¦ç†ã§ã™
     /// </summary>
     private void RemoveOptionScene()
     {

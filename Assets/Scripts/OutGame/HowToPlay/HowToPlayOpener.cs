@@ -1,58 +1,60 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// u—V‚Ñ•ûvƒ{ƒ^ƒ“‚ÉƒAƒ^ƒbƒ`‚·‚é‚¾‚¯‚ÌƒXƒNƒŠƒvƒg
-/// ƒ^ƒCƒgƒ‹ƒV[ƒ“EƒIƒvƒVƒ‡ƒ“ƒV[ƒ“‚Å“¯‚¶‚à‚Ì‚ğg‚¤
-/// Button‚ÌOnClick‚É HowToPlayOpener.Open ‚ğ“o˜^‚·‚é
+/// ã€ŒéŠã³æ–¹ã€ãƒœã‚¿ãƒ³ã«ã‚¢ã‚¿ãƒƒãƒã™ã‚‹ã ã‘ã®ã‚¹ã‚¯ãƒªãƒ—ãƒˆ
+/// ã‚¿ã‚¤ãƒˆãƒ«ã‚·ãƒ¼ãƒ³ãƒ»ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚·ãƒ¼ãƒ³ã§åŒã˜ã‚‚ã®ã‚’ä½¿ã†
+/// Buttonã®OnClickã« HowToPlayOpener.Open ã‚’ç™»éŒ²ã™ã‚‹
 /// </summary>
 public class HowToPlayOpener : MonoBehaviour
 {
     [SerializeField]
-    private GameObject panelPrefab;   // HowToPlayPanel‚ÌƒvƒŒƒnƒu
+    private GameObject panelPrefab;   // HowToPlayPanelã®ãƒ—ãƒ¬ãƒãƒ–
     [SerializeField]
-    private Transform parent;         // –¢İ’è‚È‚ç‚±‚Ìƒ{ƒ^ƒ“‚ÌCanvas’¼‰º‚Éo‚·
+    private Transform parent;         // æœªè¨­å®šãªã‚‰ã“ã®ãƒœã‚¿ãƒ³ã®Canvasç›´ä¸‹ã«å‡ºã™
 
     private GameObject current;
 
     [Header("SE")]
     [SerializeField]
-    private AudioClip hitSE; // g—p‚·‚éSE
+    private AudioClip hitSE; // ä½¿ç”¨ã™ã‚‹SE
     [SerializeField, Range(0f, 1f)]
-    private float seVolume = 1f;@// ‰¹—Ê‚ÌŠ„‡
+    private float seVolume = 1f;ã€€// éŸ³é‡ã®å‰²åˆ
 
     public void Open()
     {
         if (current != null) 
-            return; // “ñd•\¦–h~
+            return; // äºŒé‡è¡¨ç¤ºé˜²æ­¢
 
         Transform root = parent;
 
         if (root == null)
         {
-            Canvas canvas = GetComponentInParent<Canvas>();// e•ûŒü‚É’T‚µ‚Äcanvas‚ğæ“¾‚·‚é
+            Canvas canvas = GetComponentInParent<Canvas>();// è¦ªæ–¹å‘ã«æ¢ã—ã¦canvasã‚’å–å¾—ã™ã‚‹
 
             root = 
                 canvas != null 
-                ? canvas.rootCanvas.transform // ‚»‚ÌCanvas‚ª‘®‚µ‚Ä‚¢‚éAˆê”Ôã‚ÌeCanvas‚ğæ“¾‚·‚é
+                ? canvas.rootCanvas.transform // ãã®CanvasãŒå±ã—ã¦ã„ã‚‹ã€ä¸€ç•ªä¸Šã®è¦ªCanvasã‚’å–å¾—ã™ã‚‹
                 : null;
         }
 
-        // Instantiate(ƒvƒŒƒnƒu, e, false) ‚ÍƒvƒŒƒnƒu‚ğ•¡»‚µ‚Äroot‚Ìq‚É‚·‚é
-        // ‘æ3ˆø”‚Ì false ‚ÍAworldPositionStays ‚ğ false ‚É‚·‚é‚Æ‚¢‚¤ˆÓ–¡
-        // «
-        // e‚ğŠî€‚É‚µ‚½ƒ[ƒJƒ‹À•WEƒTƒCƒY‚ğAƒvƒŒƒnƒu‚Éİ’è‚µ‚½’l‚Ì‚Ü‚Ü‚É‚·‚é‚±‚Æ‚ª‚Å‚«‚é
-        // UI ‚Å‚Í‚±‚ê‚ğ false ‚É‚·‚é‚Ì‚ªŠî–{‚ÅAtrue ‚¾‚ÆˆÊ’u‚âƒTƒCƒY‚ª•ö‚ê‚é‚±‚Æ‚ª‚ ‚é
+        // Instantiate(ãƒ—ãƒ¬ãƒãƒ–, è¦ª, false) ã¯ãƒ—ãƒ¬ãƒãƒ–ã‚’è¤‡è£½ã—ã¦rootã®å­ã«ã™ã‚‹
+        // ç¬¬3å¼•æ•°ã® false ã¯ã€worldPositionStays ã‚’ false ã«ã™ã‚‹ã¨ã„ã†æ„å‘³
+        // â†“
+        // è¦ªã‚’åŸºæº–ã«ã—ãŸãƒ­ãƒ¼ã‚«ãƒ«åº§æ¨™ãƒ»ã‚µã‚¤ã‚ºã‚’ã€ãƒ—ãƒ¬ãƒãƒ–ã«è¨­å®šã—ãŸå€¤ã®ã¾ã¾ã«ã™ã‚‹ã“ã¨ãŒã§ãã‚‹
+        // UI ã§ã¯ã“ã‚Œã‚’ false ã«ã™ã‚‹ã®ãŒåŸºæœ¬ã§ã€true ã ã¨ä½ç½®ã‚„ã‚µã‚¤ã‚ºãŒå´©ã‚Œã‚‹ã“ã¨ãŒã‚ã‚‹
         current = Instantiate(panelPrefab, root, false);
 
-        current.transform.SetAsLastSibling(); // ˆê”Ôè‘O‚É•\¦
+        current.transform.SetAsLastSibling(); // ä¸€ç•ªæ‰‹å‰ã«è¡¨ç¤º
 
         PlaySE(hitSE);
     }
 
     /// <summary>
-    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
+    /// ã‚·ã‚¹ãƒ†ãƒ SEç”¨
+    /// typeã‚’çœã„ã¦ã„ã‚‹
+    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹
     /// </summary>
-    /// <param name="clip">g—p‚·‚éSE</param>
+    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)
