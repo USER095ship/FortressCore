@@ -43,8 +43,30 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     private Vector3 dropWorldPos;                       // ドロップ時に確定したワールド上座標
     private bool effectStarted;                         // 発動が確定したか
 
-    public bool IsDragging { get; private set; }        // 今ドラッグ中か
+    /// <summary>
+    /// 今ドラッグ中のカードの一覧
+    /// </summary>
+    public static readonly System.Collections.Generic.HashSet<CardDrag> DraggingCards = new System.Collections.Generic.HashSet<CardDrag>();
+
+    private bool isDragging;
+    public bool IsDragging 
+    {
+        get { return isDragging; }
+        private set
+        {
+            isDragging = value;
+            if(value)
+            {
+                DraggingCards.Add(this);
+            }
+            else
+            {
+                DraggingCards.Remove(this);
+            }
+        }
+    }
     public bool IsConsumed { get; private set; }        // 発動に使われたか
+
 
     void Awake()
     {
@@ -93,6 +115,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
     void OnDestroy()
     {
+        DraggingCards.Remove(this);
+
         if (isDropped && !effectStarted && cardParent != null)
         {
             DropPlace field = cardParent.GetComponent<DropPlace>();

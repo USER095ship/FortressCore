@@ -330,7 +330,7 @@ MonoBehaviour:
   returnToCenterOnRelease: 0
   yawSpeed: 30
   zoomStep: 3
-  zoomInMax: 4
+  zoomInMax: 24
   zoomOutMax: 16
   blockZoomOverCards: 1
   smoothing: 12

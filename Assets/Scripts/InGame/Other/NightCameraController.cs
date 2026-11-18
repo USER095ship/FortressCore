@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
@@ -24,10 +25,12 @@ public class NightCameraController : MonoBehaviour
     [Header("首振り(Q:左 / E:右)")]
     [Tooltip("左右に振れる最大角度")]
     [SerializeField] private float maxYaw = 15f;
-    [Tooltip("ONなら、キーを離すと正面に戻る。OFFなら振った角度のまま")]
-    [SerializeField] private bool returnToCenterOnRelease = false;
-    [Tooltip("OFFのとき、キーを押している間に振れる速さ(度/秒)")]
-    [SerializeField] private float yawSpeed = 30f;
+    [Tooltip("QEキーを押している間に振れる速さ(度/秒)")]
+    [SerializeField] private float keyRotateSpeed = 30f;
+    [Tooltip("ドラッグでの回転量(マウス1ピクセルあたりの度数)")]
+    [SerializeField] private float dragSensitivity = 0.15f;
+    [Tooltip("ONなら、右へドラッグすると右を向く。OFFなら逆向き")]
+    [SerializeField] private bool dragFollowsMouse = true;
 
     [Header("ズーム")]
     [Tooltip("ホイール1目盛りで動く量")]
@@ -44,8 +47,10 @@ public class NightCameraController : MonoBehaviour
     [SerializeField] private float smoothing = 12f;
 
     private bool active;
+    private bool isDragRotating;
     private Vector3 basePosition;
     private Quaternion baseLocalRotation;
+    private Vector3 baseEuler;
     private Quaternion flatRotation;
     private Vector2 panTarget, panCurrent;
     private float zoomTarget, zoomCurrent;
@@ -60,11 +65,15 @@ public class NightCameraController : MonoBehaviour
     {
         basePosition = nightBasePosition;
         baseLocalRotation = cameraTransform.localRotation;
-        flatRotation = Quaternion.Euler(0f, baseLocalRotation.eulerAngles.y, 0f);
+
+        Vector3 e = baseLocalRotation.eulerAngles;
+        baseEuler = new Vector3(Mathf.DeltaAngle(0f, e.x), Mathf.DeltaAngle(0f, e.y), 0f);
+        flatRotation = Quaternion.Euler(0f, baseEuler.y, 0f);
 
         panTarget = panCurrent = Vector2.zero;
         zoomTarget = zoomCurrent = 0f;
         yawTarget = yawCurrent = 0f;
+        isDragRotating = false;
         active = true;
     }
 
@@ -77,12 +86,22 @@ public class NightCameraController : MonoBehaviour
         {
             cameraTransform.localRotation = baseLocalRotation;
         }
+        isDragRotating = false;
         active = false;
     }
 
     private void LateUpdate()
     {
-        if (!active || cameraTransform == null) return;
+        if (!active || cameraTransform == null)
+        {
+            return;
+        }
+
+        Mouse mouse = Mouse.current;
+        if(isDragRotating && (mouse == null || !mouse.leftButton.isPressed))
+        {
+            isDragRotating = false;
+        }
 
         // ゲーム終了後は、GameEndDirector がカメラを動かすので触らない
         if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
@@ -102,9 +121,11 @@ public class NightCameraController : MonoBehaviour
 
     private void ReadInput()
     {
+        Mouse mouse = Mouse.current;
         Keyboard kb = Keyboard.current;
 
-        // ---- 首振り ----
+        // ---- 回転 ----
+        // Q / E
         if (kb != null)
         {
             float yawInput = 0f;
@@ -117,13 +138,30 @@ public class NightCameraController : MonoBehaviour
                 yawInput += 1f;
             }
 
-            if (returnToCenterOnRelease)
+            //if (returnToCenterOnRelease)
+            //{
+            //    yawTarget = yawInput * maxYaw;
+            //}
+            if (yawInput != 0f)
             {
-                yawTarget = yawInput * maxYaw;
+                yawTarget = Mathf.Clamp(yawTarget + yawInput * keyRotateSpeed * Time.deltaTime, -maxYaw, maxYaw);
             }
-            else if (yawInput != 0f)
+        }
+
+        // 左ドラッグ
+        if(mouse != null)
+        {
+            if(mouse.leftButton.wasPressedThisFrame && !IsAnyCardDragging() && !IsPointerOverInteractive(mouse.position.ReadValue()))
             {
-                yawTarget = Mathf.Clamp(yawTarget + yawInput * yawSpeed * Time.deltaTime, -maxYaw, maxYaw);
+                isDragRotating = true;
+            }
+
+            if (isDragRotating)
+            {
+                float dx = mouse.delta.ReadValue().x;
+                float sign = dragFollowsMouse ? 1f : -1f;
+
+                yawTarget = Mathf.Clamp(yawTarget + dx * dragSensitivity * sign, -maxYaw, maxYaw);
             }
         }
 
@@ -151,7 +189,10 @@ public class NightCameraController : MonoBehaviour
             if (h != 0f || v != 0f)
             {
                 Vector2 dir = new Vector2(h, v);
-                if (dir.sqrMagnitude > 1f) dir.Normalize();
+                if (dir.sqrMagnitude > 1f)
+                {
+                    dir.Normalize();
+                }
 
                 // 首を振っている間は、今向いている方向を前にする
                 Vector3 rotated = Quaternion.Euler(0f, yawCurrent, 0f) * new Vector3(dir.x, 0f, dir.y);
@@ -164,7 +205,6 @@ public class NightCameraController : MonoBehaviour
         }
 
         // ---- ズーム ----
-        Mouse mouse = Mouse.current;
         if (mouse != null)
         {
             float scroll = mouse.scroll.ReadValue().y;
@@ -175,6 +215,22 @@ public class NightCameraController : MonoBehaviour
                 zoomTarget = Mathf.Clamp(zoomTarget, -zoomOutMax, zoomInMax);
             }
         }
+    }
+
+    /// <summary>
+    /// カードをつかんでいるか
+    /// </summary>
+    /// <returns></returns>
+    private bool IsAnyCardDragging()
+    {
+        foreach(CardDrag card in CardDrag.DraggingCards)
+        {
+            if(card != null && card.IsDragging)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>
@@ -217,6 +273,41 @@ public class NightCameraController : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// マウスがカードかボタンの上にあるか
+    /// </summary>
+    private bool IsPointerOverInteractive(Vector2 screenPos)
+    {
+        foreach(RaycastResult hit in RaycastUI(screenPos))
+        {
+            if(hit.gameObject.GetComponentInParent<CardDrag>() != null)
+            {
+                return true;
+            }
+            if(hit.gameObject.GetComponentInParent<Selectable>() != null)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private List<RaycastResult> RaycastUI(Vector2 screenPos)
+    {
+        uiHits.Clear();
+        if(EventSystem.current == null)
+        {
+            return uiHits;
+        }
+
+        PointerEventData data = new PointerEventData(EventSystem.current)
+        {
+            position = screenPos
+        };
+        EventSystem.current.RaycastAll(data, uiHits);
+        return uiHits;
+    }
+
     private void Smooth()
     {
         if (smoothing <= 0f)
@@ -237,7 +328,7 @@ public class NightCameraController : MonoBehaviour
     private void Apply()
     {
         // 首振り：基準の向きにワールドの上方向周りの回転を足す
-        Quaternion rotation = Quaternion.AngleAxis(yawCurrent, Vector3.up) * baseLocalRotation;
+        Quaternion rotation = Quaternion.Euler(baseEuler.x, baseEuler.y + yawCurrent, 0f);
 
         // GameManager が localPosition でカメラを置いているので、合わせる
         Vector3 pan = flatRotation * new Vector3(panCurrent.x, 0f, panCurrent.y);
