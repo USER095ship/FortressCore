@@ -89,6 +89,7 @@ GameObject:
   - component: {fileID: 4362606072838111166}
   - component: {fileID: 2329612983564894133}
   - component: {fileID: 7647302022724004735}
+  - component: {fileID: 3188901809243720318}
   m_Layer: 5
   m_Name: TowerCard
   m_TagString: Untagged
@@ -185,6 +186,7 @@ MonoBehaviour:
   zoomScale: 1.5
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
+  dragScale: 0.6
   magicEffectPrefab: {fileID: 1921132177903551095, guid: 5d6a48142ffa0f243b141691a9e7a375, type: 3}
 --- !u!114 &7647302022724004735
 MonoBehaviour:
@@ -205,3 +207,21 @@ MonoBehaviour:
   - {r: 1, g: 1, b: 1, a: 0}
   - {r: 0.78, g: 0.82, b: 0.9, a: 1}
   - {r: 1, g: 0.82, b: 0.2, a: 1}
+--- !u!114 &3188901809243720318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3109319871397581573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3014d599bc51b49b2325e3a17469ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardInfo
+  displayName: "\u30BF\u30EF\u30FC\u53EC\u559A"
+  description: "\u6575\u3092\u81EA\u52D5\u653B\u6483\u3059\u308B\u30BF\u30EF\u30FC\u3092\u53EC\u559A\u3057\u307E\u3059\n\u4F53\u529B
+    {hp} HP\n\u653B\u6483\u529B {attack} \u30C0\u30E1\u30FC\u30B8\n\u5C04\u7A0B {range}\n\u653B\u6483\u901F\u5EA6
+    {rate}"
+  descriptionByLevel: []
+  effectPrefab: {fileID: 0}
