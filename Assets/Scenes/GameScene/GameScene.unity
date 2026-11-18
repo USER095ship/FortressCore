@@ -327,6 +327,66 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b84bd111bfdd53b4385d54b992bebd55, type: 3}
+--- !u!1 &211977458 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1464170166569271870, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+  m_PrefabInstance: {fileID: 326170738}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &211977460 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8324367539833624914, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+  m_PrefabInstance: {fileID: 326170738}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211977458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &211977462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211977458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 211977460}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &289920184 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8417809145165431128, guid: affd1aedc0ca4684f8e88f5afb6a2414, type: 3}
@@ -476,6 +536,30 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1138813168}
+    - target: {fileID: 7068236794241627896, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7068236794241627896, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7068236794241627896, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7068236794241627896, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7068236794241627896, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -78.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7068236794241627896, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -71.6
+      objectReference: {fileID: 0}
     - target: {fileID: 7382032522400723549, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: timeManager
       value: 
@@ -560,14 +644,39 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8324367539833624914, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 9b8c70b8a22c00c4687c04064cf535a6, type: 3}
+    - target: {fileID: 8324367539833624914, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324367539833624914, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324367539833624914, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324367539833624914, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8355324393694029623, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: deckManager
       value: 
       objectReference: {fileID: 1142322164}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8415328706938710639, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+    - {fileID: 1888721857187766241, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1464170166569271870, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 211977462}
   m_SourcePrefab: {fileID: 100100000, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
 --- !u!224 &326170740 stripped
 RectTransform:
@@ -3195,7 +3304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4208940201183332200, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
       propertyPath: maxHP
-      value: 10000
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7126878790826455786, guid: 8baafbf24b0dddf4fb699dc74ce5776c, type: 3}
       propertyPath: m_IgnoreReversedGraphics
