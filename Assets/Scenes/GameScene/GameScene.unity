@@ -496,30 +496,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1390855135237187256, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 67d99f58671ec5f47851a52152ff1a12, type: 3}
     - target: {fileID: 2575123363808606550, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2040196186}
-    - target: {fileID: 3550267006037839630, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 3550267006037839630, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 400
-      objectReference: {fileID: 0}
-    - target: {fileID: 3550267006037839630, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3550267006037839630, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -50
-      objectReference: {fileID: 0}
     - target: {fileID: 4523175062921413560, guid: b1a37d14c1658d840a7bb29f5c27f17e, type: 3}
       propertyPath: m_Name
       value: PlayerCanvas

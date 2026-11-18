@@ -44,7 +44,7 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
     {
         return new System.Collections.Generic.Dictionary<string, string>
         {
-            {"damage", Mathf.RoundToInt(healPower * LevelUtil.Pick(healMultiplierByLevel, lv)).ToString() },
+            {"heal", Mathf.RoundToInt(healPower * LevelUtil.Pick(healMultiplierByLevel, lv)).ToString() },
             {"radius", "x" + LevelUtil.Pick(radiusMultiplierByLevel, lv).ToString("0.#") }
         };
     }

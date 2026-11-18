@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -5618704004209562004}
   - component: {fileID: -5919706065155823667}
   - component: {fileID: 3387425545692193254}
+  - component: {fileID: 8830111943089682480}
   m_Layer: 5
   m_Name: GiantCard
   m_TagString: Magic
@@ -110,6 +111,7 @@ MonoBehaviour:
   zoomScale: 1.5
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
+  dragScale: 0.6
   magicEffectPrefab: {fileID: 7733088767915612264, guid: 8fdbfacfeaf69b745ab28f8dc613c3bb, type: 3}
 --- !u!114 &3387425545692193254
 MonoBehaviour:
@@ -130,6 +132,23 @@ MonoBehaviour:
   - {r: 1, g: 1, b: 1, a: 0}
   - {r: 0.78, g: 0.82, b: 0.9, a: 1}
   - {r: 1, g: 0.82, b: 0.2, a: 1}
+--- !u!114 &8830111943089682480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2832728148559567569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3014d599bc51b49b2325e3a17469ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardInfo
+  displayName: "\u5DE8\u4EBA\u53EC\u559A"
+  description: "\u30BF\u30EF\u30FC\u3092\u512A\u5148\u3057\u3066\u653B\u6483\u3059\u308B\u5DE8\u4EBA\u3092\u53EC\u559A\u3057\u307E\u3059\n\u4F53\u529B
+    {hp} HP\n\u653B\u6483\u529B {attack} \u30C0\u30E1\u30FC\u30B8"
+  descriptionByLevel: []
+  effectPrefab: {fileID: 0}
 --- !u!1 &8838389173252745822
 GameObject:
   m_ObjectHideFlags: 0
