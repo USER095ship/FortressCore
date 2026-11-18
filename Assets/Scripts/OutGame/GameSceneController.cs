@@ -7,15 +7,35 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameSceneController : MonoBehaviour
 {
+    // 11/18変更
     private const string OptionSceneName = "OptionScene";
+    private const string TitleSceneName = "TitleScene";
+
+    private static GameSceneController instance;
+    //
+
 
     private bool isLoadingOption = false;
     private bool isBusy = false;
 
+    // 11/18追加
+    private void Awake()
+    {
+        // GameScene側のGameSceneControllerを保持する
+        if (SceneManager.GetActiveScene().name != OptionSceneName)
+        {
+            instance = this;
+        }
+    }
+    //
     private void Update()
     {
-        if (Keyboard.current == null) return;
-        if (isBusy) return;
+        // 11/18追加
+
+        if (Keyboard.current == null) 
+            return;
+        if (isBusy) 
+            return;
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -47,7 +67,7 @@ public class GameSceneController : MonoBehaviour
     /// <summary>
     /// オプションシーンを非同期アンロードするための処理です
     /// </summary>
-    private void RemoveOptionScene()
+    public void RemoveOptionScene()
     {
         isLoadingOption = false;
         isBusy = true;
