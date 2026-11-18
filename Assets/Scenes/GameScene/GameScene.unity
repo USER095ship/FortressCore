@@ -381,13 +381,14 @@ MonoBehaviour:
   moveSpeed: 15
   panForward: 25
   panBack: 5
-  panLeft: 24
-  panRight: 24
+  panLeft: 32
+  panRight: 32
   maxYaw: 120
-  returnToCenterOnRelease: 0
-  yawSpeed: 30
+  keyRotateSpeed: 30
+  dragSensitivity: 0.12
+  dragFollowsMouse: 1
   zoomStep: 3
-  zoomInMax: 4
+  zoomInMax: 24
   zoomOutMax: 16
   blockZoomOverCards: 1
   smoothing: 12
