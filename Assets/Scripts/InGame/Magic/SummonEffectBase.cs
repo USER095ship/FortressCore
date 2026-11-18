@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public abstract class SummonEffectBase : MonoBehaviour, ICardEffect, ILevelAware
+public abstract class SummonEffectBase : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
 {
     [Header("レベルごとの強化(Lv1, Lv2, Lv3の順)")]
     [Tooltip("レベルごとに別のPrefabを出したいとき用。空の欄は、基本のPrefabを使う")]
@@ -19,6 +19,35 @@ public abstract class SummonEffectBase : MonoBehaviour, ICardEffect, ILevelAware
     public void SetLevel(int newLevel)
     {
         level = Mathf.Max(1, newLevel);
+    }
+
+    /// <summary>
+    /// 説明文に出せる数値。{hp}:最大HP {attack}:攻撃力
+    /// </summary>
+    public System.Collections.Generic.Dictionary<string, string> GetStats(int lv)
+    {
+        var stats = new System.Collections.Generic.Dictionary<string, string>();
+
+        GameObject prefab = LevelUtil.Pick(prefabByLevel, lv, BasePrefab);
+        if(prefab == null)
+        {
+            return stats;
+        }
+
+        Health health = prefab.GetComponentInChildren<Health>(true);
+        if(health != null)
+        {
+            stats["hp"] = Mathf.RoundToInt(health.maxHP * LevelUtil.Pick(hpMultiplierByLevel, lv)).ToString();
+        }
+
+        float attackMultiplier = LevelUtil.Pick(attackMultiplierByLevel, lv);
+        Attack attack = prefab.GetComponentInChildren<Attack>(true);
+        if(attack != null)
+        {
+            stats["attack"] = Mathf.RoundToInt(attack.BaseDamage * attackMultiplier).ToString();
+        }
+
+        return stats;
     }
     
     public IEnumerator Activate(Transform caster, DropPlace field, Vector3 targetPosition)
