@@ -1,192 +1,102 @@
+ï»¿using System;
 using UnityEngine;
-using UnityEngine.Rendering;
 
+/// <summary>
+/// ä¸€å®šé–“éš”ã§æ•µã‚’ç”Ÿæˆã™ã‚‹ã‚¯ãƒ©ã‚¹
+/// æ•µã®ç¨®é¡ã”ã¨ã®è¨­å®šã¯Inspectorã®ãƒªã‚¹ãƒˆã§ç®¡ç†ã™ã‚‹
+/// </summary>
 public class EnemyGenerator : MonoBehaviour
 {
-    [Header("Enemy_Soldier_Prefab")]
-    [SerializeField]
-    private GameObject enemySoldierPrefab;
+    /// <summary>
+    /// æ•µ1ç¨®é¡ã¶ã‚“ã®ç”Ÿæˆè¨­å®š
+    /// </summary>
+    [Serializable]
+    private class EnemySpawnSetting
+    {
+        //ãƒ­ã‚°è¡¨ç¤ºç”¨ã®åå‰
+        public string enemyName = "Enemy";
 
-    [Header("Enemy_Giant_Prefab")]
-    [SerializeField]
-    private GameObject enemyGiantPrefab;
+        public GameObject prefab;
 
-    [Header("Enemy_Mage_Prefab")]
-    [SerializeField]
-    private GameObject enemyMagePrefab;
+        //ç”Ÿæˆé–“éš”(ç§’)
+        public float spawnInterval = 10f;
+
+        //ç”Ÿæˆã™ã‚‹ãŸã³ã«é–“éš”ã¸åŠ ç®—ã™ã‚‹ç§’æ•°(å†ç”Ÿæˆã‚’é…ã‚‰ã›ã‚‹)
+        public float intervalIncrease = 0f;
+
+        //Startæ™‚ã«1ä½“ç”Ÿæˆã™ã‚‹ã‹
+        public bool spawnOnStart = false;
+
+        //çµŒéæ™‚é–“(Inspectorã«ã¯å‡ºã•ãªã„)
+        [NonSerialized]
+        public float timer = 0f;
+    }
 
     [Header("Spawn_Point")]
     [SerializeField]
     private Transform spawnPoint;
 
-    // ƒ\ƒ‹ƒWƒƒ[‚Ì¶¬ŠÔŠu
-    [Header("Soldier_Spawn_Interval")]
+    [Header("Enemy_Spawn_Settings")]
     [SerializeField]
-    private float soldierSpawnInterval = 10f;
+    private EnemySpawnSetting[] spawnSettings =
+    {
+        new EnemySpawnSetting { enemyName = "EnemySoldier", spawnInterval = 10f, intervalIncrease = 0f,  spawnOnStart = true },
+        new EnemySpawnSetting { enemyName = "EnemyGiant",   spawnInterval = 43f, intervalIncrease = 10f },
+        new EnemySpawnSetting { enemyName = "EnemyMage",    spawnInterval = 17f, intervalIncrease = 5f },
+    };
 
-    private float soldierSpawnTimer = 0f;
-
-    // ‹l‚Ì¶¬ŠÔŠu
-    [Header("Giant_Spawn_Interval")]
-    [SerializeField]
-    private float giantSpawnInterval = 43f;
-    private float giantSpawnTimer = 0f;
-
-    // –‚–@g‚¢‚Ì¶¬ŠÔŠu
-    [Header("Mage_Spawn_Interval")]
-    [SerializeField]
-    private float mageSpawnInterval = 17f;
-    private float mageSpawnTimer = 0f;
-
-
-    // UnityƒCƒxƒ“ƒg
+    // Unityã‚¤ãƒ™ãƒ³ãƒˆ
 
     private void Start()
     {
-        SpawnEnemySoldier();
+        foreach (EnemySpawnSetting setting in spawnSettings)
+        {
+            if (setting.spawnOnStart)
+            {
+                Spawn(setting);
+            }
+        }
     }
 
     private void Update()
     {
-        soldierSpawnTimer += Time.deltaTime;
-        giantSpawnTimer += Time.deltaTime;
-        mageSpawnTimer += Time.deltaTime;
-
-
-        // Œo‰ßŠÔ‚ğ‘«‚µ‚Ä‚¢‚Á‚ÄƒCƒ“ƒ^[ƒoƒ‹‚ğ’´‚¦‚½‚ç¶¬‚·‚é•û®
-        if (soldierSpawnTimer > soldierSpawnInterval)
+        // çµŒéæ™‚é–“ã‚’è¶³ã—ã¦ã„ã£ã¦ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«ã‚’è¶…ãˆãŸã‚‰ç”Ÿæˆã™ã‚‹æ–¹å¼
+        foreach (EnemySpawnSetting setting in spawnSettings)
         {
-            soldierSpawnTimer = 0f;
+            setting.timer += Time.deltaTime;
 
-            SpawnEnemySoldier();
+            if (setting.timer <= setting.spawnInterval)
+            {
+                continue;
+            }
 
+            setting.timer = 0f;
+            setting.spawnInterval += setting.intervalIncrease;
+
+            Spawn(setting);
         }
-
-        if (giantSpawnTimer > giantSpawnInterval)
-        {
-            giantSpawnTimer = 0f;
-
-            // Ä¶¬‚ğ’x‚ç‚¹‚é
-            giantSpawnInterval = giantSpawnInterval + 10f;
-
-            SpawnEnemyGiant();
-        }
-
-        if (mageSpawnTimer > mageSpawnInterval)
-        {
-            mageSpawnTimer = 0f;
-
-            // Ä¶¬‚ğ’x‚ç‚¹‚é
-            mageSpawnInterval = mageSpawnInterval + 5f;
-
-            SpawnEnemyMage();
-        }
-
-        return;
-    }
-
-
-    /// <summary>
-    /// EnemySoldier‚ğ¶¬‚·‚éƒƒ\ƒbƒh
-    /// </summary>
-    private void SpawnEnemySoldier()
-    {
-        if (enemySoldierPrefab == null)
-        {
-            Debug.LogError(
-                $"{name} : EnemySoldier‚ÌPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-            );
-
-            return;
-        }
-
-        if (spawnPoint == null)
-        {
-            Debug.LogError(
-                $"{name} : SpawnPoint‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-            );
-
-            return;
-        }
-
-        // Unity‚ª—pˆÓ‚µ‚½Prefab‚©‚çÀÛ‚ÌGameObject‚ğì‚éƒƒ\ƒbƒh
-        Instantiate(
-            enemySoldierPrefab,
-            spawnPoint.position,
-            spawnPoint.rotation
-        );
-
-        Debug.Log(
-            $"{name} : EnemySoldier‚ğ¶¬‚µ‚Ü‚µ‚½B"
-        );
     }
 
     /// <summary>
-    ///EnemyGiant‚ğ¶¬‚·‚éƒƒ\ƒbƒh
+    /// è¨­å®šã«å¾“ã£ã¦æ•µã‚’1ä½“ç”Ÿæˆã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
     /// </summary>
-    private void SpawnEnemyGiant()
+    private void Spawn(EnemySpawnSetting setting)
     {
-        if (enemyGiantPrefab == null)
+        if (setting.prefab == null)
         {
-            Debug.LogError(
-                $"{name} : EnemyGiant‚ÌPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-            );
-
+            Debug.LogError($"{name} : {setting.enemyName}ã®PrefabãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
             return;
         }
 
         if (spawnPoint == null)
         {
-            Debug.LogError(
-                $"{name} : SpawnPoint‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-            );
-
+            Debug.LogError($"{name} : SpawnPointãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
             return;
         }
 
-        // Unity‚ª—pˆÓ‚µ‚½Prefab‚©‚çÀÛ‚ÌGameObject‚ğì‚éƒƒ\ƒbƒh
-        Instantiate(
-            enemyGiantPrefab,
-            spawnPoint.position,
-            spawnPoint.rotation
-        );
+        // UnityãŒç”¨æ„ã—ãŸPrefabã‹ã‚‰å®Ÿéš›ã®GameObjectã‚’ä½œã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
+        Instantiate(setting.prefab, spawnPoint.position, spawnPoint.rotation);
 
-        Debug.Log(
-            $"{name} : EnemyGiant‚ğ¶¬‚µ‚Ü‚µ‚½B"
-        );
+        Debug.Log($"{name} : {setting.enemyName}ã‚’ç”Ÿæˆã—ã¾ã—ãŸã€‚");
     }
-
-
-    private void SpawnEnemyMage()
-    {
-        if (enemyMagePrefab == null)
-        {
-            Debug.LogError(
-                $"{name} : EnemyMage‚ÌPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-            );
-
-            return;
-        }
-
-        if (spawnPoint == null)
-        {
-            Debug.LogError(
-                $"{name} : SpawnPoint‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-            );
-
-            return;
-        }
-
-        // Unity‚ª—pˆÓ‚µ‚½Prefab‚©‚çÀÛ‚ÌGameObject‚ğì‚éƒƒ\ƒbƒh
-        Instantiate(
-            enemyMagePrefab,
-            spawnPoint.position,
-            spawnPoint.rotation
-        );
-
-        Debug.Log(
-            $"{name} : EnemyMage‚ğ¶¬‚µ‚Ü‚µ‚½B"
-        );
-    }
-
 }

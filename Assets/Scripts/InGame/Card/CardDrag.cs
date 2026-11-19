@@ -70,6 +70,17 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
     public bool IsConsumed { get; private set; }        // 発動に使われたか
 
+    // 11/18追加
+    [Header("Appear_SE")]
+    [SerializeField]
+    protected AudioClip AppearSE;     // 当たった音
+
+    [SerializeField, Range(0f, 1f)]
+    protected float seVolume = 1f;
+
+    // ButtleSEに追加してください、これ以上の追加は不要です
+    public SEType type => SEType.Battle;
+
 
     void Awake()
     {
@@ -216,7 +227,9 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
             StartCoroutine(PlayMagicEffect());
 
-            // SE追加
+            // SEを流す
+            PlaySE(AppearSE);
+
         }
 
         else
@@ -444,5 +457,27 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         if (!IsDragging && !isPlayingnow) return;
 
         Destroy(gameObject);
+    }
+
+
+    /// <summary>
+    /// バトルSE用
+    /// プロパティでバトルタイプを持たせる
+    /// SEを出すためのメソッド、BGMMangerの同名のメソッドを使用する
+    /// </summary>
+    /// <param name="clip">使用するSE</param>
+    protected void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        if (SoundManager.Instance == null)
+        {
+            return;
+        }
+
+        SoundManager.Instance.PlaySE(clip, seVolume, type);
     }
 }

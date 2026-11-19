@@ -470,6 +470,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4978451503377320728}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2061495993544203388}
   m_SourcePrefab: {fileID: 100100000, guid: 626f80995c757af449bd5a719b60fd3a, type: 3}
 --- !u!4 &7844129943320522776 stripped
 Transform:
@@ -603,6 +606,8 @@ MonoBehaviour:
   deathEffectPrefab: {fileID: 4277527045646498409, guid: 430fa8691b434b449a89eaa43278d538, type: 3}
   effectLifeTime: 2
   currentHP: 0
+  deathSE: {fileID: 8300000, guid: f6d9a991ce83c9c40997e9b7fa9ae65a, type: 3}
+  seVolume: 1
   bounty: 150
   dropCard: 1
 --- !u!114 &-623049135294584491
@@ -638,3 +643,20 @@ MonoBehaviour:
   checkInterval: 0.1
   skipTowers: 1
   excludeRenderers: []
+--- !u!114 &2061495993544203388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8768288040511156865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc7e2620d2e784c498fb107d8feda60f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stunnable
+  disableAllOtherScripts: 1
+  keepEnabled: []
+  disableWhileStunned: []
+  hitSE: {fileID: 8300000, guid: d998d8bca6d37d54694aced4c25f98dc, type: 3}
+  seVolume: 1

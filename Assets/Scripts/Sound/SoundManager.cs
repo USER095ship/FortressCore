@@ -1,33 +1,14 @@
 ﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Audio;
-
-/// <summary>
-/// 音量の種類。AudioMixerの公開パラメータ名と対応する
-/// </summary>
-public enum VolumeType
-{
-    Master,
-    BGM,
-    BattleSE,
-    SystemSE,
-}
-
-/// <summary>
-/// SEの種類。再生するAudioSource(=Mixerグループ)を切り替える
-/// </summary>
-public enum SEType
-{
-    System,
-    Battle,
-}
+using UnityEngine.SceneManagement;
 
 
-public class BGMManager : MonoBehaviour
+public class SoundManager : MonoBehaviour
 {
     // 他のスクリプトからBGMManagerにアクセスするためのインスタンス
-    public static BGMManager Instance { get; private set; }
+    public static SoundManager Instance { get; private set; }
 
     [System.Serializable]
     public class SceneBGM
@@ -77,6 +58,13 @@ public class BGMManager : MonoBehaviour
     private AudioSource battleSeSource; // 戦闘中に使うSE用AudioSource
     private AudioSource systemSeSource; // システムSE用AudioSource
 
+    //　仕様頻度が高いSEを設定して専用のメソッドで呼び出す
+    [Header("FrequentlySE")]
+    [SerializeField]
+    private AudioClip decideSE;   // 決定音をInspectorで登録
+
+    [SerializeField]
+    private AudioClip StartSE;   // スタート音をInspectorで登録
 
     private void Awake()
     {
@@ -89,7 +77,7 @@ public class BGMManager : MonoBehaviour
             return;
         }
         // 上記のチェックに用いる
-        // BGMManager.Instance.ChangeBGM();という形で呼び出したい
+        // SoundManager.Instance.ChangeBGM();という形で呼び出したい
         Instance = this;
 
         // シーンを跨いでも残す
@@ -221,11 +209,14 @@ public class BGMManager : MonoBehaviour
         while (timer < duration)
         {
             timer += Time.unscaledDeltaTime;
+            // 計算結果を0以上1f以下の範囲に収める
             float rate = Mathf.Clamp01(timer / duration);
+
             for (int index = 0; index < sources.Length; index++)
             {
                 sources[index].volume = Mathf.Lerp(startVolumes[index], 0f, rate);
             }
+
             yield return null;
         }
 
@@ -254,6 +245,22 @@ public class BGMManager : MonoBehaviour
             : systemSeSource;
 
         source.PlayOneShot(clip, seVolume * volumeScale);
+    }
+
+    /// <summary>
+    /// 決定SEを鳴らす(引数なしで呼べる)
+    /// </summary>
+    public void PlayDecideSE()
+    {
+        PlaySE(decideSE);
+    }
+
+    /// <summary>
+    /// StartSEを鳴らす(引数なしで呼べる)
+    /// </summary>
+    public void PlayStartSE()
+    {
+        PlaySE(StartSE);
     }
 
     // ---------------------------------------------------------------

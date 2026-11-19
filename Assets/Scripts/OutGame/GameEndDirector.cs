@@ -156,8 +156,8 @@ public class GameEndDirector : MonoBehaviour
     private IEnumerator Sequence(TowerEffects target, bool playerLost)
     {
         // BGMを止める
-        if (BGMManager.Instance != null) { 
-            BGMManager.Instance.Stop(3f); 
+        if (SoundManager.Instance != null) { 
+            SoundManager.Instance.Stop(3f); 
         }
 
         // 他のゲームロジックを止める

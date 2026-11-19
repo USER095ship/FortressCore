@@ -1,39 +1,49 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 public class Health : MonoBehaviour
 {
-    //‘Ì—Íİ’è
+    //ä½“åŠ›è¨­å®š
     [Header("Maximum_Health")]
     public int maxHP = 100;
 
-    // HPƒQ[ƒW
+    // HPã‚²ãƒ¼ã‚¸
     [Header("HPgauge")]
     [SerializeField]
     private Image hpBar;
 
-    // €–SƒGƒtƒFƒNƒg
+    // æ­»äº¡æ™‚ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
     [Header("DeathEffect")]
     [SerializeField]
-    private GameObject deathEffectPrefab;   // ƒp[ƒeƒBƒNƒ‹‚ÌƒvƒŒƒnƒu
+    private GameObject deathEffectPrefab;   // ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ã®ãƒ—ãƒ¬ãƒãƒ–
     [SerializeField]
-    private float effectLifeTime = 2f;      // ƒGƒtƒFƒNƒg‚ğÁ‚·‚Ü‚Å‚Ì•b”
+    private float effectLifeTime = 2f;      // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æ¶ˆã™ã¾ã§ã®ç§’æ•°
 
     protected Wallet wallet;
 
     protected DeckManager deckManager;
 
-    //Œ»İ‘Ì—Í
+    //ç¾åœ¨ä½“åŠ›
     public int currentHP;
 
-    // “ñd‚É€–Sˆ—‚ª‘–‚é‚Ì‚ğ–h‚®
+    // äºŒé‡ã«æ­»äº¡å‡¦ç†ãŒèµ°ã‚‹ã®ã‚’é˜²ã
     private bool isDead = false;
+
+    [Header("SE")]
+    [SerializeField]
+    private AudioClip deathSE;
+    [SerializeField, Range(0f, 1f)]
+    private float seVolume = 1f;
+    // ButtleSEã«è¿½åŠ ã—ã¦ãã ã•ã„ã€ã“ã‚Œä»¥ä¸Šã®è¿½åŠ ã¯ä¸è¦ã§ã™
+    public SEType type => SEType.Battle;
+
+
 
     private void Awake()
     {
-        // Å‘åHP‚ğŒ»İHP‚Éİ’è
+        // æœ€å¤§HPã‚’ç¾åœ¨HPã«è¨­å®š
         currentHP = maxHP;
 
-        // HPƒQ[ƒW‚ğXV
+        // HPã‚²ãƒ¼ã‚¸ã‚’æ›´æ–°
         UpdateHPBar();
 
         if(wallet == null)
@@ -53,25 +63,25 @@ public class Health : MonoBehaviour
 
 
     /// <summary>
-    /// UŒ‚‚ğ—^‚¦‚éƒXƒNƒŠƒvƒg‚©‚çŒÄ‚Ño‚³‚êƒ_ƒ[ƒW‚ğó‚¯‚é
+    /// æ”»æ’ƒã‚’ä¸ãˆã‚‹ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‹ã‚‰å‘¼ã³å‡ºã•ã‚Œãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å—ã‘ã‚‹
     /// </summary>
     public virtual void Damage(int damage)
     {
         if (isDead) return;
 
-        // ƒ_ƒ[ƒW•ªHP‚ğŒ¸‚ç‚·
+        // ãƒ€ãƒ¡ãƒ¼ã‚¸åˆ†HPã‚’æ¸›ã‚‰ã™
         currentHP -= damage;
 
-        // currentHP‚Æ0‚ğ”ä‚×‚ÄA‘å‚«‚¢•û‚ğ•Ô‚·‚Ì‚Å‘Ì—Í‚ª0–¢–‚É‚È‚ç‚È‚¢
+        // currentHPã¨0ã‚’æ¯”ã¹ã¦ã€å¤§ãã„æ–¹ã‚’è¿”ã™ã®ã§ä½“åŠ›ãŒ0æœªæº€ã«ãªã‚‰ãªã„
         currentHP = Mathf.Max(currentHP, 0);
 
-        // HPƒQ[ƒW‚ğXV
+        // HPã‚²ãƒ¼ã‚¸ã‚’æ›´æ–°
         UpdateHPBar();
 
-        //•¶š—ñ•âŠÔ...•¶š—ñ‚Ì’†‚É•Ï”‚â®‚ğ’¼Ú–„‚ß‚İAÀs‚É‚»‚Ì•”•ª‚ğÀÛ‚Ì’l‚É’u‚«Š·‚¦‚Ä1‚Â‚Ì•¶š—ñ‚É‚·‚éd‘g‚İ
+        //æ–‡å­—åˆ—è£œé–“...æ–‡å­—åˆ—ã®ä¸­ã«å¤‰æ•°ã‚„å¼ã‚’ç›´æ¥åŸ‹ã‚è¾¼ã¿ã€å®Ÿè¡Œæ™‚ã«ãã®éƒ¨åˆ†ã‚’å®Ÿéš›ã®å€¤ã«ç½®ãæ›ãˆã¦1ã¤ã®æ–‡å­—åˆ—ã«ã™ã‚‹ä»•çµ„ã¿
         Debug.Log($"{name} HP : {currentHP}");
 
-        //‘Ì—Í‚ª‚O‚Ìê‡A“G‚Íƒ}ƒl[‚ğ“n‚µ‚ÄAÁ‹‚·‚é
+        //ä½“åŠ›ãŒï¼ã®å ´åˆã€æ•µã¯ãƒãƒãƒ¼ã‚’æ¸¡ã—ã¦ã€æ¶ˆå»ã™ã‚‹
         if (currentHP <= 0)
         {
             isDead = true;
@@ -87,30 +97,33 @@ public class Health : MonoBehaviour
     }
 
     /// <summary>
-    /// €–S‚ÌƒGƒtƒFƒNƒg‚ÆSE‚ğÄ¶‚·‚é
+    /// æ­»äº¡æ™‚ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã¨SEã‚’å†ç”Ÿã™ã‚‹
     /// </summary>
     protected virtual void PlayDeathEffect()
     {
         if (deathEffectPrefab != null)
         {
-            // ©•ª‚ÌˆÊ’u‚ÉƒGƒtƒFƒNƒg‚ğ¶¬(©•ª‚Ìq‚É‚Í‚µ‚È‚¢)
-            // Œü‚«‚ğw’è‚µ‚È‚¢
-            GameObject effect = Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
+            // è‡ªåˆ†ã®ä½ç½®ã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆ(è‡ªåˆ†ã®å­ã«ã¯ã—ãªã„)
+            // å‘ãã‚’æŒ‡å®šã—ãªã„
+            GameObject effect = Instantiate(deathEffectPrefab, transform.position, deathEffectPrefab.transform.rotation);
 
-            // ˆê’èŠÔŒã‚ÉƒGƒtƒFƒNƒg©‘Ì‚àÁ‚·
+            // SEè¿½åŠ 
+            PlaySE(deathSE);
+
+            // ä¸€å®šæ™‚é–“å¾Œã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆè‡ªä½“ã‚‚æ¶ˆã™
             Destroy(effect, effectLifeTime);
         }
     }
     /// <summary>
-    /// ‘Ì—Í‚ğ‰ñ•œ‚·‚éˆ—‚Å‚·
+    /// ä½“åŠ›ã‚’å›å¾©ã™ã‚‹å‡¦ç†ã§ã™
     /// </summary>
     public void Heal(int power)
     {
-        currentHP += power;              // health “à‚Ì•Ï” currentHP(Œ»İ‘Ì—Í) ‚É healPower ‚ğ‘«‚·(‰ñ•œ‚·‚é)
-        if (currentHP > maxHP)         // ‚à‚µ maxHP(Å‘å‘Ì—Í) ‚ğ‰z‚µ‚½ê‡‚Í maxHP ‚Æ“¯‚¶‘Ì—Í‚É‚µ‚Ü‚·
+        currentHP += power;              // health å†…ã®å¤‰æ•° currentHP(ç¾åœ¨ä½“åŠ›) ã« healPower ã‚’è¶³ã™(å›å¾©ã™ã‚‹)
+        if (currentHP > maxHP)         // ã‚‚ã— maxHP(æœ€å¤§ä½“åŠ›) ã‚’è¶Šã—ãŸå ´åˆã¯ maxHP ã¨åŒã˜ä½“åŠ›ã«ã—ã¾ã™
         {
             currentHP = maxHP;
-            Debug.Log("Å‘åHP‚ğ‰z‚µ‚Ä‚Ì‰ñ•œ‚É‚È‚è‚Ü‚µ‚½");
+            Debug.Log("æœ€å¤§HPã‚’è¶Šã—ã¦ã®å›å¾©ã«ãªã‚Šã¾ã—ãŸ");
         }
         UpdateHPBar();
         Debug.Log($"[HealEffect]{name} HP : {currentHP}");
@@ -118,22 +131,22 @@ public class Health : MonoBehaviour
     }
 
     /// <summary>
-    /// HPƒQ[ƒW‚ğXV‚·‚é
+    /// HPã‚²ãƒ¼ã‚¸ã‚’æ›´æ–°ã™ã‚‹
     /// </summary>
     public void UpdateHPBar()
     {
-        // HPƒo[‚ªİ’è‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+        // HPãƒãƒ¼ãŒè¨­å®šã•ã‚Œã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
         if (hpBar == null)
             return;
 
-        // Å‘åHP‚ª0ˆÈ‰º‚È‚ç‰½‚à‚µ‚È‚¢
+        // æœ€å¤§HPãŒ0ä»¥ä¸‹ãªã‚‰ä½•ã‚‚ã—ãªã„
         if (maxHP <= 0)
             return;
 
-        // HP‚ÌŠ„‡‚ğŒvZ
+        // HPã®å‰²åˆã‚’è¨ˆç®—
         float hpRate = (float)currentHP / maxHP;
 
-        // HPƒQ[ƒW‚ÉŠ„‡‚ğİ’è
+        // HPã‚²ãƒ¼ã‚¸ã«å‰²åˆã‚’è¨­å®š
         hpBar.fillAmount = hpRate;
     }
 
@@ -144,5 +157,26 @@ public class Health : MonoBehaviour
     protected virtual void MoneyDrop()
     {
 
+    }
+
+    /// <summary>
+    /// ãƒãƒˆãƒ«SEç”¨
+    /// ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã§ãƒãƒˆãƒ«ã‚¿ã‚¤ãƒ—ã‚’æŒãŸã›ã‚‹
+    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹ 
+    /// </summary>
+    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
+    private void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        if (SoundManager.Instance == null)
+        {
+            return;
+        }
+
+        SoundManager.Instance.PlaySE(clip, seVolume, type);
     }
 }

@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject playerHand;
     [SerializeField] private GameObject dropPlace;
     [SerializeField] private GameObject enemyGenerator;
+    [SerializeField] private GameObject allyGenerator;
     [SerializeField] private GameObject moneyUI;
     [SerializeField] private GameObject nightTimeline;
     [SerializeField] private GameObject hpBarAllyMainTower;
@@ -83,6 +84,7 @@ public class GameManager : MonoBehaviour
         startNightButton.SetActive(true);
         dropPlace.SetActive(false);
         enemyGenerator.SetActive(false);
+        allyGenerator.SetActive(false);
 
         // 必要分
         currentState = GameState.Playing;
@@ -158,7 +160,7 @@ public class GameManager : MonoBehaviour
         deckManager.ResetDeck();
 
         // BGM変更を追加しました
-        BGMManager.Instance.ChangeBGM(DayTime);
+        SoundManager.Instance.ChangeBGM(DayTime);
 
         if (nightCameraController != null) nightCameraController.End();
 
@@ -182,9 +184,10 @@ public class GameManager : MonoBehaviour
         deckUI.Close();
 
         enemyGenerator.SetActive(true);
+        allyGenerator.SetActive(true);
 
         // BGM変更を追加しました
-        BGMManager.Instance.ChangeBGM(NightTime);
+        SoundManager.Instance.ChangeBGM(NightTime);
 
         MoveCamera(nightCameraPosition, nightCameraRotation);
         if (nightCameraController != null) nightCameraController.Begin(nightCameraPosition);
@@ -197,6 +200,7 @@ public class GameManager : MonoBehaviour
     {
         deckManager.ReturnHandToDeck();
         enemyGenerator.SetActive(false);
+        allyGenerator.SetActive(false);
 
         EnemyDestroy();
         AllyDestroy();

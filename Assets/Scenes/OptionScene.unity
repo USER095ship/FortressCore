@@ -3151,7 +3151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b33d7536347f7be49825b7634dcb3bf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OptionVolumeSlider
-  volumeType: 2
+  volumeType: 3
   valueText: {fileID: 850150865}
 --- !u!114 &1221247341
 MonoBehaviour:

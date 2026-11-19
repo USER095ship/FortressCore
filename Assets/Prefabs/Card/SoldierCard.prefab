@@ -188,6 +188,8 @@ MonoBehaviour:
   zoomHoldTime: 0.5
   dragScale: 0.6
   magicEffectPrefab: {fileID: 7733088767915612264, guid: 4f450126458e01841b035036879ad0ab, type: 3}
+  AppearSE: {fileID: 8300000, guid: 998a4518929e5c5438470d6c0fa1f25b, type: 3}
+  seVolume: 1
 --- !u!114 &8374462443227981102
 MonoBehaviour:
   m_ObjectHideFlags: 0

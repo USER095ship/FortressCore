@@ -31,6 +31,17 @@ public class Stunnable : MonoBehaviour
 
     public bool IsStunned => isStunned;
 
+    // 11/18追加
+    [Header("SE")]
+    [SerializeField]
+    protected AudioClip hitSE;     // 当たった音
+
+    [SerializeField, Range(0f, 1f)]
+    protected float seVolume = 1f;
+
+    // ButtleSEに追加してください、これ以上の追加は不要です
+    public SEType type => SEType.Battle;
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -57,7 +68,8 @@ public class Stunnable : MonoBehaviour
             SpawnEffect(effectPrefab, effectOffset);
         }
 
-        // SE追加
+        // SEを流す
+        PlaySE(hitSE);
 
     }
 
@@ -167,5 +179,27 @@ public class Stunnable : MonoBehaviour
     {
         if (currentEffect != null) Destroy(currentEffect);
         currentEffect = null;
+    }
+
+
+    /// <summary>
+    /// バトルSE用
+    /// プロパティでバトルタイプを持たせる
+    /// SEを出すためのメソッド、BGMMangerの同名のメソッドを使用する
+    /// </summary>
+    /// <param name="clip">使用するSE</param>
+    protected void PlaySE(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        if (SoundManager.Instance == null)
+        {
+            return;
+        }
+
+        SoundManager.Instance.PlaySE(clip, seVolume, type);
     }
 }

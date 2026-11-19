@@ -26,7 +26,7 @@ public class OptionVolumeSlider : MonoBehaviour
 
     private void OnEnable()
     {
-        if (BGMManager.Instance == null)
+        if (SoundManager.Instance == null)
         {
             // Bootシーンを経由せずOptionシーンを直接再生した場合
             Debug.LogWarning("BGMManagerが見つかりません。BootSceneから起動してください。");
@@ -34,7 +34,7 @@ public class OptionVolumeSlider : MonoBehaviour
         }
 
         // 保存されている値をcurrentへ
-        float current = BGMManager.Instance.GetVolume(volumeType);
+        float current = SoundManager.Instance.GetVolume(volumeType);
 
         // イベントを通知しないでスライダーに反映
         slider.SetValueWithoutNotify(current);
@@ -49,18 +49,18 @@ public class OptionVolumeSlider : MonoBehaviour
     {
         slider.onValueChanged.RemoveListener(OnValueChanged);
 
-        if (BGMManager.Instance != null)
+        if (SoundManager.Instance != null)
         {
-            BGMManager.Instance.SaveVolumes();
+            SoundManager.Instance.SaveVolumes();
         }
     }
 
     private void OnValueChanged(float value)
     {
-        if (BGMManager.Instance == null)
+        if (SoundManager.Instance == null)
             return;
 
-        BGMManager.Instance.SetVolume(volumeType, value);
+        SoundManager.Instance.SetVolume(volumeType, value);
 
         UpdateText(value);
     }

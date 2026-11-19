@@ -313,12 +313,16 @@ public class Attack : MonoBehaviour
     protected void PlaySE(AudioClip clip)
     {
         if (clip == null)
+        {
             return;
+        }
 
-        if (BGMManager.Instance == null)
+        if (SoundManager.Instance == null)
+        {
             return;
+        }
 
-        BGMManager.Instance.PlaySE(clip, seVolume, type);
+        SoundManager.Instance.PlaySE(clip, seVolume, type);
     }
 
     // GameObjectが選択されているとき

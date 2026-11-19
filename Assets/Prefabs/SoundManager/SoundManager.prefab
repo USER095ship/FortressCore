@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 311347185033033344}
   - component: {fileID: 5337755594579941743}
   m_Layer: 0
-  m_Name: BGMManager
+  m_Name: SoundManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41,13 +41,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 8874791081580652292}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 903a2fe4ef77d284f8ccb71b0e19253d, type: 3}
+  m_Script: {fileID: 11500000, guid: b6f31564d83f4ae4d8323fe4ba489a8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BGMManager
-  sceneBgms:
-  - sceneName: TitleScene
-    clip: {fileID: 8300000, guid: d212885cb1269d14c9f6a4d019edbd08, type: 3}
-  - sceneName: GameScene
-    clip: {fileID: 8300000, guid: 951212d404ec40b4fa30653c6adc95a2, type: 3}
+  sceneBgms: []
   fadeDuration: 2
   targetVolume: 0.7
+  seVolume: 1
+  audioMixer: {fileID: 24100000, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+  bgmMixerGroup: {fileID: -5341867325102748837, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+  battleSeMixerGroup: {fileID: -3945218991668172228, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+  systemSeMixerGroup: {fileID: -3692133857627643876, guid: 6be538d88cdae6241917303f21a39e24, type: 2}
+  decideSE: {fileID: 8300000, guid: 4121ef60e3e34dc48b3d3133e1dc32f2, type: 3}
+  StartSE: {fileID: 8300000, guid: 06afa2dc9b5c6b74682d8a563073f54b, type: 3}

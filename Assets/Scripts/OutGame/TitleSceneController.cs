@@ -28,9 +28,9 @@ public class TitleSceneController : BaseSceneController
         if (clip == null)
             return;
 
-        if (BGMManager.Instance == null)
+        if (SoundManager.Instance == null)
             return;
 
-        BGMManager.Instance.PlaySE(clip, seVolume);
+        SoundManager.Instance.PlaySE(clip, seVolume);
     }
 }

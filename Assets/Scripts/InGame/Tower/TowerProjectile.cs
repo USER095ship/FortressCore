@@ -125,9 +125,9 @@ public class TowerProjectile : MonoBehaviour
             Destroy(effect, hitEffectDestroyTime);
         }
 
-        if (hitSE != null && BGMManager.Instance != null)
+        if (hitSE != null && SoundManager.Instance != null)
         {
-            BGMManager.Instance.PlaySE(hitSE, seVolume,type);
+            SoundManager.Instance.PlaySE(hitSE, seVolume,type);
         }
 
         // 一連の処理が終われば弾を消す
