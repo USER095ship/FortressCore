@@ -466,7 +466,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerController
   attackRange: 20
   fireRate: 1
-  damage: 10
+  damage: 20
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -491,6 +491,8 @@ MonoBehaviour:
   deathEffectPrefab: {fileID: 141433446842962269, guid: 3c8959c814479054c878acb0efee1b5b, type: 3}
   effectLifeTime: 2
   currentHP: 0
+  deathSE: {fileID: 0}
+  seVolume: 1
   takeDamageInterval: 10
 --- !u!1 &8008629736662068685
 GameObject:
