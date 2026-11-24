@@ -26,10 +26,14 @@ public class TitleSceneController : BaseSceneController
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)
+        {
             return;
+        }
 
         if (SoundManager.Instance == null)
+        {
             return;
+        }
 
         SoundManager.Instance.PlaySE(clip, seVolume);
     }

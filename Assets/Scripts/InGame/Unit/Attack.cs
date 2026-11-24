@@ -123,7 +123,9 @@ public class Attack : MonoBehaviour
     {
         // ターゲットがいなければ何もしない
         if (target == null)
+        {
             return;
+        }
 
 
         // 攻撃タイマーを進める
@@ -132,12 +134,16 @@ public class Attack : MonoBehaviour
 
         // 攻撃範囲外なら何もしない
         if (!InRange())
+        {
             return;
+        }
 
 
         // 攻撃間隔に達していなければ何もしない
         if (attackTimer < attackInterval)
+        {
             return;
+        }
 
 
         // タイマーをリセット
@@ -161,7 +167,9 @@ public class Attack : MonoBehaviour
     {
         // ターゲットがいなければ攻撃範囲外
         if (target == null)
+        {
             return false;
+        }
 
 
         // Unitの前方にBoxを作る
@@ -204,7 +212,9 @@ public class Attack : MonoBehaviour
     {
         // Animatorがなければ何もしない
         if (animator == null)
+        {
             return;
+        }
 
         // アニメーションを再生
         animator.SetTrigger(AttackHash);
@@ -221,7 +231,9 @@ public class Attack : MonoBehaviour
         // 攻撃開始時のターゲットが
         // すでに消滅している場合は攻撃しない
         if (attackTarget == null)
+        {
             return;
+        }
 
         // 攻撃が当たる瞬間に、まだ範囲内にいるか確認
         if (!InRange())
@@ -262,7 +274,9 @@ public class Attack : MonoBehaviour
     private void PlayHitEffect(Transform hitTarget)
     {
         if (attackEffectPrefab == null)
+        {
             return;
+        }
 
         // 相手のColliderの表面で、自分に一番近い点を当たった位置にする
         Vector3 hitPosition;

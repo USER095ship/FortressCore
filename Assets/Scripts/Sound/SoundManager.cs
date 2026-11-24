@@ -199,6 +199,7 @@ public class SoundManager : MonoBehaviour
         {
             StopCoroutine(fadeRoutine);
         }
+
         fadeRoutine = StartCoroutine(FadeOut(duration));
     }
 
@@ -225,6 +226,7 @@ public class SoundManager : MonoBehaviour
             activeSource.Stop();
             activeSource.volume = 0f;
         }
+
         fadeRoutine = null;
     }
 
@@ -237,7 +239,9 @@ public class SoundManager : MonoBehaviour
     public void PlaySE(AudioClip clip, float volumeScale = 1f, SEType type = SEType.System)
     {
         if (clip == null)
+        {
             return;
+        }
 
         AudioSource source =
             (type == SEType.Battle)
@@ -311,7 +315,9 @@ public class SoundManager : MonoBehaviour
     private void ApplyVolume(VolumeType type, float value)
     {
         if (audioMixer == null)
+        {
             return;
+        }
 
         // スライダーは線形(0〜1)、MixerはdBなので変換する。0は-80dB(無音)扱い
         float decibel =

@@ -12,6 +12,7 @@ public class ButtonDecideSE : MonoBehaviour
         GetComponent<Button>().onClick.AddListener(PlaySE);
     }
 
+    // ボタンを押したらSoundManagerのInstanceから専用のメソッドを呼ぶ
     private void PlaySE()
     {
         if (SoundManager.Instance != null)

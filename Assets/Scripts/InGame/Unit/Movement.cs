@@ -1,22 +1,22 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.AI;
-//NavMeshAgent‚ª‚Â‚¢‚Ä‚¢‚È‚¢ê‡•t—^‚·‚é‘®«
+//NavMeshAgentãŒã¤ã„ã¦ã„ãªã„å ´åˆä»˜ä¸ã™ã‚‹å±æ€§
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(UnitController))]
 public class Movement : MonoBehaviour
 {
-    //NavMeshAgent‚ğ“ü‚ê‚é‚½‚ß‚Ì•Ï”‚ğ—pˆÓ‚·‚é
+    //NavMeshAgentã‚’å…¥ã‚Œã‚‹ãŸã‚ã®å¤‰æ•°ã‚’ç”¨æ„ã™ã‚‹
     private NavMeshAgent agent;
-    //Attack‚ğ“ü‚ê‚é‚½‚ß‚Ì•Ï”‚ğ—pˆÓ‚·‚é
+    //Attackã‚’å…¥ã‚Œã‚‹ãŸã‚ã®å¤‰æ•°ã‚’ç”¨æ„ã™ã‚‹
     private Attack attack;
 
-    // ƒ^[ƒQƒbƒg‚Æó‘Ô‚ğ‚Âi—ß“ƒ
+    // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨çŠ¶æ…‹ã‚’æŒã¤å¸ä»¤å¡”
     private UnitController controller;
 
-    // Œ»İ‚Ìƒ^[ƒQƒbƒg(UnitController‚ª‚Á‚Ä‚¢‚é)
+    // ç¾åœ¨ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ(UnitControllerãŒæŒã£ã¦ã„ã‚‹)
     private Transform target => controller.Target;
 
-    // ƒ^[ƒQƒbƒg‚Ì•ûŒü‚ğŒü‚­‘¬‚³
+    // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æ–¹å‘ã‚’å‘ãé€Ÿã•
     [Header("Rotation")]
     [SerializeField]
     private float rotationSpeed = 10f;
@@ -24,45 +24,44 @@ public class Movement : MonoBehaviour
     //Awake
     private void Awake()
     {
-        //‚±‚ÌGameObject‚É•t‚¢‚Ä‚¢‚éNavMeshAgentƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ“¾‚µ‚ÄAagent‚É“ü‚ê‚é
+        //ã“ã®GameObjectã«ä»˜ã„ã¦ã„ã‚‹NavMeshAgentã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–å¾—ã—ã¦ã€agentã«å…¥ã‚Œã‚‹
         agent = GetComponent<NavMeshAgent>();
 
         controller = GetComponent<UnitController>();
 
-        // NavMeshAgent©g‚É‚æ‚é©“®‰ñ“]‚ğOFF‚É‚·‚é
-        // ‚±‚ê‚É‚æ‚Á‚ÄAUnit‚ÌŒü‚«‚ÍMovement.cs‚¾‚¯‚ªŠÇ—‚·‚é
+        // NavMeshAgentè‡ªèº«ã«ã‚ˆã‚‹è‡ªå‹•å›è»¢ã‚’OFFã«ã™ã‚‹
+        // ã“ã‚Œã«ã‚ˆã£ã¦ã€Unitã®å‘ãã¯Movement.csã ã‘ãŒç®¡ç†ã™ã‚‹
         agent.updateRotation = false;
     }
 
     //Start
     private void Start()
     {
-        //‚±‚ÌGameObject‚É•t‚¢‚Ä‚¢‚éAttackƒXƒNƒŠƒvƒg‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ“¾‚µ‚ÄAattack‚É“ü‚ê‚é
+        //ã“ã®GameObjectã«ä»˜ã„ã¦ã„ã‚‹Attackã‚¹ã‚¯ãƒªãƒ—ãƒˆã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–å¾—ã—ã¦ã€attackã«å…¥ã‚Œã‚‹
         attack = GetComponent<Attack>();
     }
 
     private void Update()
     {
-        //‚à‚µtarget‚ª‚¢‚È‚©‚Á‚½‚çI—¹
+        //ã‚‚ã—targetãŒã„ãªã‹ã£ãŸã‚‰çµ‚äº†
         if (target == null)
+        {
             return;
+        }
 
-        // ƒ^[ƒQƒbƒg‚Ì•ûŒü‚ğŒü‚­
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æ–¹å‘ã‚’å‘ã
         RotateToTarget();
 
-        //target‚ª‚¢‚½‚çA©g‚ğtarget‚ÌÀ•W‚Ü‚ÅˆÚ“®‚³‚¹‚é
-        agent.SetDestination(target.position); 
+        //targetãŒã„ãŸã‚‰ã€è‡ªèº«ã‚’targetã®åº§æ¨™ã¾ã§ç§»å‹•ã•ã›ã‚‹
+        agent.SetDestination(target.position);
 
-        //‚à‚µUŒ‚”ÍˆÍ“à‚È‚çˆÚ“®‚ğ~‚ß‚é
+        //ã‚‚ã—æ”»æ’ƒç¯„å›²å†…ãªã‚‰ç§»å‹•ã‚’æ­¢ã‚ã‚‹
         if (attack.InRange())
         {
             agent.isStopped = true;
 
-       //     Debug.Log(
-       //    $"{name} : UŒ‚”ÍˆÍ“à‚È‚Ì‚Å’â~"
-       //);
         }
-        //‚à‚µUŒ‚”ÍˆÍŠO‚È‚çˆÚ“®‚³‚¹‚é
+        //ã‚‚ã—æ”»æ’ƒç¯„å›²å¤–ãªã‚‰ç§»å‹•ã•ã›ã‚‹
         else
         {
             agent.isStopped = false;
@@ -70,41 +69,37 @@ public class Movement : MonoBehaviour
             bool result =
       agent.SetDestination(target.position);
 
-
-            //Debug.Log(
-            //    $"{name} : " +
-            //    $"target={target.name}, " +
-            //    $"SetDestination={result}, "
-            //);
         }
     }
 
 
     /// <summary>
-    /// ƒ^[ƒQƒbƒg‚Ì•ûŒü‚ğŒü‚­
+    /// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æ–¹å‘ã‚’å‘ã
     /// </summary>
     private void RotateToTarget()
     {
-        // ƒ^[ƒQƒbƒg‚Ü‚Å‚Ì•ûŒü‚ğŒvZ
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¾ã§ã®æ–¹å‘ã‚’è¨ˆç®—
         Vector3 direction = target.position - transform.position;
 
-        // Y•ûŒü‚Ì‚‚³‚Í–³‹‚·‚é
-        // ‚±‚ê‚É‚æ‚Á‚ÄUnit‚ªã‰º‚ÉŒX‚©‚È‚¢
+        // Yæ–¹å‘ã®é«˜ã•ã¯ç„¡è¦–ã™ã‚‹
+        // ã“ã‚Œã«ã‚ˆã£ã¦UnitãŒä¸Šä¸‹ã«å‚¾ã‹ãªã„
         direction.y = 0f;
 
-        // ƒ^[ƒQƒbƒg‚ª^‰¡E^‰º‚È‚Ç‚Å•ûŒü‚ª0‚È‚çI—¹
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒçœŸæ¨ªãƒ»çœŸä¸‹ãªã©ã§æ–¹å‘ãŒ0ãªã‚‰çµ‚äº†
         if (direction.sqrMagnitude <= 0.001f)
+        {
             return;
+        }
 
-        // ƒ^[ƒQƒbƒg‚Ì•ûŒü‚ğŒü‚­‚½‚ß‚Ì‰ñ“]î•ñ‚ğtargetRotation‚É•Û‘¶‚·‚é
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æ–¹å‘ã‚’å‘ããŸã‚ã®å›è»¢æƒ…å ±ã‚’targetRotationã«ä¿å­˜ã™ã‚‹
         Quaternion targetRotation =
             Quaternion.LookRotation(direction);
 
-        // Quaternion.Slerp‚Å™X‚Éƒ^[ƒQƒbƒg‚Ì•ûŒü‚ğŒü‚­
+        // Quaternion.Slerpã§å¾ã€…ã«ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æ–¹å‘ã‚’å‘ã
         transform.rotation = Quaternion.Slerp(
-            transform.rotation, //Œ»İ‚Ì‰ñ“]
-            targetRotation, //ƒ^[ƒQƒbƒg•ûŒü‚ğŒü‚­‚½‚ß‚Ì‰ñ“]
-            rotationSpeed * Time.deltaTime // ƒ^[ƒQƒbƒg‚Ì•ûŒü‚ğŒü‚­‘¬‚³
+            transform.rotation, //ç¾åœ¨ã®å›è»¢
+            targetRotation, //ã‚¿ãƒ¼ã‚²ãƒƒãƒˆæ–¹å‘ã‚’å‘ããŸã‚ã®å›è»¢
+            rotationSpeed * Time.deltaTime // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®æ–¹å‘ã‚’å‘ãé€Ÿã•
         );
     }
 

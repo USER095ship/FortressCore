@@ -254,8 +254,8 @@ MonoBehaviour:
   attackTargetLayer:
     serializedVersion: 2
     m_Bits: 576
-  boxHalfExtents: {x: 1, y: 1, z: 0.5}
-  attackRangeOffset: 2
+  boxHalfExtents: {x: 1, y: 1, z: 1}
+  attackRangeOffset: 1
   damage: 50
   attackInterval: 1
   attackEffectPrefab: {fileID: 5024009746357069194, guid: 8dbc5c00dedbf20419b1cbc862d18ce3, type: 3}

@@ -495,7 +495,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   boxHalfExtents: {x: 1, y: 1, z: 1}
-  attackRangeOffset: 2
+  attackRangeOffset: 1
   damage: 10
   attackInterval: 1
   attackEffectPrefab: {fileID: 4994997792314849709, guid: 0a72a51ab88070447a81f90eee0f55ac, type: 3}

@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
 {
-   
+
     [Header("回復量設定")]
     public int healPower = 10;
     [Tooltip("レベルごとの回復倍率")]
@@ -107,10 +107,14 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)
+        {
             return;
+        }
 
         if (SoundManager.Instance == null)
+        {
             return;
+        }
 
         SoundManager.Instance.PlaySE(clip, seVolume, type);
     }

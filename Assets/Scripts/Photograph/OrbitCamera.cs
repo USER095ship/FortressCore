@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class OrbitCamera : MonoBehaviour
 {
@@ -25,17 +25,17 @@ public class OrbitCamera : MonoBehaviour
     {
         if (target == null)
         {
-            Debug.LogError("OrbitCameraFTarget‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
+            Debug.LogError("OrbitCameraï¼šTargetãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
             enabled = false;
             return;
         }
 
-        // Œ»İˆÊ’u‚©‚ç‰ŠúŠp“x‚ğŒvZ
+        // ç¾åœ¨ä½ç½®ã‹ã‚‰åˆæœŸè§’åº¦ã‚’è¨ˆç®—
         Vector3 offset = transform.position - target.position;
 
-        // X‚ÌƒYƒŒ‚ÆZ‚ÌƒYƒŒ‚©‚çAƒ‰ƒWƒAƒ“‚ğŒvZ‚µ
-        // *Mathf.Rad2Deg‚Å“x‚É•ÏŠ·
-        //u^ãv‚©‚çŒ©‚é‚ÆAz,x
+        // Xã®ã‚ºãƒ¬ã¨Zã®ã‚ºãƒ¬ã‹ã‚‰ã€ãƒ©ã‚¸ã‚¢ãƒ³ã‚’è¨ˆç®—ã—
+        // *Mathf.Rad2Degã§åº¦ã«å¤‰æ›
+        //ã€ŒçœŸä¸Šã€ã‹ã‚‰è¦‹ã‚‹ã¨ã€z,x
         angle = Mathf.Atan2(offset.z, offset.x) * Mathf.Rad2Deg;
     }
 
@@ -43,34 +43,36 @@ public class OrbitCamera : MonoBehaviour
     private void LateUpdate()
     {
         if (target == null)
+        {
             return;
+        }
 
-        // ù‰ñ‚Ì•ûŒüAŠî–{Œv‰ñ‚è‚É‚·‚é
+        // æ—‹å›ã®æ–¹å‘ã€åŸºæœ¬æ™‚è¨ˆå›ã‚Šã«ã™ã‚‹
         float direction = clockwise ? 1f : -1f;
 
-        // Œ»İŠp“x‚ğŠÔ‚ÌŒo‰ß‚ÅŒv‰ñ‚è‚É•Ï‰»‚³‚¹‚é
+        // ç¾åœ¨è§’åº¦ã‚’æ™‚é–“ã®çµŒéã§æ™‚è¨ˆå›ã‚Šã«å¤‰åŒ–ã•ã›ã‚‹
         angle += orbitSpeed * direction * Time.deltaTime;
 
 
-        // Deg2Rad‚Åƒ‰ƒWƒAƒ“‚É–ß‚·
+        // Deg2Radã§ãƒ©ã‚¸ã‚¢ãƒ³ã«æˆ»ã™
         float rad = angle * Mathf.Deg2Rad;
 
         Vector3 offset = new Vector3(
-            // ‰~‚Ì‰¡•ûŒü X² ‚Ì”ä—¦‚ğŒvZ‚µA”¼Œa‚ğ‚©‚¯‚é
+            // å††ã®æ¨ªæ–¹å‘ Xè»¸ ã®æ¯”ç‡ã‚’è¨ˆç®—ã—ã€åŠå¾„ã‚’ã‹ã‘ã‚‹
             Mathf.Cos(rad) * orbitRadius,
             height,
-            // ‰~‚Ìc•ûŒü Z² ‚Ì”ä—¦‚ğŒvZ‚µA”¼Œa‚ğ‚©‚¯‚é
+            // å††ã®ç¸¦æ–¹å‘ Zè»¸ ã®æ¯”ç‡ã‚’è¨ˆç®—ã—ã€åŠå¾„ã‚’ã‹ã‘ã‚‹
             Mathf.Sin(rad) * orbitRadius
         );
 
 
-        // ƒJƒƒ‰ˆÊ’u
+        // ã‚«ãƒ¡ãƒ©ä½ç½®
         Vector3 targetPosition = target.position + offset;
 
         transform.position = targetPosition;
 
 
-        // ’†Sitargetj‚ğŒ©‚é
+        // ä¸­å¿ƒï¼ˆtargetï¼‰ã‚’è¦‹ã‚‹
         Vector3 lookDirection =
             target.position - transform.position;
 

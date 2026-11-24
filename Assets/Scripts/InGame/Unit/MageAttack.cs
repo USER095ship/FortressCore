@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class MageAttack : Attack
 {
@@ -6,22 +6,24 @@ public class MageAttack : Attack
     private GameObject projectilePrefab;
     protected override void ActualAttack()
     {
-        // UŒ‚ŠJn‚Ìƒ^[ƒQƒbƒg‚ª
-        // ‚·‚Å‚ÉÁ–Å‚µ‚Ä‚¢‚éê‡‚ÍUŒ‚‚µ‚È‚¢
+        // æ”»æ’ƒé–‹å§‹æ™‚ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒ
+        // ã™ã§ã«æ¶ˆæ»…ã—ã¦ã„ã‚‹å ´åˆã¯æ”»æ’ƒã—ãªã„
         if (attackTarget == null)
+        {
             return;
+        }
 
-        // ”­Ë‚ÌƒGƒtƒFƒNƒg‚Ìˆ—
+        // ç™ºå°„æ™‚ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å‡¦ç†
         SpawnEffect();
 
         Shooting(target);
 
-        // UŒ‚ƒƒO
+        // æ”»æ’ƒãƒ­ã‚°
         Debug.Log(
-            $"{name} ‚ª {target.name} ‚ğUŒ‚‚µ‚Ü‚µ‚½B"
+            $"{name} ãŒ {target.name} ã‚’æ”»æ’ƒã—ã¾ã—ãŸã€‚"
         );
 
-        // ¡‰ñ‚ÌUŒ‚‘ÎÛ‚ğƒNƒŠƒA
+        // ä»Šå›ã®æ”»æ’ƒå¯¾è±¡ã‚’ã‚¯ãƒªã‚¢
         attackTarget = null;
     }
 
@@ -33,7 +35,7 @@ public class MageAttack : Attack
         {
             GameObject projectileGo = Instantiate(projectilePrefab, transform.position, transform.rotation);
 
-            // ’e‚©‚ç TowerProjectile ‚ğ“Ç‚İ‚İA‚ ‚Á‚½‚ç•Ï”projectile‚É“ü‚ê‚é
+            // å¼¾ã‹ã‚‰ TowerProjectile ã‚’èª­ã¿è¾¼ã¿ã€ã‚ã£ãŸã‚‰å¤‰æ•°projectileã«å…¥ã‚Œã‚‹
             if (projectileGo.TryGetComponent<TowerProjectile>(out var projectile))
             {
                 projectile.Initialize(target, damage);
@@ -43,14 +45,18 @@ public class MageAttack : Attack
 
 
 
-    // ƒGƒtƒFƒNƒg‚ğw’è‚µ‚½ˆÊ’uEŒü‚«‚Åo‚·
+    // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æŒ‡å®šã—ãŸä½ç½®ãƒ»å‘ãã§å‡ºã™
     private void SpawnEffect()
     {
         if (attackEffectPrefab == null)
+        {
             return;
+        }
 
         if (attackEffectPoint == null)
+        {
             return;
+        }
 
         GameObject effect = Instantiate(
             attackEffectPrefab,
@@ -58,7 +64,7 @@ public class MageAttack : Attack
             attackEffectPoint.rotation
         );
 
-        // Particle System‚ğÄ¶
+        // Particle Systemã‚’å†ç”Ÿ
         ParticleSystem[] particles =
             effect.GetComponentsInChildren<ParticleSystem>();
 
@@ -69,7 +75,7 @@ public class MageAttack : Attack
 
         PlaySE(hitSE);
 
-        // ˆê’èŠÔŒã‚Éíœ
+        // ä¸€å®šæ™‚é–“å¾Œã«å‰Šé™¤
         Destroy(effect, attackEffectDestroyTime);
     }
 

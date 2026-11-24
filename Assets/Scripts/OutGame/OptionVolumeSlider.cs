@@ -9,7 +9,7 @@ using TMPro;
 [RequireComponent(typeof(Slider))]
 public class OptionVolumeSlider : MonoBehaviour
 {
-    [SerializeField] 
+    [SerializeField]
     private VolumeType volumeType;
 
     [SerializeField]
@@ -58,7 +58,9 @@ public class OptionVolumeSlider : MonoBehaviour
     private void OnValueChanged(float value)
     {
         if (SoundManager.Instance == null)
+        {
             return;
+        }
 
         SoundManager.Instance.SetVolume(volumeType, value);
 

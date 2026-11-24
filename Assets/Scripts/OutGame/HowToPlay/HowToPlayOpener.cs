@@ -22,7 +22,7 @@ public class HowToPlayOpener : MonoBehaviour
 
     public void Open()
     {
-        if (current != null) 
+        if (current != null)
             return; // 二重表示防止
 
         Transform root = parent;
@@ -31,8 +31,8 @@ public class HowToPlayOpener : MonoBehaviour
         {
             Canvas canvas = GetComponentInParent<Canvas>();// 親方向に探してcanvasを取得する
 
-            root = 
-                canvas != null 
+            root =
+                canvas != null
                 ? canvas.rootCanvas.transform // そのCanvasが属している、一番上の親Canvasを取得する
                 : null;
         }
@@ -58,10 +58,14 @@ public class HowToPlayOpener : MonoBehaviour
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)
+        {
             return;
+        }
 
         if (SoundManager.Instance == null)
+        {
             return;
+        }
 
         SoundManager.Instance.PlaySE(clip, seVolume);
     }

@@ -93,7 +93,9 @@ public class HowToPlayPanel : MonoBehaviour
     private void Refresh()
     {
         if (pages == null || pages.Length == 0)
+        {
             return;
+        }
 
         index = Mathf.Clamp(index, 0, pages.Length - 1);
         pageImage.sprite = pages[index];
@@ -120,10 +122,14 @@ public class HowToPlayPanel : MonoBehaviour
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)
+        {
             return;
+        }
 
         if (SoundManager.Instance == null)
+        {
             return;
+        }
 
         SoundManager.Instance.PlaySE(clip, seVolume);
     }

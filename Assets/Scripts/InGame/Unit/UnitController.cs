@@ -1,44 +1,29 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// ƒ†ƒjƒbƒg‚Ìó‘Ô
-/// </summary>
-public enum UnitState
-{
-    // ƒ^[ƒQƒbƒg‚ª‚Ü‚¾Œˆ‚Ü‚Á‚Ä‚¢‚È‚¢
-    Searching,
-
-    // ‘ŠèƒƒCƒ“ƒ^ƒ[‚ğƒ^[ƒQƒbƒg‚É‚µ‚ÄˆÚ“®’†(“r’†‚Å“G‚ğõ“G‚·‚é)
-    MovingToTower,
-
-    // “Gƒ†ƒjƒbƒg‚ğƒ^[ƒQƒbƒg‚É‚µ‚Ä’ÇÕEUŒ‚’†
-    ChasingEnemy
-}
-
-/// <summary>
-/// ƒ^[ƒQƒbƒg‚Æó‘Ô‚ğ1‚©Š‚Å‚Âi—ß“ƒƒXƒNƒŠƒvƒg
-/// Search / Movement / Attack ‚ª‚±‚±‚©‚çƒ^[ƒQƒbƒg‚ğ“Ç‚İæ‚é‚Ì‚ªƒƒCƒ“‚Ì–ğŠ„
-/// ƒXƒeƒCƒgƒ}ƒV[ƒ“‚Æ‚µ‚Ä‚Ì–ğŠ„‚Í–³‚­A‚½‚¾ó‘Ô‚ğØ‚è‘Ö‚¦‚Ä‚¢‚é‚¾‚¯
+/// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨çŠ¶æ…‹ã‚’1ã‹æ‰€ã§æŒã¤å¸ä»¤å¡”ã‚¹ã‚¯ãƒªãƒ—ãƒˆ
+/// Search / Movement / Attack ãŒã“ã“ã‹ã‚‰ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’èª­ã¿å–ã‚‹ã®ãŒãƒ¡ã‚¤ãƒ³ã®å½¹å‰²
+/// ã‚¹ãƒ†ã‚¤ãƒˆãƒã‚·ãƒ¼ãƒ³ã¨ã—ã¦ã®å½¹å‰²ã¯ç„¡ãã€ãŸã çŠ¶æ…‹ã‚’åˆ‡ã‚Šæ›¿ãˆã¦ã„ã‚‹ã ã‘
 /// </summary>
 public class UnitController : MonoBehaviour
 {
-    // Œ»İ‚Ìƒ^[ƒQƒbƒg
+    // ç¾åœ¨ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆ
     public Transform Target { get; private set; }
 
-    // ‘Šè‚ÌƒƒCƒ“ƒ^ƒ[
+    // ç›¸æ‰‹ã®ãƒ¡ã‚¤ãƒ³ã‚¿ãƒ¯ãƒ¼
     public Transform MainTower { get; set; }
 
-    // Œ»İ‚Ìó‘Ô
+    // ç¾åœ¨ã®çŠ¶æ…‹
     public UnitState State { get; private set; } = UnitState.Searching;
 
     /// <summary>
-    /// ƒ^[ƒQƒbƒg‚ğİ’è‚µAó‘Ô‚à“¯‚ÉXV‚·‚é
+    /// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’è¨­å®šã—ã€çŠ¶æ…‹ã‚‚åŒæ™‚ã«æ›´æ–°ã™ã‚‹
     /// </summary>
     public void SetTarget(Transform newTarget)
     {
         Target = newTarget;
 
-        // ƒ^[ƒQƒbƒg‚ªƒƒCƒ“ƒ^ƒ[‚È‚çƒ^ƒ[ˆÚ“®’†A‚»‚êˆÈŠO‚Í“G’ÇÕ’†
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒãƒ¡ã‚¤ãƒ³ã‚¿ãƒ¯ãƒ¼ãªã‚‰ã‚¿ãƒ¯ãƒ¼ç§»å‹•ä¸­ã€ãã‚Œä»¥å¤–ã¯æ•µè¿½è·¡ä¸­
         State = (newTarget == MainTower)
             ? UnitState.MovingToTower
             : UnitState.ChasingEnemy;

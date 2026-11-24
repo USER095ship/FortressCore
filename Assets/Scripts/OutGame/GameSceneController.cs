@@ -14,11 +14,13 @@ public class GameSceneController : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null) { 
+        if (Keyboard.current == null)
+        {
             return;
         }
-        if (isBusy){
-            return; 
+        if (isBusy)
+        {
+            return;
         }
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -44,9 +46,12 @@ public class GameSceneController : MonoBehaviour
         GamePause.SetOptions(true);
 
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(OptionSceneName, LoadSceneMode.Additive);
-        if (asyncLoad == null) { 
-            isBusy = false; return; 
+
+        if (asyncLoad == null)
+        {
+            isBusy = false; return;
         }
+
         asyncLoad.completed += _ => isBusy = false;
     }
 
@@ -61,9 +66,11 @@ public class GameSceneController : MonoBehaviour
 
         AsyncOperation asyncLoad = SceneManager.UnloadSceneAsync(OptionSceneName);
 
-        if (asyncLoad == null) {
-            isBusy = false; return; 
+        if (asyncLoad == null)
+        {
+            isBusy = false; return;
         }
+
         asyncLoad.completed += _ => isBusy = false;
     }
 

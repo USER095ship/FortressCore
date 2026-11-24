@@ -46,11 +46,11 @@ public class Health : MonoBehaviour
         // HPゲージを更新
         UpdateHPBar();
 
-        if(wallet == null)
+        if (wallet == null)
         {
             wallet = FindFirstObjectByType<Wallet>();
         }
-        if(deckManager == null)
+        if (deckManager == null)
         {
             deckManager = FindFirstObjectByType<DeckManager>();
         }
@@ -137,11 +137,15 @@ public class Health : MonoBehaviour
     {
         // HPバーが設定されていなければ何もしない
         if (hpBar == null)
+        {
             return;
+        }
 
         // 最大HPが0以下なら何もしない
         if (maxHP <= 0)
+        {
             return;
+        }
 
         // HPの割合を計算
         float hpRate = (float)currentHP / maxHP;

@@ -1,29 +1,31 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class HPBarCamera : MonoBehaviour
 {
-    // ƒƒCƒ“ƒJƒƒ‰
+    // ãƒ¡ã‚¤ãƒ³ã‚«ãƒ¡ãƒ©
     private Camera mainCamera;
 
 
     private void Awake()
     {
-        // ƒƒCƒ“ƒJƒƒ‰‚ğæ“¾
+        // ãƒ¡ã‚¤ãƒ³ã‚«ãƒ¡ãƒ©ã‚’å–å¾—
         mainCamera = Camera.main;
     }
 
-    //Update‚ÌŒã‚Åˆ—‚µ‚½‚¢‚Ì‚ÅLateUpdate
+    //Updateã®å¾Œã§å‡¦ç†ã—ãŸã„ã®ã§LateUpdate
     private void LateUpdate()
     {
-        // ƒJƒƒ‰‚ªŒ©‚Â‚©‚ç‚È‚¯‚ê‚ÎI—¹nullƒ`ƒFƒbƒN
+        // ã‚«ãƒ¡ãƒ©ãŒè¦‹ã¤ã‹ã‚‰ãªã‘ã‚Œã°çµ‚äº†nullãƒã‚§ãƒƒã‚¯
         if (mainCamera == null)
+        {
             return;
+        }
 
-        //ƒƒCƒ“ƒJƒƒ‰‚ÌTransform‚Ì‰ñ“]Šp“x‚ğ‚ğx,y,z‚Åæ“¾‚µx,y,z‚Ì3‚Â‚Ì”’l‚ğ‚ÂŒ^cameraRotation•Ï”‚É‘ã“ü‚·‚é
+        //ãƒ¡ã‚¤ãƒ³ã‚«ãƒ¡ãƒ©ã®Transformã®å›è»¢è§’åº¦ã‚’ã‚’x,y,zã§å–å¾—ã—x,y,zã®3ã¤ã®æ•°å€¤ã‚’æŒã¤å‹cameraRotationå¤‰æ•°ã«ä»£å…¥ã™ã‚‹
         Vector3 cameraRotation =
             mainCamera.transform.eulerAngles;
 
-        //x,y,z‚ÌŠp“x‚ğw’è‚µ‚ÄA‰ñ“]‚ğì‚éA¡‰ñ‚Íx²Ay²‚Ì‰ñ“]‚¾‚¯æ“¾‚µ‚Ä¶‰E•ûŒü‚¾‚¯ƒJƒƒ‰‚É‡‚í‚¹‚é
+        //x,y,zã®è§’åº¦ã‚’æŒ‡å®šã—ã¦ã€å›è»¢ã‚’ä½œã‚‹ã€ä»Šå›ã¯xè»¸ã€yè»¸ã®å›è»¢ã ã‘å–å¾—ã—ã¦å·¦å³æ–¹å‘ã ã‘ã‚«ãƒ¡ãƒ©ã«åˆã‚ã›ã‚‹
         transform.rotation =
             Quaternion.Euler(
                 cameraRotation.x,

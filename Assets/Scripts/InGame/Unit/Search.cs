@@ -1,30 +1,30 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [RequireComponent(typeof(UnitController))]
 public class Search : MonoBehaviour
 {
-    //[Header("")]...ƒCƒ“ƒXƒyƒNƒ^[ã‚É•¶š—ñ‚ğ•\¦‚Å‚«‚é
-    //[SerializeField]...private‚Å‚ ‚è‚È‚ª‚çƒCƒ“ƒXƒyƒNƒ^[ã‚Å’l‚ğXV‚Å‚«‚é
-    //õ“G”ÍˆÍ‚Ìİ’è
+    //[Header("")]...ã‚¤ãƒ³ã‚¹ãƒšã‚¯ã‚¿ãƒ¼ä¸Šã«æ–‡å­—åˆ—ã‚’è¡¨ç¤ºã§ãã‚‹
+    //[SerializeField]...privateã§ã‚ã‚ŠãªãŒã‚‰ã‚¤ãƒ³ã‚¹ãƒšã‚¯ã‚¿ãƒ¼ä¸Šã§å€¤ã‚’æ›´æ–°ã§ãã‚‹
+    //ç´¢æ•µç¯„å›²ã®è¨­å®š
     [Header("Detection_Range")]
     [SerializeField]
-    private float searchRange = 10f;//‚±‚Ì“_‚Å‚Í‚½‚¾‚Ì”
+    private float searchRange = 10f;//ã“ã®æ™‚ç‚¹ã§ã¯ãŸã ã®æ•°
 
-    //õ“G‘ÎÛ‚Ìİ’è
+    //ç´¢æ•µå¯¾è±¡ã®è¨­å®š
     [Header("Target_Detection_Layer")]
     [SerializeField]
-    //ƒŒƒCƒ„[‚ğƒvƒƒOƒ‰ƒ€‚Åˆµ‚¤‚½‚ß‚ÌŒ^
+    //ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§æ‰±ã†ãŸã‚ã®å‹
     private LayerMask searchTargetLayer;
 
-    // ƒ^[ƒQƒbƒg‚Æó‘Ô‚ğ‚Âi—ß“ƒ
+    // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨çŠ¶æ…‹ã‚’æŒã¤å¸ä»¤å¡”
     private UnitController controller;
 
-    //õ“GŠÔŠu‚Ìİ’è
+    //ç´¢æ•µé–“éš”ã®è¨­å®š
     [Header("Search_Interval")]
     [SerializeField]
     private float searchInterval = 0.2f;
 
-    //Œo‰ßŠÔ
+    //çµŒéæ™‚é–“
     private float timer = 0f;
 
 
@@ -39,19 +39,21 @@ public class Search : MonoBehaviour
     //Update
     private void Update()
     {
-        // ‘OƒtƒŒ[ƒ€‚©‚ç‚ÌŒo‰ßŠÔ‚ğtimer‚É‰ÁZ
+        // å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰ã®çµŒéæ™‚é–“ã‚’timerã«åŠ ç®—
         timer += Time.deltaTime;
 
-        // õ“GŠÔŠu‚É’B‚µ‚Ä‚¢‚È‚¯‚ê‚Î‰½‚à‚µ‚È‚¢
+        // ç´¢æ•µé–“éš”ã«é”ã—ã¦ã„ãªã‘ã‚Œã°ä½•ã‚‚ã—ãªã„
         if (timer < searchInterval)
-            return;
+            { 
+            return; 
+        }
 
-        // ƒ^ƒCƒ}[‚ğ0‚É–ß‚·
+        // ã‚¿ã‚¤ãƒãƒ¼ã‚’0ã«æˆ»ã™
         timer = 0f;
 
 
-        // ƒ^[ƒQƒbƒg‚ª‘¶İ‚µ‚È‚¢ê‡
-        // V‚µ‚¢ƒ^[ƒQƒbƒg‚ğ’T‚·
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒå­˜åœ¨ã—ãªã„å ´åˆ
+        // æ–°ã—ã„ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’æ¢ã™
         if (controller.Target == null)
         {
             SearchTarget();
@@ -59,8 +61,8 @@ public class Search : MonoBehaviour
         }
 
 
-        // Œ»İ‚Ìƒ^[ƒQƒbƒg‚ª“Gƒ†ƒjƒbƒg‚È‚ç
-        // ‚»‚Ì‚Ü‚ÜUŒ‚EˆÚ“®‚ğ‘±‚¯‚é
+        // ç¾åœ¨ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒæ•µãƒ¦ãƒ‹ãƒƒãƒˆãªã‚‰
+        // ãã®ã¾ã¾æ”»æ’ƒãƒ»ç§»å‹•ã‚’ç¶šã‘ã‚‹
         if (controller.State != UnitState.MovingToTower)
         {
             return;
@@ -70,7 +72,7 @@ public class Search : MonoBehaviour
 
     }
 
-    // ‘ŠèƒƒCƒ“ƒ^ƒ[‚ğ’T‚·
+    // ç›¸æ‰‹ãƒ¡ã‚¤ãƒ³ã‚¿ãƒ¯ãƒ¼ã‚’æ¢ã™
     private void FindMainTower()
     {
         if (gameObject.layer == LayerMask.NameToLayer("Ally"))
@@ -98,15 +100,15 @@ public class Search : MonoBehaviour
         }
 
         //Debug.LogError(
-        //    $"{name} : ‘Šè‚ÌMain Tower‚ğ©“®æ“¾‚Å‚«‚Ü‚¹‚ñ‚Å‚µ‚½B"
+        //    $"{name} : ç›¸æ‰‹ã®Main Towerã‚’è‡ªå‹•å–å¾—ã§ãã¾ã›ã‚“ã§ã—ãŸã€‚"
         //);
     }
     /// <summary>
-    /// ƒ^ƒ[‚ÉˆÚ“®’†“G‚ğ’T‚·
+    /// ã‚¿ãƒ¯ãƒ¼ã«ç§»å‹•ä¸­æ•µã‚’æ¢ã™
     /// </summary>
     private void SearchEnemy()
     {
-        //Debug.Log("ƒ^ƒ[‚ÖˆÚ“®’†B“G‚ğõ“G‚µ‚Ä‚¢‚Ü‚·B");
+        //Debug.Log("ã‚¿ãƒ¯ãƒ¼ã¸ç§»å‹•ä¸­ã€‚æ•µã‚’ç´¢æ•µã—ã¦ã„ã¾ã™ã€‚");
 
 
         Collider[] hits = Physics.OverlapSphere(
@@ -120,7 +122,7 @@ public class Search : MonoBehaviour
         float nearestDistance = Mathf.Infinity;
 
 
-        // Œ©‚Â‚©‚Á‚½Collider‚ğ1‚Â‚¸‚ÂŠm”F
+        // è¦‹ã¤ã‹ã£ãŸColliderã‚’1ã¤ãšã¤ç¢ºèª
         foreach (Collider hit in hits)
         {
             float distance =
@@ -129,7 +131,7 @@ public class Search : MonoBehaviour
                     hit.transform.position);
 
 
-            // ˆê”Ô‹ß‚¢“G‚ğ’T‚·
+            // ä¸€ç•ªè¿‘ã„æ•µã‚’æ¢ã™
             if (distance < nearestDistance)
             {
                 nearestDistance = distance;
@@ -139,37 +141,37 @@ public class Search : MonoBehaviour
         }
 
 
-        // “G‚ğ”­Œ©‚µ‚½ê‡
+        // æ•µã‚’ç™ºè¦‹ã—ãŸå ´åˆ
         if (nearestTarget != null)
         {
-            // ƒ^[ƒQƒbƒg‚ğ“G‚É•ÏX(MovementEAttack‚à‚±‚Ìƒ^[ƒQƒbƒg‚ğQÆ‚·‚é)
+            // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’æ•µã«å¤‰æ›´(Movementãƒ»Attackã‚‚ã“ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’å‚ç…§ã™ã‚‹)
             controller.SetTarget(nearestTarget);
 
-            //•¶š—ñ•âŠÔ...•¶š—ñ‚Ì’†‚É•Ï”‚â®‚ğ’¼Ú–„‚ß‚İAÀs‚É‚»‚Ì•”•ª‚ğÀÛ‚Ì’l‚É’u‚«Š·‚¦‚Ä1‚Â‚Ì•¶š—ñ‚É‚·‚éd‘g‚İ
+            //æ–‡å­—åˆ—è£œé–“...æ–‡å­—åˆ—ã®ä¸­ã«å¤‰æ•°ã‚„å¼ã‚’ç›´æ¥åŸ‹ã‚è¾¼ã¿ã€å®Ÿè¡Œæ™‚ã«ãã®éƒ¨åˆ†ã‚’å®Ÿéš›ã®å€¤ã«ç½®ãæ›ãˆã¦1ã¤ã®æ–‡å­—åˆ—ã«ã™ã‚‹ä»•çµ„ã¿
             //Debug.Log(
-            //    $"{name} : “G‚ğ”­Œ©‚µ‚Ü‚µ‚½ ¨ {nearestTarget.name}"
+            //    $"{name} : æ•µã‚’ç™ºè¦‹ã—ã¾ã—ãŸ â†’ {nearestTarget.name}"
             //);
 
-            //•¶š—ñ•âŠÔ...•¶š—ñ‚Ì’†‚É•Ï”‚â®‚ğ’¼Ú–„‚ß‚İAÀs‚É‚»‚Ì•”•ª‚ğÀÛ‚Ì’l‚É’u‚«Š·‚¦‚Ä1‚Â‚Ì•¶š—ñ‚É‚·‚éd‘g‚İ
+            //æ–‡å­—åˆ—è£œé–“...æ–‡å­—åˆ—ã®ä¸­ã«å¤‰æ•°ã‚„å¼ã‚’ç›´æ¥åŸ‹ã‚è¾¼ã¿ã€å®Ÿè¡Œæ™‚ã«ãã®éƒ¨åˆ†ã‚’å®Ÿéš›ã®å€¤ã«ç½®ãæ›ãˆã¦1ã¤ã®æ–‡å­—åˆ—ã«ã™ã‚‹ä»•çµ„ã¿
   //          Debug.Log(
-  //    $"{name} : Movement‚Éƒ^[ƒQƒbƒg‚ğ“n‚µ‚Ü‚µ‚½ ¨ {nearestTarget.name}"
+  //    $"{name} : Movementã«ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’æ¸¡ã—ã¾ã—ãŸ â†’ {nearestTarget.name}"
   //);
         }
 
         else
         {
             //Debug.Log(
-            //    $"{name} : SearchEnemy‚Å“G‚ğ”­Œ©‚Å‚«‚Ü‚¹‚ñ‚Å‚µ‚½"
+            //    $"{name} : SearchEnemyã§æ•µã‚’ç™ºè¦‹ã§ãã¾ã›ã‚“ã§ã—ãŸ"
             //);
         }
     }
 
     /// <summary>
-    /// Å‰‚Ìƒ^[ƒQƒbƒg‚ğ’T‚·
+    /// æœ€åˆã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’æ¢ã™
     /// </summary>
     private void SearchTarget()
     {
-        //Debug.Log("õ“G’†B");
+        //Debug.Log("ç´¢æ•µä¸­ã€‚");
 
 
         Collider[] hits = Physics.OverlapSphere(
@@ -183,7 +185,7 @@ public class Search : MonoBehaviour
         float nearestDistance = Mathf.Infinity;
 
 
-        // Œ©‚Â‚©‚Á‚½Collider‚ğ1‚Â‚¸‚ÂŠm”F
+        // è¦‹ã¤ã‹ã£ãŸColliderã‚’1ã¤ãšã¤ç¢ºèª
         foreach (Collider hit in hits)
         {
             float distance =
@@ -192,7 +194,7 @@ public class Search : MonoBehaviour
                     hit.transform.position);
 
 
-            // ˆê”Ô‹ß‚¢“G‚ğ’T‚·
+            // ä¸€ç•ªè¿‘ã„æ•µã‚’æ¢ã™
             if (distance < nearestDistance)
             {
                 nearestDistance = distance;
@@ -202,41 +204,41 @@ public class Search : MonoBehaviour
         }
 
 
-        // “G‚ğ”­Œ©‚µ‚½ê‡
+        // æ•µã‚’ç™ºè¦‹ã—ãŸå ´åˆ
         if (foundTarget != null)
         {
-            // ƒ^[ƒQƒbƒg‚ğİ’è(MovementEAttack‚à‚±‚Ìƒ^[ƒQƒbƒg‚ğQÆ‚·‚é)
+            // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’è¨­å®š(Movementãƒ»Attackã‚‚ã“ã®ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’å‚ç…§ã™ã‚‹)
             controller.SetTarget(foundTarget);
 
             //Debug.Log(
-            //   $"“G‚ğ”­Œ©‚µ‚Ü‚µ‚½B {foundTarget.name}"
+            //   $"æ•µã‚’ç™ºè¦‹ã—ã¾ã—ãŸã€‚ {foundTarget.name}"
             //   );
         }
 
 
-        // “G‚ğ”­Œ©‚Å‚«‚È‚©‚Á‚½ê‡
+        // æ•µã‚’ç™ºè¦‹ã§ããªã‹ã£ãŸå ´åˆ
         else
         {
-            // ƒ^ƒ[‚ªİ’è‚³‚ê‚Ä‚¢‚é‚©Šm”F
+            // ã‚¿ãƒ¯ãƒ¼ãŒè¨­å®šã•ã‚Œã¦ã„ã‚‹ã‹ç¢ºèª
             if (controller.MainTower == null)
             {
             //    Debug.LogError(
-            //$"{name} : ‘Šè‚ÌMain Tower‚ğ©“®æ“¾‚Å‚«‚Ü‚¹‚ñ‚Å‚µ‚½B"
+            //$"{name} : ç›¸æ‰‹ã®Main Towerã‚’è‡ªå‹•å–å¾—ã§ãã¾ã›ã‚“ã§ã—ãŸã€‚"
             //    );
 
                 return;
             }
 
-            // ƒ^ƒ[‚ğƒ^[ƒQƒbƒg‚É‚·‚é
+            // ã‚¿ãƒ¯ãƒ¼ã‚’ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã«ã™ã‚‹
             controller.SetTarget(controller.MainTower);
 
-            //Debug.Log($"“G‚ª‚¢‚È‚¢‚½‚ßA{controller.Target.name}‚ğƒ^[ƒQƒbƒg‚É‚µ‚Ü‚·B");
+            //Debug.Log($"æ•µãŒã„ãªã„ãŸã‚ã€{controller.Target.name}ã‚’ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã«ã—ã¾ã™ã€‚");
 
 
         }
     }
 
-    // GameObject‚ª‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚«‚Éõ“G”ÍˆÍ‚ÌGizmo‚ğ•`‚­
+    // GameObjectãŒé¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ãã«ç´¢æ•µç¯„å›²ã®Gizmoã‚’æã
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

@@ -56,7 +56,8 @@ public class Stunnable : MonoBehaviour
     /// <param name="effectOffset">敵の位置からのずらし量(頭上に出すなど)</param>
     public void Stun(float duration, GameObject effectPrefab = null, Vector3 effectOffset = default)
     {
-        if (duration <= 0f) return;
+        if (duration <= 0f) 
+            return;
 
         remaining = Mathf.Max(remaining, duration);
 
@@ -75,7 +76,8 @@ public class Stunnable : MonoBehaviour
 
     private void Update()
     {
-        if (!isStunned) return;
+        if (!isStunned) 
+            return;
 
         // Time.deltaTime なので、止まっている間は時間が進まない
         remaining -= Time.deltaTime;

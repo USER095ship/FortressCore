@@ -145,9 +145,9 @@ public class GameEndDirector : MonoBehaviour
         }
         isPlaying = true;
 
-        TowerEffects target = 
-            playerLost 
-            ? playerTower 
+        TowerEffects target =
+            playerLost
+            ? playerTower
             : enemyTower;
 
         StartCoroutine(Sequence(target, playerLost));
@@ -156,8 +156,9 @@ public class GameEndDirector : MonoBehaviour
     private IEnumerator Sequence(TowerEffects target, bool playerLost)
     {
         // BGMを止める
-        if (SoundManager.Instance != null) { 
-            SoundManager.Instance.Stop(3f); 
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.Stop(3f);
         }
 
         // 他のゲームロジックを止める
@@ -318,14 +319,16 @@ public class GameEndDirector : MonoBehaviour
     // ジングルの処理
     private void PlayJingle(bool playerLost)
     {
-        AudioClip clip = 
-            playerLost 
-            ? loseJingle 
+        AudioClip clip =
+            playerLost
+            ? loseJingle
             : winJingle;
 
         if (jingleSource == null || clip == null)
+        {
             return;
-       
+        }
+
         jingleSource.PlayOneShot(clip);
     }
 

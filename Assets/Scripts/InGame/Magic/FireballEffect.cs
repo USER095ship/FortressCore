@@ -28,8 +28,6 @@ public class FireballEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStat
 
     public ParticleSystem fireParticle;
     public float effectDuration = 1.5f;
-
-   
     private int level = 1;
 
     [Header("SE")]
