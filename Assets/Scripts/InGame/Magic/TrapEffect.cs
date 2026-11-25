@@ -4,7 +4,7 @@ using System.Collections;
 /// <summary>
 /// 罠カードの効果の処理です。ドロップした位置に罠を設置します
 /// </summary>
-public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
+public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats, IPreviewRadius
 {
     [SerializeField] private GameObject trapPrefab;
     [Tooltip("地面にめり込まないよう、少し浮かせる")]
@@ -63,5 +63,19 @@ public class TrapEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
         }
 
         yield break;
+    }
+
+    /// <summary>
+    /// 配置プレビューの円の半径(発動範囲)
+    /// </summary>
+    public float GetPreviewRadius(int lv)
+    {
+        if(trapPrefab == null)
+        {
+            return 1f;
+        }
+
+        TrapZone zone = trapPrefab.GetComponent<TrapZone>();
+        return zone != null ? zone.BaseTriggerRadius * LevelUtil.Pick(rangeMultiplierByLevel, lv) : 1f;
     }
 }

@@ -23,6 +23,14 @@ public interface ICardStats
 }
 
 /// <summary>
+/// 効果が配置プレビューを返すためのインターフェース
+/// </summary>
+public interface IPreviewRadius
+{
+    float GetPreviewRadius(int level);
+}
+
+/// <summary>
 /// 手札のカードを持つレベル。DeckManager がカードを生成するときに設定する。
 /// 付け忘れていても、DeckManager が自動で付ける。
 /// </summary>

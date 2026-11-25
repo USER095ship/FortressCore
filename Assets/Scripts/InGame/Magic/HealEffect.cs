@@ -1,25 +1,25 @@
-ï»¿using System.Collections;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// å›å¾©é­”æ³•ã€‚ãƒ—ãƒ¬ã‚¤ã—ãŸå‘¨è¾ºã®ãƒ¢ãƒ–ã‚’å›å¾©ã—ã¾ã™
-/// ãƒ¬ãƒ™ãƒ«ãŒä¸ŠãŒã‚‹ã¨ã€å›å¾©é‡ã¨ç¯„å›²ãŒå¢—ãˆã¾ã™
+/// ‰ñ•œ–‚–@BƒvƒŒƒC‚µ‚½ü•Ó‚Ìƒ‚ƒu‚ğ‰ñ•œ‚µ‚Ü‚·
+/// ƒŒƒxƒ‹‚ªã‚ª‚é‚ÆA‰ñ•œ—Ê‚Æ”ÍˆÍ‚ª‘‚¦‚Ü‚·
 /// </summary>
-public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
+public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats, IPreviewRadius
 {
 
-    [Header("å›å¾©é‡è¨­å®š")]
+    [Header("‰ñ•œ—Êİ’è")]
     public int healPower = 10;
-    [Tooltip("ãƒ¬ãƒ™ãƒ«ã”ã¨ã®å›å¾©å€ç‡")]
+    [Tooltip("ƒŒƒxƒ‹‚²‚Æ‚Ì‰ñ•œ”{—¦")]
     [SerializeField] private float[] healMultiplierByLevel = { 1f, 1.5f, 2f };
 
-    [Header("å›å¾©ã‚¨ãƒ•ã‚§ã‚¯ãƒˆè¨­å®š")]
+    [Header("‰ñ•œƒGƒtƒFƒNƒgİ’è")]
     public GameObject healEffectPrefab;
     public float effectDuration = 1.5f;
 
-    [Header("å›å¾©ç¯„å›²è¨­å®š")]
+    [Header("‰ñ•œ”ÍˆÍİ’è")]
     public float hitRadius = 0.5f;
-    [Header("ãƒ¬ãƒ™ãƒ«ã”ã¨ã®ç¯„å›²ã®å€ç‡")]
+    [Header("ƒŒƒxƒ‹‚²‚Æ‚Ì”ÍˆÍ‚Ì”{—¦")]
     [SerializeField] private float[] radiusMultiplierByLevel = { 1f, 1.2f, 1.5f };
     [Header("SE")]
     [SerializeField] private AudioClip hitSE;
@@ -27,8 +27,8 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
 
     private int level = 1;
 
-    // 11/18è¿½åŠ 
-    // ButtleSEã«è¿½åŠ ã—ã¦ãã ã•ã„ã€ã“ã‚Œä»¥ä¸Šã®è¿½åŠ ã¯ä¸è¦ã§ã™
+    // 11/18’Ç‰Á
+    // ButtleSE‚É’Ç‰Á‚µ‚Ä‚­‚¾‚³‚¢A‚±‚êˆÈã‚Ì’Ç‰Á‚Í•s—v‚Å‚·
     public SEType type => SEType.Battle;
 
 
@@ -38,7 +38,7 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
     }
 
     /// <summary>
-    /// èª¬æ˜æ–‡ã«å‡ºã›ã‚‹æ•°å€¤ {heal}:å›å¾©é‡ {radius}:ç¯„å›²
+    /// à–¾•¶‚Éo‚¹‚é”’l {heal}:‰ñ•œ—Ê {radius}:”ÍˆÍ
     /// </summary>
     public System.Collections.Generic.Dictionary<string, string> GetStats(int lv)
     {
@@ -53,13 +53,13 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
     {
         if (healEffectPrefab == null)
         {
-            Debug.LogWarning("[HealEffect] healEffectPrefabãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
+            Debug.LogWarning("[HealEffect] healEffectPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
             yield break;
         }
 
         if (field == null)
         {
-            Debug.LogWarning("[FireballEffect] fieldãŒæ¸¡ã•ã‚Œã¦ã„ã¾ã›ã‚“");
+            Debug.LogWarning("[FireballEffect] field‚ª“n‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
             yield break;
         }
 
@@ -67,43 +67,52 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
         int power = Mathf.RoundToInt(healPower * LevelUtil.Pick(healMultiplierByLevel, level));
         float radius = hitRadius * radiusMultiplier;
 
-        GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefabã®ã‚¯ãƒ­ãƒ¼ãƒ³ã‚’ä½œã‚‹
+        GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefab‚ÌƒNƒ[ƒ“‚ğì‚é
 
-        // 11/18è¿½åŠ 
-        // SEè¿½åŠ 
+        // 11/18’Ç‰Á
+        // SE’Ç‰Á
         PlaySE(hitSE);
 
         LevelUtil.StyleEffect(impact, radiusMultiplier);
-        Destroy(impact, 2f);                                                                           // 2ç§’å¾Œã«æ¶ˆã™
+        Destroy(impact, 2f);                                                                           // 2•bŒã‚ÉÁ‚·
 
 
-        // ç€å¼¾åœ°ç‚¹å‘¨è¾ºã«ã„ã‚‹å¯¾è±¡ã« Health ãŒã¤ã„ã¦ã„ãŸã‚‰ Colliderå‹ã®é…åˆ— hits ã«æ ¼ç´ã™ã‚‹
+        // ’…’e’n“_ü•Ó‚É‚¢‚é‘ÎÛ‚É Health ‚ª‚Â‚¢‚Ä‚¢‚½‚ç ColliderŒ^‚Ì”z—ñ hits ‚ÉŠi”[‚·‚é
         Collider[] hits = Physics.OverlapSphere(targetPosition, radius);
-        // hits ã«æ ¼ç´ã•ã‚Œã¦ã„ã‚‹å¯¾è±¡ã«ä¸€ã¤ãšã¤å‡¦ç†ã‚’ã™ã‚‹
+        // hits ‚ÉŠi”[‚³‚ê‚Ä‚¢‚é‘ÎÛ‚Éˆê‚Â‚¸‚Âˆ—‚ğ‚·‚é
         foreach (var collider in hits)
         {
-            // ã‚‚ã—å½“ãŸã£ãŸcolliderã®ã‚¿ã‚°ãŒAllyä»¥å¤–ãªã‚‰ä»¥é™ã®å‡¦ç†ã‚’ã‚¹ã‚­ãƒƒãƒ—ã™ã‚‹
+            // ‚à‚µ“–‚½‚Á‚½collider‚Ìƒ^ƒO‚ªAllyˆÈŠO‚È‚çˆÈ~‚Ìˆ—‚ğƒXƒLƒbƒv‚·‚é
             if (!collider.CompareTag("Ally"))
             {
                 continue;
             }
 
-            Health health = collider.GetComponent<Health>();     // HealthãŒã¤ã„ã¦ã„ã‚‹ç‰©ã‚’æ¢ã™
+            Health health = collider.GetComponent<Health>();     // Health‚ª‚Â‚¢‚Ä‚¢‚é•¨‚ğ’T‚·
             if (health != null)
             {
                 health.Heal(power);
             }
         }
 
-        yield return new WaitForSeconds(effectDuration);    // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆæ™‚é–“åˆ†å‡¦ç†ã‚’å¾…ã¤
+        yield return new WaitForSeconds(effectDuration);    // ƒGƒtƒFƒNƒgŠÔ•ªˆ—‚ğ‘Ò‚Â
     }
-    // 11/18è¿½åŠ 
+
     /// <summary>
-    /// ãƒãƒˆãƒ«SEç”¨
-    /// ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã§ãƒãƒˆãƒ«ã‚¿ã‚¤ãƒ—ã‚’æŒãŸã›ã‚‹
-    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹ 
+    /// ”z’uƒvƒŒƒrƒ…[‚Ì‰~‚Ì”¼Œa(‰ñ•œ”ÍˆÍ)
     /// </summary>
-    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
+    public float GetPreviewRadius(int lv)
+    {
+        return hitRadius * LevelUtil.Pick(radiusMultiplierByLevel, lv);
+    }
+
+    // 11/18’Ç‰Á
+    /// <summary>
+    /// ƒoƒgƒ‹SE—p
+    /// ƒvƒƒpƒeƒB‚Åƒoƒgƒ‹ƒ^ƒCƒv‚ğ‚½‚¹‚é
+    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é 
+    /// </summary>
+    /// <param name="clip">g—p‚·‚éSE</param>
     private void PlaySE(AudioClip clip)
     {
         if (clip == null)
@@ -119,8 +128,8 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
         SoundManager.Instance.PlaySE(clip, seVolume, type);
     }
 
-    // é¸æŠã—ãŸã¨ãã«æŒ‡å®šã—ãŸç¯„å›²ã«è‰²ã‚’ä»˜ã‘ã‚‹ã‚„ã¤
-    // ãƒ’ãƒ¼ãƒ«ã®ç¯„å›²ã‚’å¯è¦–åŒ–ã™ã‚‹ãŸã‚ã®ã‚‚ã®
+    // ‘I‘ğ‚µ‚½‚Æ‚«‚Éw’è‚µ‚½”ÍˆÍ‚ÉF‚ğ•t‚¯‚é‚â‚Â
+    // ƒq[ƒ‹‚Ì”ÍˆÍ‚ğ‰Â‹‰»‚·‚é‚½‚ß‚Ì‚à‚Ì
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
