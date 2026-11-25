@@ -6,7 +6,7 @@ using System.Collections;
 /// 魔法カードとは違いFieldの子として配置されます
 /// レベルが上がると、建造物の最大HPが増えます
 /// </summary>
-public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
+public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats, IPreviewRadius
 {
     [Header("生成する建造物")]
     public GameObject towerPrefab;
@@ -85,5 +85,22 @@ public class TowerEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
             controller.SetFireRateMultiplier(LevelUtil.Pick(fireRateMultiplierByLevel, level));
             controller.SetRangeMultiplier(LevelUtil.Pick(rangeMultiplierByLevel, level));
         }
+    }
+
+    /// <summary>
+    /// 配置プレビューの円の半径(攻撃範囲)
+    /// </summary>
+    public float GetPreviewRadius(int lv)
+    {
+        float baseRange = 0.5f;
+        if(towerPrefab != null)
+        {
+            TowerController controller = towerPrefab.GetComponent<TowerController>();
+            if(controller != null)
+            {
+                baseRange = controller.BaseRange;
+            }
+        }
+        return  baseRange * LevelUtil.Pick(rangeMultiplierByLevel, lv);
     }
 }

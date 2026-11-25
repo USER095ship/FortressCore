@@ -11,35 +11,109 @@ public class DropPlace : MonoBehaviour, IDropHandler
     [SerializeField] private float buildingSpacing = 1.5f;              // 半径内に他の建造物があるか
     [SerializeField] private LayerMask buildingLayer;                   // 建造物のレイヤー
 
+    private static readonly List<DropPlace> activePlaces = new List<DropPlace>();
+    public static DropPlace Current => activePlaces.Count > 0 ? activePlaces[0] : null;
     private readonly List<Vector3> reservedPositions = new List<Vector3>();
+
+    private void OnEnable() { activePlaces.Add(this); }
+    private void OnDisable() { activePlaces.Remove(this); }
 
     public void OnDrop(PointerEventData eventData)                      // ドロップされたときに行う処理
     {
-        if (eventData.pointerDrag == null) return;
-        if (Time.timeScale <= 0f) return;
+        if (eventData.pointerDrag == null)
+        {
+            return;
+        }
         CardDrag card = eventData.pointerDrag.GetComponent<CardDrag>(); // ドラッグしてきた情報からCardDragを取得
-        if (card == null) return;
-        if (!card.IsDragging) return;
+        if (card == null)
+        {
+            return;
+        }
 
-        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing) return;
-        if (GameManager.Instance != null && !GameManager.Instance.IsNight) return;
+        TryDropCard(card, eventData.position);
+    }
 
-        Vector3 dropWorldPos = ScreenPointToFieldPosition(eventData.position);
+    /// <summary>
+    /// カードをずらした地点に置けるか試して、置けるなら置く
+    /// </summary>
+    public bool TryDropCard(CardDrag card, Vector2 pointerScreen)
+    {
+        if (card == null || !card.IsDragging)
+        {
+            return false;
+        }
+        if (Time.timeScale <= 0f)
+        {
+            return false;
+        }
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        {
+            return false;
+        }
+        if (GameManager.Instance != null && !GameManager.Instance.IsNight)
+        {
+            return false;
+        }
+
+        Vector3 targetScreen = card.ToTargetScreen(pointerScreen);
+
+        if (!TryScreenToField(targetScreen, out Vector3 dropWorldPos))
+        {
+            return false;
+        }
+
+        if (!CanPlaceAt(card, dropWorldPos))
+        {
+            Debug.Log($"[DropPlace] ここには置けません：{dropWorldPos}");
+            return false;
+        }
 
         if (card.cardType == CardType.Building)
         {
-            if(!CanPlaceBuilding(dropWorldPos))
-            {
-                Debug.Log($"[DropPlace] 周囲に建造物か予約があるため置けません： {dropWorldPos}");
-                return;                                                 // 置かれてる場合はここで処理を抜けるので、この後の処理は行われない
-            }
-
-            // 置けると決まったので、位置を予約する
             reservedPositions.Add(dropWorldPos);
         }
 
         Debug.Log($"[DropPlace] Dropped on : {this.gameObject.name}, root : {this.transform.name}");
         card.NotifyDropped(this.transform, dropWorldPos);
+        return true;
+    }
+
+    /// <summary>
+    /// その場所にカードを出せるか
+    /// </summary>
+    public bool CanPlaceAt(CardDrag card, Vector3 worldPos)
+    {
+        if(GameManager.Instance != null && !GameManager.Instance.IsNight)
+        {
+            return false;
+        }
+
+        if(!IsInsideField(worldPos))
+        {
+            return false;
+        }
+
+        if(card.cardType == CardType.Building && !CanPlaceBuilding(worldPos))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// フィールドのコライダーの範囲内か
+    /// </summary>
+    private bool IsInsideField(Vector3 pos)
+    {
+        Collider collider = GetComponent<Collider>();
+        if(collider == null)
+        {
+            return true;
+        }
+
+        Bounds bounds = collider.bounds;
+        return pos.x >= bounds.min.x && pos.x <= bounds.max.x && pos.z >= bounds.min.z && pos.z <= bounds.max.z;
     }
 
     /// <summary>
@@ -66,20 +140,29 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// スクリーン座標を、このField上のワールド座標に変換します
+    /// スクリーン座標を、ワールド座標に変換します
     /// </summary>
-    private Vector3 ScreenPointToFieldPosition(Vector2 screenPos)
+    public bool TryScreenToField(Vector2 screenPos, out Vector3 worldPos)
     {
+        worldPos = transform.position;
+
+        Camera cam = Camera.main;
+        if (cam == null)
+        {
+            return false;
+        }
+
         // raycastでscreen位置をField位置に変換します
-        Ray ray = Camera.main.ScreenPointToRay(screenPos);
+        Ray ray = cam.ScreenPointToRay(screenPos);
         Plane fieldPlane = new Plane(transform.up, transform.position);
 
         if (fieldPlane.Raycast(ray, out float enter))
         {
-            return ray.GetPoint(enter);
+            worldPos = ray.GetPoint(enter);
+            return true;
         }
 
-        return transform.position;
+        return false;
     }
 
     /// <summary>
