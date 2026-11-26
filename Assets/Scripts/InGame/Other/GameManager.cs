@@ -25,8 +25,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject startNightButton;
     [SerializeField] private GameObject playerHand;
     [SerializeField] private GameObject dropPlace;
-    [SerializeField] private GameObject enemyGenerator;
-    [SerializeField] private GameObject allyGenerator;
+    [SerializeField] private GameObject leftEnemyGenerator;
+    [SerializeField] private GameObject leftAllyGenerator;
+    [SerializeField] private GameObject rightEnemyGenerator;
+    [SerializeField] private GameObject rightAllyGenerator;
     [SerializeField] private GameObject moneyUI;
     [SerializeField] private GameObject nightTimeline;
     [SerializeField] private GameObject hpBarAllyMainTower;
@@ -83,8 +85,11 @@ public class GameManager : MonoBehaviour
         playerHand.SetActive(false);
         startNightButton.SetActive(true);
         dropPlace.SetActive(false);
-        enemyGenerator.SetActive(false);
-        allyGenerator.SetActive(false);
+        leftEnemyGenerator.SetActive(false);
+        leftAllyGenerator.SetActive(false);
+        rightEnemyGenerator.SetActive(false);
+        rightAllyGenerator.SetActive(false);
+
 
         // 必要分
         currentState = GameState.Playing;
@@ -183,8 +188,10 @@ public class GameManager : MonoBehaviour
         removeShopManager.Close();
         deckUI.Close();
 
-        enemyGenerator.SetActive(true);
-        allyGenerator.SetActive(true);
+        leftEnemyGenerator.SetActive(true);
+        leftAllyGenerator.SetActive(true);
+        rightEnemyGenerator.SetActive(true);
+        rightAllyGenerator.SetActive(true);
 
         // BGM変更を追加しました
         SoundManager.Instance.ChangeBGM(NightTime);
@@ -199,8 +206,10 @@ public class GameManager : MonoBehaviour
     private void ExitNight(int day, TimeManager.NightEndReason reason)
     {
         deckManager.ReturnHandToDeck();
-        enemyGenerator.SetActive(false);
-        allyGenerator.SetActive(false);
+        leftEnemyGenerator.SetActive(false);
+        leftAllyGenerator.SetActive(false);
+        rightEnemyGenerator.SetActive(false);
+        rightAllyGenerator.SetActive(false);
 
         EnemyDestroy();
         AllyDestroy();
