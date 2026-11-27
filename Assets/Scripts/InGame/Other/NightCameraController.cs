@@ -162,7 +162,11 @@ public class NightCameraController : MonoBehaviour
         // ç∂ÉhÉâÉbÉO
         if(mouse != null)
         {
-            if(mouse.leftButton.wasPressedThisFrame && !IsAnyCardDragging() && !IsPointerOverInteractive(mouse.position.ReadValue()))
+            if(IsAnyCardDragging())
+            {
+                isDragRotating = false;
+            }
+            if(mouse.leftButton.wasPressedThisFrame && !IsPointerOverInteractive(mouse.position.ReadValue()))
             {
                 isDragRotating = true;
             }
@@ -188,15 +192,15 @@ public class NightCameraController : MonoBehaviour
             {
                 h += 1f;
             }
-            if (kb.aKey.isPressed || kb.rightArrowKey.isPressed)
+            if (kb.aKey.isPressed || kb.leftArrowKey.isPressed)
             {
                 h -= 1f;
             }
-            if (kb.wKey.isPressed || kb.rightArrowKey.isPressed)
+            if (kb.wKey.isPressed || kb.upArrowKey.isPressed)
             {
                 v += 1f;
             }
-            if (kb.sKey.isPressed || kb.rightArrowKey.isPressed)
+            if (kb.sKey.isPressed || kb.downArrowKey.isPressed)
             {
                 v -= 1f;
             }
