@@ -22,7 +22,7 @@ public class NightCameraController : MonoBehaviour
     [Tooltip("右へ動ける量")]
     [SerializeField] private float panRight = 8f;
 
-    [Header("首振り(Q:左 / E:右)")]
+    [Header("首振り(左右)")]
     [Tooltip("左右に振れる最大角度")]
     [SerializeField] private float maxYaw = 15f;
     [Tooltip("QEキーを押している間に振れる速さ(度/秒)")]
@@ -31,6 +31,15 @@ public class NightCameraController : MonoBehaviour
     [SerializeField] private float dragSensitivity = 0.15f;
     [Tooltip("ONなら、右へドラッグすると右を向く。OFFなら逆向き")]
     [SerializeField] private bool dragFollowsMouse = true;
+
+    [Header("首振り(上下)")]
+    [Tooltip("基準の向きから、下へ向けられる最大角度")]
+    [SerializeField] private float maxPitchDown = 15f;
+    [Tooltip("基準の向きから、上へ向けられる最大角度")]
+    [SerializeField] private float maxPitchUp = 0f;
+    [Tooltip("ドラッグでの上下の回転量")]
+    [SerializeField] private float pitchSensitivity = 0.1f;
+
 
     [Header("ズーム")]
     [Tooltip("ホイール1目盛りで動く量")]
@@ -55,6 +64,7 @@ public class NightCameraController : MonoBehaviour
     private Vector2 panTarget, panCurrent;
     private float zoomTarget, zoomCurrent;
     private float yawTarget, yawCurrent;
+    private float pitchTarget, pitchCurrent;
 
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
 
@@ -73,6 +83,7 @@ public class NightCameraController : MonoBehaviour
         panTarget = panCurrent = Vector2.zero;
         zoomTarget = zoomCurrent = 0f;
         yawTarget = yawCurrent = 0f;
+        pitchTarget = pitchCurrent = 0f;
         isDragRotating = false;
         active = true;
     }
@@ -158,10 +169,14 @@ public class NightCameraController : MonoBehaviour
 
             if (isDragRotating)
             {
-                float dx = mouse.delta.ReadValue().x;
+                Vector2 delta = mouse.delta.ReadValue();
                 float sign = dragFollowsMouse ? 1f : -1f;
 
-                yawTarget = Mathf.Clamp(yawTarget + dx * dragSensitivity * sign, -maxYaw, maxYaw);
+                // 左右
+                yawTarget = Mathf.Clamp(yawTarget + delta.x * dragSensitivity * sign, -maxYaw, maxYaw);
+
+                // 上下
+                pitchTarget = Mathf.Clamp(pitchTarget - delta.y * pitchSensitivity * sign, -maxPitchUp, maxPitchDown);
             }
         }
 
@@ -315,6 +330,7 @@ public class NightCameraController : MonoBehaviour
             panCurrent = panTarget;
             zoomCurrent = zoomTarget;
             yawCurrent = yawTarget;
+            pitchCurrent = pitchTarget;
             return;
         }
 
@@ -323,12 +339,15 @@ public class NightCameraController : MonoBehaviour
         panCurrent = Vector2.Lerp(panCurrent, panTarget, t);
         zoomCurrent = Mathf.Lerp(zoomCurrent, zoomTarget, t);
         yawCurrent = Mathf.Lerp(yawCurrent, yawTarget, t);
+        pitchCurrent = Mathf.Lerp(pitchCurrent, pitchTarget, t);
     }
 
     private void Apply()
     {
         // 首振り：基準の向きにワールドの上方向周りの回転を足す
-        Quaternion rotation = Quaternion.Euler(baseEuler.x, baseEuler.y + yawCurrent, 0f);
+        Quaternion rotation = Quaternion.Euler(baseEuler.x + pitchCurrent, baseEuler.y + yawCurrent, 0f);
+
+        Quaternion zoomRotation = Quaternion.Euler(baseEuler.x, baseEuler.y + yawCurrent, 0f);
 
         // GameManager が localPosition でカメラを置いているので、合わせる
         Vector3 pan = flatRotation * new Vector3(panCurrent.x, 0f, panCurrent.y);

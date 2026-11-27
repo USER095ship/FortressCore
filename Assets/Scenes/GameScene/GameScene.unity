@@ -563,6 +563,9 @@ MonoBehaviour:
   keyRotateSpeed: 30
   dragSensitivity: 0.12
   dragFollowsMouse: 1
+  maxPitchDown: 30
+  maxPitchUp: 0
+  pitchSensitivity: 0.08
   zoomStep: 3
   zoomInMax: 24
   zoomOutMax: 16
