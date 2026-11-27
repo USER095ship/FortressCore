@@ -14,9 +14,13 @@ public class AllyGenerator : MonoBehaviour
     private class AllySpawnSetting
     {
         //ログ表示用の名前
-        public string enemyName = "Ally";
+        public string allyName = "Ally";
 
         public GameObject prefab;
+
+
+        [Tooltip("生成時に出すエフェクトのPrefab(空なら出さない)")]
+        public GameObject spawnEffectPrefab;
 
         //生成間隔(秒)
         public float spawnInterval = 10f;
@@ -36,12 +40,18 @@ public class AllyGenerator : MonoBehaviour
     [SerializeField]
     private Transform spawnPoint;
 
+    // エフェクトを残しておく時間(この秒数後に自動で消す)
+    [Header("Spawn_Effect_Lifetime")]
+    [SerializeField]
+    private float spawnEffectLifetime = 3f;
+
     [Header("Ally_Spawn_Settings")]
     [SerializeField]
     private AllySpawnSetting[] spawnSettings =
     {
-        new AllySpawnSetting { enemyName = "AllySoldier", spawnInterval = 10f, intervalIncrease = 0f,  spawnOnStart = true }
+        new AllySpawnSetting { allyName = "AllySoldier", spawnInterval = 10f, intervalIncrease = 0f,  spawnOnStart = true }
     };
+
 
     // Unityイベント
 
@@ -55,6 +65,7 @@ public class AllyGenerator : MonoBehaviour
             }
         }
     }
+
 
     private void Update()
     {
@@ -75,6 +86,7 @@ public class AllyGenerator : MonoBehaviour
         }
     }
 
+
     /// <summary>
     /// 設定に従って敵を1体生成するメソッド
     /// </summary>
@@ -82,7 +94,7 @@ public class AllyGenerator : MonoBehaviour
     {
         if (setting.prefab == null)
         {
-            Debug.LogError($"{name} : {setting.enemyName}のPrefabが設定されていません。");
+            Debug.LogError($"{name} : {setting.allyName}のPrefabが設定されていません。");
             return;
         }
 
@@ -95,6 +107,29 @@ public class AllyGenerator : MonoBehaviour
         // Unityが用意したPrefabから実際のGameObjectを作るメソッド
         Instantiate(setting.prefab, spawnPoint.position, spawnPoint.rotation);
 
-        Debug.Log($"{name} : {setting.enemyName}を生成しました。");
+        PlaySpawnEffect(setting);
+
+        Debug.Log($"{name} : {setting.allyName}を生成しました。");
+    }
+
+
+    /// <summary>
+    /// 生成位置にエフェクトを出すメソッド(設定されている場合のみ)
+    /// </summary>
+    private void PlaySpawnEffect(AllySpawnSetting setting)
+    {
+        if (setting.spawnEffectPrefab == null)
+        {
+            return;
+        }
+
+        GameObject effect = Instantiate(
+            setting.spawnEffectPrefab,
+            spawnPoint.position,
+            spawnPoint.rotation
+        );
+
+        // 再生が終わったころに消して、シーンにゴミを残さない
+        Destroy(effect, spawnEffectLifetime);
     }
 }

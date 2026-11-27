@@ -18,6 +18,9 @@ public class EnemyGenerator : MonoBehaviour
 
         public GameObject prefab;
 
+        [Tooltip("生成時に出すエフェクトのPrefab(空なら出さない)")]
+        public GameObject spawnEffectPrefab;
+
         //生成間隔(秒)
         public float spawnInterval = 10f;
 
@@ -35,6 +38,11 @@ public class EnemyGenerator : MonoBehaviour
     [Header("Spawn_Point")]
     [SerializeField]
     private Transform spawnPoint;
+
+    // エフェクトを残しておく時間(この秒数後に自動で消す)
+    [Header("Spawn_Effect_Lifetime")]
+    [SerializeField]
+    private float spawnEffectLifetime = 3f;
 
     [Header("Enemy_Spawn_Settings")]
     [SerializeField]
@@ -97,6 +105,29 @@ public class EnemyGenerator : MonoBehaviour
         // Unityが用意したPrefabから実際のGameObjectを作るメソッド
         Instantiate(setting.prefab, spawnPoint.position, spawnPoint.rotation);
 
+        PlaySpawnEffect(setting);
+
         Debug.Log($"{name} : {setting.enemyName}を生成しました。");
+    }
+
+
+    /// <summary>
+    /// 生成位置にエフェクトを出すメソッド(設定されている場合のみ)
+    /// </summary>
+    private void PlaySpawnEffect(EnemySpawnSetting setting)
+    {
+        if (setting.spawnEffectPrefab == null)
+        {
+            return;
+        }
+
+        GameObject effect = Instantiate(
+            setting.spawnEffectPrefab,
+            spawnPoint.position,
+            spawnPoint.rotation
+        );
+
+        // 再生が終わったころに消して、シーンにゴミを残さない
+        Destroy(effect, spawnEffectLifetime);
     }
 }

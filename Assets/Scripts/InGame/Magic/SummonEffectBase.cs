@@ -1,15 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 
 public abstract class SummonEffectBase : MonoBehaviour, ICardEffect, ILevelAware, ICardStats
 {
-    [Header("ƒŒƒxƒ‹‚²‚Æ‚Ì‹­‰»(Lv1, Lv2, Lv3‚Ì‡)")]
-    [Tooltip("ƒŒƒxƒ‹‚²‚Æ‚É•Ê‚ÌPrefab‚ğo‚µ‚½‚¢‚Æ‚«—pB‹ó‚Ì—“‚ÍAŠî–{‚ÌPrefab‚ğg‚¤")]
+    [Header("ãƒ¬ãƒ™ãƒ«ã”ã¨ã®å¼·åŒ–(Lv1, Lv2, Lv3ã®é †)")]
+    [Tooltip("ãƒ¬ãƒ™ãƒ«ã”ã¨ã«åˆ¥ã®Prefabã‚’å‡ºã—ãŸã„ã¨ãç”¨ã€‚ç©ºã®æ¬„ã¯ã€åŸºæœ¬ã®Prefabã‚’ä½¿ã†")]
     [SerializeField] private GameObject[] prefabByLevel;
-    [Tooltip("Å‘åHP‚Ì”{—¦B•ÊPrefab‚Å‹­‚³‚ğ•Ï‚¦‚éê‡‚ÍA1‚É‚µ‚Ä‚­‚¾‚³‚¢")]
+    [Tooltip("æœ€å¤§HPã®å€ç‡ã€‚åˆ¥Prefabã§å¼·ã•ã‚’å¤‰ãˆã‚‹å ´åˆã¯ã€1ã«ã—ã¦ãã ã•ã„")]
     [SerializeField] private float[] hpMultiplierByLevel = { 1f, 1.5f, 2f };
-    [Tooltip("UŒ‚—Í‚Ì”{—¦B•ÊPrefab‚Å‹­‚³‚ğ•Ï‚¦‚éê‡‚ÍA1‚É‚µ‚Ä‚­‚¾‚³‚¢")]
+    [Tooltip("æ”»æ’ƒåŠ›ã®å€ç‡ã€‚åˆ¥Prefabã§å¼·ã•ã‚’å¤‰ãˆã‚‹å ´åˆã¯ã€1ã«ã—ã¦ãã ã•ã„")]
     [SerializeField] private float[] attackMultiplierByLevel = { 1f, 1.5f, 2f };
+
+    [Header("å¬å–šæ™‚ã®å‘ã")]
+    [SerializeField] private Vector3 spawnRotation = new Vector3(0f, 180f, 0f);
 
     protected int level = 1;
 
@@ -22,7 +25,7 @@ public abstract class SummonEffectBase : MonoBehaviour, ICardEffect, ILevelAware
     }
 
     /// <summary>
-    /// à–¾•¶‚Éo‚¹‚é”’lB{hp}:Å‘åHP {attack}:UŒ‚—Í
+    /// èª¬æ˜æ–‡ã«å‡ºã›ã‚‹æ•°å€¤ã€‚{hp}:æœ€å¤§HP {attack}:æ”»æ’ƒåŠ›
     /// </summary>
     public System.Collections.Generic.Dictionary<string, string> GetStats(int lv)
     {
@@ -56,17 +59,17 @@ public abstract class SummonEffectBase : MonoBehaviour, ICardEffect, ILevelAware
 
         if(prefab == null)
         {
-            Debug.LogWarning($"[{EffectName}] ¢Š«‚·‚éPrefab‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning($"[{EffectName}] å¬å–šã™ã‚‹PrefabãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
             yield break;
         }
 
         if(field == null)
         {
-            Debug.LogWarning($"[{EffectName}] field‚ª“n‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning($"[{EffectName}] fieldãŒæ¸¡ã•ã‚Œã¦ã„ã¾ã›ã‚“");
             yield break;
         }
 
-        GameObject summoned = Instantiate(prefab, targetPosition, Quaternion.identity);
+        GameObject summoned = Instantiate(prefab, targetPosition, Quaternion.Euler(spawnRotation));
         LevelUtil.ScaleHealth(summoned, LevelUtil.Pick(hpMultiplierByLevel, level));
         LevelUtil.ScaleAttack(summoned, LevelUtil.Pick(attackMultiplierByLevel, level));
     }

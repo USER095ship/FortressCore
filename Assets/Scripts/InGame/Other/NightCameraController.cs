@@ -1,49 +1,58 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 /// <summary>
-/// –é‚ÌŠÔ‚¾‚¯A”ÍˆÍ§ŒÀ•t‚«‚ÅƒJƒƒ‰‚ÌˆÚ“®‚ÆƒY[ƒ€‚ğs‚¤
+/// å¤œã®é–“ã ã‘ã€ç¯„å›²åˆ¶é™ä»˜ãã§ã‚«ãƒ¡ãƒ©ã®ç§»å‹•ã¨ã‚ºãƒ¼ãƒ ã‚’è¡Œã†
 /// </summary>
 public class NightCameraController : MonoBehaviour
 {
     [SerializeField] private Transform cameraTransform;
 
-    [Header("ˆÚ“®(Šî€ˆÊ’u‚©‚ç‚Ì”ÍˆÍAƒJƒƒ‰‚ÌŒü‚«‚ªŠî€)")]
+    [Header("ç§»å‹•(åŸºæº–ä½ç½®ã‹ã‚‰ã®ç¯„å›²ã€ã‚«ãƒ¡ãƒ©ã®å‘ããŒåŸºæº–)")]
     [SerializeField] private float moveSpeed = 15f;
-    [Tooltip("‰œ(ƒJƒƒ‰‚ªŒü‚¢‚Ä‚¢‚é•ûŒü)‚Ö“®‚¯‚é—Ê")]
+    [Tooltip("å¥¥(ã‚«ãƒ¡ãƒ©ãŒå‘ã„ã¦ã„ã‚‹æ–¹å‘)ã¸å‹•ã‘ã‚‹é‡")]
     [SerializeField] private float panForward = 25f;
-    [Tooltip("è‘O(ƒJƒƒ‰‘¤)‚Ö“®‚¯‚é—Ê")]
+    [Tooltip("æ‰‹å‰(ã‚«ãƒ¡ãƒ©å´)ã¸å‹•ã‘ã‚‹é‡")]
     [SerializeField] private float panBack = 5f;
-    [Tooltip("¶‚Ö“®‚¯‚é—Ê")]
+    [Tooltip("å·¦ã¸å‹•ã‘ã‚‹é‡")]
     [SerializeField] private float panLeft = 8f;
-    [Tooltip("‰E‚Ö“®‚¯‚é—Ê")]
+    [Tooltip("å³ã¸å‹•ã‘ã‚‹é‡")]
     [SerializeField] private float panRight = 8f;
 
-    [Header("ñU‚è(Q:¶ / E:‰E)")]
-    [Tooltip("¶‰E‚ÉU‚ê‚éÅ‘åŠp“x")]
+    [Header("é¦–æŒ¯ã‚Š(å·¦å³)")]
+    [Tooltip("å·¦å³ã«æŒ¯ã‚Œã‚‹æœ€å¤§è§’åº¦")]
     [SerializeField] private float maxYaw = 15f;
-    [Tooltip("QEƒL[‚ğ‰Ÿ‚µ‚Ä‚¢‚éŠÔ‚ÉU‚ê‚é‘¬‚³(“x/•b)")]
+    [Tooltip("QEã‚­ãƒ¼ã‚’æŠ¼ã—ã¦ã„ã‚‹é–“ã«æŒ¯ã‚Œã‚‹é€Ÿã•(åº¦/ç§’)")]
     [SerializeField] private float keyRotateSpeed = 30f;
-    [Tooltip("ƒhƒ‰ƒbƒO‚Å‚Ì‰ñ“]—Ê(ƒ}ƒEƒX1ƒsƒNƒZƒ‹‚ ‚½‚è‚Ì“x”)")]
+    [Tooltip("ãƒ‰ãƒ©ãƒƒã‚°ã§ã®å›è»¢é‡(ãƒã‚¦ã‚¹1ãƒ”ã‚¯ã‚»ãƒ«ã‚ãŸã‚Šã®åº¦æ•°)")]
     [SerializeField] private float dragSensitivity = 0.15f;
-    [Tooltip("ON‚È‚çA‰E‚Öƒhƒ‰ƒbƒO‚·‚é‚Æ‰E‚ğŒü‚­BOFF‚È‚ç‹tŒü‚«")]
+    [Tooltip("ONãªã‚‰ã€å³ã¸ãƒ‰ãƒ©ãƒƒã‚°ã™ã‚‹ã¨å³ã‚’å‘ãã€‚OFFãªã‚‰é€†å‘ã")]
     [SerializeField] private bool dragFollowsMouse = true;
 
-    [Header("ƒY[ƒ€")]
-    [Tooltip("ƒzƒC[ƒ‹1–Ú·‚è‚Å“®‚­—Ê")]
+    [Header("é¦–æŒ¯ã‚Š(ä¸Šä¸‹)")]
+    [Tooltip("åŸºæº–ã®å‘ãã‹ã‚‰ã€ä¸‹ã¸å‘ã‘ã‚‰ã‚Œã‚‹æœ€å¤§è§’åº¦")]
+    [SerializeField] private float maxPitchDown = 15f;
+    [Tooltip("åŸºæº–ã®å‘ãã‹ã‚‰ã€ä¸Šã¸å‘ã‘ã‚‰ã‚Œã‚‹æœ€å¤§è§’åº¦")]
+    [SerializeField] private float maxPitchUp = 0f;
+    [Tooltip("ãƒ‰ãƒ©ãƒƒã‚°ã§ã®ä¸Šä¸‹ã®å›è»¢é‡")]
+    [SerializeField] private float pitchSensitivity = 0.1f;
+
+
+    [Header("ã‚ºãƒ¼ãƒ ")]
+    [Tooltip("ãƒ›ã‚¤ãƒ¼ãƒ«1ç›®ç››ã‚Šã§å‹•ãé‡")]
     [SerializeField] private float zoomStep = 3f;
-    [Tooltip("Šî€ˆÊ’u‚©‚ç‹ß‚Ã‚¯‚éÅ‘å—Ê")]
+    [Tooltip("åŸºæº–ä½ç½®ã‹ã‚‰è¿‘ã¥ã‘ã‚‹æœ€å¤§é‡")]
     [SerializeField] private float zoomInMax = 4f;
-    [Tooltip("Šî€ˆÊ’u‚©‚ç—£‚ê‚ç‚ê‚éÅ‘å—Ê")]
+    [Tooltip("åŸºæº–ä½ç½®ã‹ã‚‰é›¢ã‚Œã‚‰ã‚Œã‚‹æœ€å¤§é‡")]
     [SerializeField] private float zoomOutMax = 12f;
-    [Tooltip("ON‚È‚çAƒJ[ƒh‚Ìã‚Éƒ}ƒEƒX‚ª‚ ‚é‚Æ‚«‚ÆAƒ}ƒEƒX‚Ì¶ƒNƒŠƒbƒN‚ğ‚µ‚Ä‚¢‚éŠÔ‚ÍƒY[ƒ€‚µ‚È‚¢")]
+    [Tooltip("ONãªã‚‰ã€ã‚«ãƒ¼ãƒ‰ã®ä¸Šã«ãƒã‚¦ã‚¹ãŒã‚ã‚‹ã¨ãã¨ã€ãƒã‚¦ã‚¹ã®å·¦ã‚¯ãƒªãƒƒã‚¯ã‚’ã—ã¦ã„ã‚‹é–“ã¯ã‚ºãƒ¼ãƒ ã—ãªã„")]
     [SerializeField] private bool blockZoomOverCards = true;
 
-    [Header("‚È‚ß‚ç‚©‚³")]
-    [Tooltip("‘å‚«‚¢‚Ù‚Ç‘f‘‚­’Ç]‚·‚éB0‚È‚ç•âŠÔ‚È‚µ")]
+    [Header("ãªã‚ã‚‰ã‹ã•")]
+    [Tooltip("å¤§ãã„ã»ã©ç´ æ—©ãè¿½å¾“ã™ã‚‹ã€‚0ãªã‚‰è£œé–“ãªã—")]
     [SerializeField] private float smoothing = 12f;
 
     private bool active;
@@ -55,11 +64,12 @@ public class NightCameraController : MonoBehaviour
     private Vector2 panTarget, panCurrent;
     private float zoomTarget, zoomCurrent;
     private float yawTarget, yawCurrent;
+    private float pitchTarget, pitchCurrent;
 
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
 
     /// <summary>
-    /// –é‚ÌŠJn‚ÉŒÄ‚ñ‚Å‚­‚¾‚³‚¢BŠî€ˆÊ’u‚É–ß‚µA‘€ì‚ğ—LŒø‚É‚µ‚Ü‚·
+    /// å¤œã®é–‹å§‹æ™‚ã«å‘¼ã‚“ã§ãã ã•ã„ã€‚åŸºæº–ä½ç½®ã«æˆ»ã—ã€æ“ä½œã‚’æœ‰åŠ¹ã«ã—ã¾ã™
     /// </summary>
     public void Begin(Vector3 nightBasePosition)
     {
@@ -73,12 +83,13 @@ public class NightCameraController : MonoBehaviour
         panTarget = panCurrent = Vector2.zero;
         zoomTarget = zoomCurrent = 0f;
         yawTarget = yawCurrent = 0f;
+        pitchTarget = pitchCurrent = 0f;
         isDragRotating = false;
         active = true;
     }
 
     /// <summary>
-    /// ’‹‚ÌŠJn‚ÉŒÄ‚ñ‚Å‚­‚¾‚³‚¢B‘€ì‚ğ–³Œø‚É‚µ‚Ü‚·
+    /// æ˜¼ã®é–‹å§‹æ™‚ã«å‘¼ã‚“ã§ãã ã•ã„ã€‚æ“ä½œã‚’ç„¡åŠ¹ã«ã—ã¾ã™
     /// </summary>
     public void End()
     {
@@ -103,12 +114,12 @@ public class NightCameraController : MonoBehaviour
             isDragRotating = false;
         }
 
-        // ƒQ[ƒ€I—¹Œã‚ÍAGameEndDirector ‚ªƒJƒƒ‰‚ğ“®‚©‚·‚Ì‚ÅG‚ç‚È‚¢
+        // ã‚²ãƒ¼ãƒ çµ‚äº†å¾Œã¯ã€GameEndDirector ãŒã‚«ãƒ¡ãƒ©ã‚’å‹•ã‹ã™ã®ã§è§¦ã‚‰ãªã„
         if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
         {
             return;
         }
-        // ‘JˆÚ’†EƒIƒvƒVƒ‡ƒ“’†‚È‚ÇAƒQ[ƒ€‚ª~‚Ü‚Á‚Ä‚¢‚éŠÔ‚Í“®‚©‚³‚È‚¢
+        // é·ç§»ä¸­ãƒ»ã‚ªãƒ—ã‚·ãƒ§ãƒ³ä¸­ãªã©ã€ã‚²ãƒ¼ãƒ ãŒæ­¢ã¾ã£ã¦ã„ã‚‹é–“ã¯å‹•ã‹ã•ãªã„
         if (Time.timeScale <= 0f)
         {
             return;
@@ -124,7 +135,7 @@ public class NightCameraController : MonoBehaviour
         Mouse mouse = Mouse.current;
         Keyboard kb = Keyboard.current;
 
-        // ---- ‰ñ“] ----
+        // ---- å›è»¢ ----
         // Q / E
         if (kb != null)
         {
@@ -148,24 +159,32 @@ public class NightCameraController : MonoBehaviour
             }
         }
 
-        // ¶ƒhƒ‰ƒbƒO
+        // å·¦ãƒ‰ãƒ©ãƒƒã‚°
         if(mouse != null)
         {
-            if(mouse.leftButton.wasPressedThisFrame && !IsAnyCardDragging() && !IsPointerOverInteractive(mouse.position.ReadValue()))
+            if(IsAnyCardDragging())
+            {
+                isDragRotating = false;
+            }
+            if(mouse.leftButton.wasPressedThisFrame &&  !IsPointerOverInteractive(mouse.position.ReadValue()))
             {
                 isDragRotating = true;
             }
 
             if (isDragRotating)
             {
-                float dx = mouse.delta.ReadValue().x;
+                Vector2 delta = mouse.delta.ReadValue();
                 float sign = dragFollowsMouse ? 1f : -1f;
 
-                yawTarget = Mathf.Clamp(yawTarget + dx * dragSensitivity * sign, -maxYaw, maxYaw);
+                // å·¦å³
+                yawTarget = Mathf.Clamp(yawTarget + delta.x * dragSensitivity * sign, -maxYaw, maxYaw);
+
+                // ä¸Šä¸‹
+                pitchTarget = Mathf.Clamp(pitchTarget - delta.y * pitchSensitivity * sign, -maxPitchUp, maxPitchDown);
             }
         }
 
-        // ---- ˆÚ“® ----
+        // ---- ç§»å‹• ----
         if (kb != null)
         {
             float h = 0f, v = 0f;
@@ -194,7 +213,7 @@ public class NightCameraController : MonoBehaviour
                     dir.Normalize();
                 }
 
-                // ñ‚ğU‚Á‚Ä‚¢‚éŠÔ‚ÍA¡Œü‚¢‚Ä‚¢‚é•ûŒü‚ğ‘O‚É‚·‚é
+                // é¦–ã‚’æŒ¯ã£ã¦ã„ã‚‹é–“ã¯ã€ä»Šå‘ã„ã¦ã„ã‚‹æ–¹å‘ã‚’å‰ã«ã™ã‚‹
                 Vector3 rotated = Quaternion.Euler(0f, yawCurrent, 0f) * new Vector3(dir.x, 0f, dir.y);
 
                 panTarget += new Vector2(rotated.x, rotated.z) * (moveSpeed * Time.deltaTime);
@@ -204,13 +223,13 @@ public class NightCameraController : MonoBehaviour
 
         }
 
-        // ---- ƒY[ƒ€ ----
+        // ---- ã‚ºãƒ¼ãƒ  ----
         if (mouse != null)
         {
             float scroll = mouse.scroll.ReadValue().y;
             if (scroll != 0f && !IsZoomBlocked(mouse))
             {
-                // ŠÂ‹«‚É‚æ‚Á‚Ä’l‚Ì‘å‚«‚³‚ªˆá‚¤‚Ì‚ÅAŒü‚«‚¾‚¯‚ğg‚Á‚Ä1–Ú·‚è•ª“®‚©‚·
+                // ç’°å¢ƒã«ã‚ˆã£ã¦å€¤ã®å¤§ãã•ãŒé•ã†ã®ã§ã€å‘ãã ã‘ã‚’ä½¿ã£ã¦1ç›®ç››ã‚Šåˆ†å‹•ã‹ã™
                 zoomTarget += Mathf.Sign(scroll) * zoomStep;
                 zoomTarget = Mathf.Clamp(zoomTarget, -zoomOutMax, zoomInMax);
             }
@@ -218,7 +237,7 @@ public class NightCameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒJ[ƒh‚ğ‚Â‚©‚ñ‚Å‚¢‚é‚©
+    /// ã‚«ãƒ¼ãƒ‰ã‚’ã¤ã‹ã‚“ã§ã„ã‚‹ã‹
     /// </summary>
     /// <returns></returns>
     private bool IsAnyCardDragging()
@@ -234,9 +253,9 @@ public class NightCameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒY[ƒ€‚ğ–³Œø‚É‚·‚éğŒ
-    /// Eƒ}ƒEƒX‚ªƒJ[ƒh‚Ìã‚É‚ ‚é
-    /// Eƒ}ƒEƒX‚Ì¶ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚Ä‚¢‚é(ƒJ[ƒh‚Ìƒhƒ‰ƒbƒO’†‚ğŠÜ‚Ş)
+    /// ã‚ºãƒ¼ãƒ ã‚’ç„¡åŠ¹ã«ã™ã‚‹æ¡ä»¶
+    /// ãƒ»ãƒã‚¦ã‚¹ãŒã‚«ãƒ¼ãƒ‰ã®ä¸Šã«ã‚ã‚‹
+    /// ãƒ»ãƒã‚¦ã‚¹ã®å·¦ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ã¦ã„ã‚‹(ã‚«ãƒ¼ãƒ‰ã®ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã‚’å«ã‚€)
     /// </summary>
     private bool IsZoomBlocked(Mouse mouse)
     {
@@ -274,7 +293,7 @@ public class NightCameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒ}ƒEƒX‚ªƒJ[ƒh‚©ƒ{ƒ^ƒ“‚Ìã‚É‚ ‚é‚©
+    /// ãƒã‚¦ã‚¹ãŒã‚«ãƒ¼ãƒ‰ã‹ãƒœã‚¿ãƒ³ã®ä¸Šã«ã‚ã‚‹ã‹
     /// </summary>
     private bool IsPointerOverInteractive(Vector2 screenPos)
     {
@@ -315,22 +334,26 @@ public class NightCameraController : MonoBehaviour
             panCurrent = panTarget;
             zoomCurrent = zoomTarget;
             yawCurrent = yawTarget;
+            pitchCurrent = pitchTarget;
             return;
         }
 
-        // ƒtƒŒ[ƒ€ƒŒ[ƒg‚ÉˆË‘¶‚µ‚È‚¢•âŠÔ
+        // ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã«ä¾å­˜ã—ãªã„è£œé–“
         float t = 1f - Mathf.Exp(-smoothing * Time.deltaTime);
         panCurrent = Vector2.Lerp(panCurrent, panTarget, t);
         zoomCurrent = Mathf.Lerp(zoomCurrent, zoomTarget, t);
         yawCurrent = Mathf.Lerp(yawCurrent, yawTarget, t);
+        pitchCurrent = Mathf.Lerp(pitchCurrent, pitchTarget, t);
     }
 
     private void Apply()
     {
-        // ñU‚èFŠî€‚ÌŒü‚«‚Éƒ[ƒ‹ƒh‚Ìã•ûŒüü‚è‚Ì‰ñ“]‚ğ‘«‚·
-        Quaternion rotation = Quaternion.Euler(baseEuler.x, baseEuler.y + yawCurrent, 0f);
+        // é¦–æŒ¯ã‚Šï¼šåŸºæº–ã®å‘ãã«ãƒ¯ãƒ¼ãƒ«ãƒ‰ã®ä¸Šæ–¹å‘å‘¨ã‚Šã®å›è»¢ã‚’è¶³ã™
+        Quaternion rotation = Quaternion.Euler(baseEuler.x + pitchCurrent, baseEuler.y + yawCurrent, 0f);
 
-        // GameManager ‚ª localPosition ‚ÅƒJƒƒ‰‚ğ’u‚¢‚Ä‚¢‚é‚Ì‚ÅA‡‚í‚¹‚é
+        Quaternion zoomRotation = Quaternion.Euler(baseEuler.x, baseEuler.y + yawCurrent, 0f);
+
+        // GameManager ãŒ localPosition ã§ã‚«ãƒ¡ãƒ©ã‚’ç½®ã„ã¦ã„ã‚‹ã®ã§ã€åˆã‚ã›ã‚‹
         Vector3 pan = flatRotation * new Vector3(panCurrent.x, 0f, panCurrent.y);
         Vector3 zoom = rotation * Vector3.forward * zoomCurrent;
 
