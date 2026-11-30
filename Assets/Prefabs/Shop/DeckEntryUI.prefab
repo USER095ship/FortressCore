@@ -218,7 +218,7 @@ GameObject:
   - component: {fileID: 1555725559233726697}
   - component: {fileID: 5860127027055911455}
   - component: {fileID: 4003334232064851294}
-  - component: {fileID: 7381647818689964748}
+  - component: {fileID: 1788218605062917757}
   m_Layer: 5
   m_Name: MergeButton
   m_TagString: Untagged
@@ -328,7 +328,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &7381647818689964748
+--- !u!114 &1788218605062917757
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -337,9 +337,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3664215821103189369}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed9bbdc59a1420542b2097e98c3915fa, type: 3}
+  m_Script: {fileID: 11500000, guid: efd111efe9823d0449c5cc35320642bc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonStartSE
+  m_EditorClassIdentifier: Assembly-CSharp::MergeButtonSE
 --- !u!1 &5235997291182893403
 GameObject:
   m_ObjectHideFlags: 0
