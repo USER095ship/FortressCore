@@ -1334,7 +1334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleSceneController
   sceneName: GameScene
-  hitSE: {fileID: 8300000, guid: 06afa2dc9b5c6b74682d8a563073f54b, type: 3}
+  hitSE: {fileID: 8300000, guid: 2a2e3413328e3e04eb53efadab67b564, type: 3}
   seVolume: 1
 --- !u!4 &1196745234
 Transform:
@@ -1987,6 +1987,8 @@ MonoBehaviour:
   deathEffectPrefab: {fileID: 0}
   effectLifeTime: 2
   currentHP: 0
+  deathSE: {fileID: 0}
+  seVolume: 1
   owner: 1
   towerPotision: {fileID: 0}
 --- !u!1001 &2085434432
@@ -2144,6 +2146,8 @@ MonoBehaviour:
   deathEffectPrefab: {fileID: 0}
   effectLifeTime: 2
   currentHP: 0
+  deathSE: {fileID: 0}
+  seVolume: 1
   owner: 0
   towerPotision: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
