@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class TowerController : MonoBehaviour
@@ -15,6 +14,10 @@ public class TowerController : MonoBehaviour
 
     [Header("回転設定")]
     [SerializeField] private float rotationSpeed = 10f;
+
+    [Header("狙わない対象")]
+    [Tooltip("ONなら、CoreTower(コアタワー)は狙わない")]
+    [SerializeField] private bool ignoreCoreTower = true;
 
     private Transform currentTarget;    // 現在ターゲット
     private float fireCooldown = 0f;
@@ -82,7 +85,6 @@ public class TowerController : MonoBehaviour
             if(distance > attackRange || !currentTarget.gameObject.activeInHierarchy)
             {
                 currentTarget = null;
-                //Debug.Log("[TowerContoller]ターゲットを見失いました");
             }
         }
 
@@ -99,6 +101,12 @@ public class TowerController : MonoBehaviour
 
         foreach(Collider hit in hits)
         {
+            // コアタワーは狙わない
+            if(ignoreCoreTower && hit.GetComponentInParent<CoreTower>() != null)
+            {
+                continue;
+            }
+
             // ターゲット配列内の要素数全部との距離を計算する
             float distance = Vector3.Distance(transform.position, hit.transform.position);
             // もし distance が今一番近いターゲット nearestDist よりも近ければ distance を nearestDist にする
