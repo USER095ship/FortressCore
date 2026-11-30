@@ -1,4 +1,4 @@
-ï»¿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,54 +6,57 @@ using UnityEngine.InputSystem;
 
 public enum CardType
 {
-    Building,   // å»ºé€ ç‰©ç”Ÿæˆã‚«ãƒ¼ãƒ‰ã®éš›ã«é¸ã¶
-    Magic       // é­”æ³•ã‚«ãƒ¼ãƒ‰ã®éš›ã«é¸ã¶
+    Building,   // Œš‘¢•¨¶¬ƒJ[ƒh‚ÌÛ‚É‘I‚Ô
+    Magic       // –‚–@ƒJ[ƒh‚ÌÛ‚É‘I‚Ô
 }
 
 /// <summary>
-/// ã‚«ãƒ¼ãƒ‰ã®åŸºç¤ã‚¹ã‚¯ãƒªãƒ—ãƒˆã§ã™
-/// Inspectorä¸Šã§å»ºé€ ç‰©ã‚«ãƒ¼ãƒ‰ã‹é­”æ³•ã‚«ãƒ¼ãƒ‰ã‹é¸ã‚“ã§ä½¿ç”¨ã—ã¦ãã ã•ã„
+/// ƒJ[ƒh‚ÌŠî‘bƒXƒNƒŠƒvƒg‚Å‚·
+/// Inspectorã‚ÅŒš‘¢•¨ƒJ[ƒh‚©–‚–@ƒJ[ƒh‚©‘I‚ñ‚Åg—p‚µ‚Ä‚­‚¾‚³‚¢
 /// </summary>
 public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
 {
-    [Header("ã‚«ãƒ¼ãƒ‰ç¨®åˆ¥")]
+    [Header("ƒJ[ƒhí•Ê")]
     public CardType cardType = CardType.Building;
 
-    public Transform cardParent;                        // ãƒ‰ãƒ­ãƒƒãƒ—å…ˆ
-    private Transform originalParent;                   // ã“ã®ã‚«ãƒ¼ãƒ‰ã®å…ƒã®è¦ª
-    private Vector3 originalPosition;                   // ã“ã®ã‚«ãƒ¼ãƒ‰ã®å…ƒã®ä½ç½®
-    private bool isDropped;                             // ãƒ‰ãƒ­ãƒƒãƒ—æˆåŠŸãƒ•ãƒ©ã‚°
+    public Transform cardParent;                        // ƒhƒƒbƒvæ
+    private Transform originalParent;                   // ‚±‚ÌƒJ[ƒh‚ÌŒ³‚Ìe
+    private Vector3 originalPosition;                   // ‚±‚ÌƒJ[ƒh‚ÌŒ³‚ÌˆÊ’u
+    private bool isDropped;                             // ƒhƒƒbƒv¬Œ÷ƒtƒ‰ƒO
     private CanvasGroup canvasGroup;
 
-    [Header("å‚ç…§ï¼ˆæœªè¨­å®šãªã‚‰ã‚¿ã‚°ã‹ã‚‰è‡ªå‹•å–å¾—ï¼‰")]
+    [Header("QÆi–¢İ’è‚È‚çƒ^ƒO‚©‚ç©“®æ“¾j")]
     public Transform playerCanvas;
     public Transform zoomPoint;
 
-    [Header("ã‚ºãƒ¼ãƒ æ¼”å‡ºè¨­å®š")]
-    public float zoomScale = 1.5f;                      // æ‹¡å¤§ç‡
-    public float zoomMoveTime = 0.3f;                   // ä¸­å¤®ã¸ç§»å‹•ã™ã‚‹æ™‚é–“
-    public float zoomHoldTime = 0.5f;                   // ä¸­å¤®ã§æ­¢ã‚ã¦ãŠãæ™‚é–“
-    [Header("æ´ã‚“ã æ™‚ã®è¡¨ç¤º")]
-    [Tooltip("æ´ã‚“ã§ã„ã‚‹é–“ã®ã‚«ãƒ¼ãƒ‰ã®å¤§ãã•")]
+    [Header("ƒY[ƒ€‰‰oİ’è")]
+    public float zoomScale = 1.5f;                      // Šg‘å—¦
+    public float zoomMoveTime = 0.3f;                   // ’†‰›‚ÖˆÚ“®‚·‚éŠÔ
+    public float zoomHoldTime = 0.5f;                   // ’†‰›‚Å~‚ß‚Ä‚¨‚­ŠÔ
+    [Header("’Í‚ñ‚¾‚Ì•\¦")]
+    [Tooltip("’Í‚ñ‚Å‚¢‚éŠÔ‚ÌƒJ[ƒh‚Ì‘å‚«‚³")]
     public float dragScale = 0.6f;
 
-    [Header("é…ç½®ä½ç½®(æ´ã‚“ã ä½ç½®ã‹ã‚‰ã®ãšã‚Œ)")]
-    [Tooltip("å®Ÿéš›ã«å‡ºã‚‹å ´æ‰€ã‚’ã€ãƒã‚¦ã‚¹ä½ç½®ã‹ã‚‰ç”»é¢ã®ä¸Šæ–¹å‘ã¸ã€ç”»é¢ã®é«˜ã•ã®ä½•å‰²ãšã‚‰ã™ã‹")]
+    [Header("‘«Œ³‚Ì‘å‚«‚³")]
+    [Tooltip("’u‚¢‚½‚Ì‘«Œ³‚Ì”¼Œa")]
+    public float footprintRadius = 0f;
+    [Header("”z’uˆÊ’u(’Í‚ñ‚¾ˆÊ’u‚©‚ç‚Ì‚¸‚ê)")]
+    [Tooltip("ÀÛ‚Éo‚éêŠ‚ğAƒ}ƒEƒXˆÊ’u‚©‚ç‰æ–Ê‚Ìã•ûŒü‚ÖA‰æ–Ê‚Ì‚‚³‚Ì‰½Š„‚¸‚ç‚·‚©")]
     public float placementOffsetRatio = 0.2f;
-    [Tooltip("ç¯„å›²ã‚’æŒãŸãªã„åŠ¹æœ(å¬å–šãƒ»ã‚¿ãƒ¯ãƒ¼)ã®å††ã®åŠå¾„")]
+    [Tooltip("”ÍˆÍ‚ğ‚½‚È‚¢Œø‰Ê(¢Š«Eƒ^ƒ[)‚Ì‰~‚Ì”¼Œa")]
     public float previewRadius = 1f;
 
-    [Header("ç™ºå‹•åŠ¹æœ")]
-    public GameObject magicEffectPrefab;                // ICardEffectã‚’å®Ÿè£…ã—ãŸã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆä»˜ãã®Prefab
+    [Header("”­“®Œø‰Ê")]
+    public GameObject magicEffectPrefab;                // ICardEffect‚ğÀ‘•‚µ‚½ƒRƒ“ƒ|[ƒlƒ“ƒg•t‚«‚ÌPrefab
 
     private bool isPlayingnow = false;
     private Vector3 originalScale;
 
-    private Vector3 dropWorldPos;                       // ãƒ‰ãƒ­ãƒƒãƒ—æ™‚ã«ç¢ºå®šã—ãŸãƒ¯ãƒ¼ãƒ«ãƒ‰ä¸Šåº§æ¨™
-    private bool effectStarted;                         // ç™ºå‹•ãŒç¢ºå®šã—ãŸã‹
+    private Vector3 dropWorldPos;                       // ƒhƒƒbƒv‚ÉŠm’è‚µ‚½ƒ[ƒ‹ƒhãÀ•W
+    private bool effectStarted;                         // ”­“®‚ªŠm’è‚µ‚½‚©
 
     /// <summary>
-    /// ä»Šãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®ã‚«ãƒ¼ãƒ‰ã®ä¸€è¦§
+    /// ¡ƒhƒ‰ƒbƒO’†‚ÌƒJ[ƒh‚Ìˆê——
     /// </summary>
     public static readonly System.Collections.Generic.HashSet<CardDrag> DraggingCards = new System.Collections.Generic.HashSet<CardDrag>();
 
@@ -74,24 +77,24 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             }
         }
     }
-    public bool IsConsumed { get; private set; }        // ç™ºå‹•ã«ä½¿ã‚ã‚ŒãŸã‹
+    public bool IsConsumed { get; private set; }        // ”­“®‚Ég‚í‚ê‚½‚©
 
-    // 11/18è¿½åŠ 
+    // 11/18’Ç‰Á
     [Header("Appear_SE")]
     [SerializeField]
-    protected AudioClip AppearSE;     // å½“ãŸã£ãŸéŸ³
+    protected AudioClip AppearSE;     // “–‚½‚Á‚½‰¹
 
     [SerializeField, Range(0f, 1f)]
     protected float seVolume = 1f;
 
-    // ButtleSEã«è¿½åŠ ã—ã¦ãã ã•ã„ã€ã“ã‚Œä»¥ä¸Šã®è¿½åŠ ã¯ä¸è¦ã§ã™
+    // ButtleSE‚É’Ç‰Á‚µ‚Ä‚­‚¾‚³‚¢A‚±‚êˆÈã‚Ì’Ç‰Á‚Í•s—v‚Å‚·
     public SEType type => SEType.Battle;
 
 
     void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
-        originalScale = transform.localScale;           // æœ€åˆã«ä»Šã®å¤§ãã•ã‚’è¨˜éŒ²ã™ã‚‹
+        originalScale = transform.localScale;           // Å‰‚É¡‚Ì‘å‚«‚³‚ğ‹L˜^‚·‚é
 
         if (zoomPoint == null)
         {
@@ -102,7 +105,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             }
             else
             {
-                Debug.LogWarning("[CardDrag] Tag 'ZoomPoint' ãŒä»˜ã„ãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã§ã—ãŸã€‚");
+                Debug.LogWarning("[CardDrag] Tag 'ZoomPoint' ‚ª•t‚¢‚½ƒIƒuƒWƒFƒNƒg‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½B");
             }
 
         }
@@ -116,7 +119,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             }
             else
             {
-                Debug.LogWarning("[CardDrag] Tag 'PlayerCanvas' ãŒä»˜ã„ãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã§ã—ãŸã€‚");
+                Debug.LogWarning("[CardDrag] Tag 'PlayerCanvas' ‚ª•t‚¢‚½ƒIƒuƒWƒFƒNƒg‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½B");
             }
         }
     }
@@ -163,7 +166,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ãƒ‰ãƒ©ãƒƒã‚°ã‚’å–ã‚Šæ¶ˆã—ã¦ã€ã‚«ãƒ¼ãƒ‰ã‚’å…ƒã®ä½ç½®ã«æˆ»ã™
+    /// ƒhƒ‰ƒbƒO‚ğæ‚èÁ‚µ‚ÄAƒJ[ƒh‚ğŒ³‚ÌˆÊ’u‚É–ß‚·
     /// </summary>
     private void CancelDrag()
     {
@@ -183,7 +186,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ãƒ‰ãƒ©ãƒƒã‚°ã•ã‚Œå§‹ã‚ãŸã¨ãã®å‡¦ç†ã§ã™
+    /// ƒhƒ‰ƒbƒO‚³‚ên‚ß‚½‚Æ‚«‚Ìˆ—‚Å‚·
     /// </summary>
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -195,24 +198,24 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
         IsDragging = true;
 
-        originalPosition = transform.position;                  // ä»Šã®ä½ç½®ã‚’å…ƒã®ä½ç½®ã«ã™ã‚‹
-        originalParent = transform.parent;                      // ä»Šã®è¦ªã‚’å…ƒã®è¦ªã«ã™ã‚‹
+        originalPosition = transform.position;                  // ¡‚ÌˆÊ’u‚ğŒ³‚ÌˆÊ’u‚É‚·‚é
+        originalParent = transform.parent;                      // ¡‚Ìe‚ğŒ³‚Ìe‚É‚·‚é
         isDropped = false;
 
-        transform.SetParent(playerCanvas, true);                // ã‚«ãƒ¼ãƒ‰ã®è¦ªã‚’ã‚­ãƒ£ãƒ³ãƒã‚¹ã«å¤‰æ›´ã™ã‚‹
+        transform.SetParent(playerCanvas, true);                // ƒJ[ƒh‚Ìe‚ğƒLƒƒƒ“ƒoƒX‚É•ÏX‚·‚é
         transform.localScale = originalScale * dragScale;
         if(CardInfoPanel.Instance != null)
         {
             CardInfoPanel.Instance.Show(this);
         }
-        canvasGroup.blocksRaycasts = false;                     // å½“ãŸã‚Šåˆ¤å®šã‚’æ¶ˆã™
+        canvasGroup.blocksRaycasts = false;                     // “–‚½‚è”»’è‚ğÁ‚·
 
         if(CardPlacementPreview.Instance != null)
         {
             CardPlacementPreview.Instance.UpdatePreview(this, eventData.position);
         }
 
-        // æ‰‹æœ­ã‹ã‚‰æŠœã‘ãŸæ™‚ã€æ®‹ã£ãŸã‚«ãƒ¼ãƒ‰ã‚’è©°ã‚ç›´ã™
+        // èD‚©‚ç”²‚¯‚½Ac‚Á‚½ƒJ[ƒh‚ğ‹l‚ß’¼‚·
         HandLayout handLayout = originalParent.GetComponent<HandLayout>();
         if (handLayout != null)
         {
@@ -221,12 +224,12 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®å‡¦ç†ã§ã™
+    /// ƒhƒ‰ƒbƒO’†‚Ìˆ—‚Å‚·
     /// </summary>
     public void OnDrag(PointerEventData eventData)
     {
         if (isPlayingnow || !IsDragging) return;
-        transform.position = eventData.position;                // ä»Šã®ãƒã‚¦ã‚¹ã®ä½ç½®ã‚’ã‚«ãƒ¼ãƒ‰ã®ä½ç½®ã«ã™ã‚‹
+        transform.position = eventData.position;                // ¡‚Ìƒ}ƒEƒX‚ÌˆÊ’u‚ğƒJ[ƒh‚ÌˆÊ’u‚É‚·‚é
         if (CardPlacementPreview.Instance != null)
         {
             CardPlacementPreview.Instance.UpdatePreview(this, eventData.position);
@@ -234,7 +237,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ãƒ‰ãƒ©ãƒƒã‚°ã‚’çµ‚ãˆãŸã¨ãã®å‡¦ç†ã§ã™
+    /// ƒhƒ‰ƒbƒO‚ğI‚¦‚½‚Æ‚«‚Ìˆ—‚Å‚·
     /// </summary>
     public void OnEndDrag(PointerEventData eventData)
     {
@@ -261,29 +264,29 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
             Debug.Log($"[Card] OnEndDrag isDropped = {isDropped}");
             StartCoroutine(PlayMagicEffect());
 
-            // SEã‚’æµã™
+            // SE‚ğ—¬‚·
             PlaySE(AppearSE);
 
         }
         else
         {
-            canvasGroup.blocksRaycasts = true;                      // å½“ãŸã‚Šåˆ¤å®šã‚’å…¥ã‚Œã‚‹
+            canvasGroup.blocksRaycasts = true;                      // “–‚½‚è”»’è‚ğ“ü‚ê‚é
             ReturnToOriginalPosition();
         }
     }
 
     /// <summary>
-    /// æ®µã€…ã¨ç§»å‹•ã—ã¦ã„ããŸã‚ã®å‡¦ç†ã§ã™
+    /// ’iX‚ÆˆÚ“®‚µ‚Ä‚¢‚­‚½‚ß‚Ìˆ—‚Å‚·
     /// </summary>
-    /// <param name="fromePos">æœ€åˆã®ä½ç½®</param>
-    /// <param name="toPos">ç›®æ¨™ã®ä½ç½®</param>
-    /// <param name="fromScale">æœ€åˆã®æ‹¡å¤§å€¤</param>
-    /// <param name="toScale">ç›®æ¨™ã®æ‹¡å¤§å€¤</param>
-    /// <param name="duration">ä½•ç§’ã‹ã‘ã‚‹ã‹</param>
+    /// <param name="fromePos">Å‰‚ÌˆÊ’u</param>
+    /// <param name="toPos">–Ú•W‚ÌˆÊ’u</param>
+    /// <param name="fromScale">Å‰‚ÌŠg‘å’l</param>
+    /// <param name="toScale">–Ú•W‚ÌŠg‘å’l</param>
+    /// <param name="duration">‰½•b‚©‚¯‚é‚©</param>
     /// <returns></returns>
     private IEnumerator MoveAndScale(Vector3 fromePos, Vector3 toPos, Vector3 fromScale, Vector3 toScale, float duration)
     {
-        // frome ã‹ã‚‰ to ã¸ã¨ç§»å‹•ã—ã¦ã„ã
+        // frome ‚©‚ç to ‚Ö‚ÆˆÚ“®‚µ‚Ä‚¢‚­
         float t = 0f;
         while (t < duration)
         {
@@ -298,15 +301,15 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ã‚«ãƒ¼ãƒ‰ã‚’ç½®ãå ´æ‰€ãŒãªã‹ã£ãŸã¨ãã«å…ƒã®å ´æ‰€ã«æˆ»ã™å‡¦ç†ã§ã™
+    /// ƒJ[ƒh‚ğ’u‚­êŠ‚ª‚È‚©‚Á‚½‚Æ‚«‚ÉŒ³‚ÌêŠ‚É–ß‚·ˆ—‚Å‚·
     /// </summary>
     private void ReturnToOriginalPosition()
     {
-        transform.SetParent(originalParent, false);             // ã‚«ãƒ¼ãƒ‰ã®è¦ªã‚’å…ƒã®è¦ªã«æˆ»ã™
-        transform.position = originalPosition;                  // ã‚«ãƒ¼ãƒ‰ã®ä½ç½®ã‚’å…ƒã®ä½ç½®ã«æˆ»ã™
+        transform.SetParent(originalParent, false);             // ƒJ[ƒh‚Ìe‚ğŒ³‚Ìe‚É–ß‚·
+        transform.position = originalPosition;                  // ƒJ[ƒh‚ÌˆÊ’u‚ğŒ³‚ÌˆÊ’u‚É–ß‚·
         transform.localScale = originalScale;
 
-        // æ‰‹æœ­ã«æˆ»ã£ãŸã¨ãã€å†é…ç½®ã™ã‚‹
+        // èD‚É–ß‚Á‚½‚Æ‚«AÄ”z’u‚·‚é
         HandLayout handLayout = originalParent.GetComponent<HandLayout>();
         if (handLayout != null)
         {
@@ -315,10 +318,10 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ç½®ãå ´æ‰€ãŒã‚ã£ãŸã¨ãã€ç½®ã‹ã‚ŒãŸå‡¦ç†ã‚’ã™ã‚‹ãŸã‚ã®ã‚‚ã®ã§ã™
-    /// å¿…ãšç½®ãå ´æ‰€å´ã§ã“ã®å‡¦ç†ã‚’å‘¼ã³å‡ºã—ã¦ãã ã•ã„
+    /// ’u‚­êŠ‚ª‚ ‚Á‚½‚Æ‚«A’u‚©‚ê‚½ˆ—‚ğ‚·‚é‚½‚ß‚Ì‚à‚Ì‚Å‚·
+    /// •K‚¸’u‚­êŠ‘¤‚Å‚±‚Ìˆ—‚ğŒÄ‚Ño‚µ‚Ä‚­‚¾‚³‚¢
     /// </summary>
-    /// <param name="dropParent">ç½®ãå ´æ‰€ã®è¦ª</param>
+    /// <param name="dropParent">’u‚­êŠ‚Ìe</param>
     public void NotifyDropped(Transform dropParent, Vector3 worldPos)
     {
         cardParent = dropParent;
@@ -327,7 +330,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// å¤œã‹ã©ã†ã‹ã®åˆ¤å®šå‡¦ç†
+    /// –é‚©‚Ç‚¤‚©‚Ì”»’èˆ—
     /// </summary>
     private bool IsNightNow()
     {
@@ -335,7 +338,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ç™ºå‹•ã›ãšã«ã‚«ãƒ¼ãƒ‰ã‚’æ‰‹æœ­ã¸æˆ»ã™
+    /// ”­“®‚¹‚¸‚ÉƒJ[ƒh‚ğèD‚Ö–ß‚·
     /// </summary>
     private void CancelPlay()
     {
@@ -362,14 +365,14 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
 
     /// <summary>
-    /// é­”æ³•ã‚«ãƒ¼ãƒ‰ã®æ¼”å‡ºã¨ç™ºå‹•å‡¦ç†ã‚’ã™ã‚‹ç‚ºã®ã‚‚ã®ã§ã™
+    /// –‚–@ƒJ[ƒh‚Ì‰‰o‚Æ”­“®ˆ—‚ğ‚·‚éˆ×‚Ì‚à‚Ì‚Å‚·
     /// </summary>
     private IEnumerator PlayMagicEffect()
     {
         isPlayingnow = true;
 
-        Debug.Log($"[CardDrag] PlayMagicEffecté–‹å§‹ cardParent={cardParent.name}, position={cardParent.position}");
-        // æœ€åˆã«ã‚ºãƒ¼ãƒ ã—ã¦è¦‹ã›ã‚‹
+        Debug.Log($"[CardDrag] PlayMagicEffectŠJn cardParent={cardParent.name}, position={cardParent.position}");
+        // Å‰‚ÉƒY[ƒ€‚µ‚ÄŒ©‚¹‚é
         yield return StartCoroutine(MoveAndScale(transform.position, zoomPoint.position, transform.localScale,
                                                  originalScale * zoomScale, zoomMoveTime));
 
@@ -384,21 +387,21 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         IsConsumed = true;
         effectStarted = true;
 
-        DropPlace field = cardParent.GetComponent<DropPlace>();     // ç½®ã„ãŸã¨ã“ã‚ã‹ã‚‰DropPlaceã‚’èª­ã¿å–ã‚Šã€fieldã«æ ¼ç´ã™ã‚‹
+        DropPlace field = cardParent.GetComponent<DropPlace>();     // ’u‚¢‚½‚Æ‚±‚ë‚©‚çDropPlace‚ğ“Ç‚İæ‚èAfield‚ÉŠi”[‚·‚é
 
-        Vector3 effectSpawnPos = cardParent.position;               // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å§‹ã‚ã‚‹åœ°ç‚¹ãƒ»å›è»¢ã‚’è¨­å®šã™ã‚‹
+        Vector3 effectSpawnPos = cardParent.position;               // ƒGƒtƒFƒNƒg‚ğn‚ß‚é’n“_E‰ñ“]‚ğİ’è‚·‚é
         Quaternion effectSpawnRot = cardParent.rotation;
         Debug.Log($"[CardDrag] effectSpawnPos={effectSpawnPos}");
 
-        GameObject effectObj = null;                                // ã‚¨ãƒ©ãƒ¼é˜²æ­¢ã®ãŸã‚nullã§åˆæœŸè¨­å®š
+        GameObject effectObj = null;                                // ƒGƒ‰[–h~‚Ì‚½‚ßnull‚Å‰Šúİ’è
         ICardEffect effect = null;
 
         if (magicEffectPrefab != null)
         {
-            effectObj = Instantiate(magicEffectPrefab, effectSpawnPos, effectSpawnRot);     // nullã®ã¾ã¾ã§ãªã‘ã‚Œã°ã€effectObjã®ã‚¯ãƒ­ãƒ¼ãƒ³ã‚’ä½œã‚‹
+            effectObj = Instantiate(magicEffectPrefab, effectSpawnPos, effectSpawnRot);     // null‚Ì‚Ü‚Ü‚Å‚È‚¯‚ê‚ÎAeffectObj‚ÌƒNƒ[ƒ“‚ğì‚é
             effect = effectObj.GetComponent<ICardEffect>();
 
-            // ã‚«ãƒ¼ãƒ‰ã®ãƒ¬ãƒ™ãƒ«ã‚’ã€åŠ¹æœã«æ¸¡ã™(ILevelAwareã‚’å®Ÿè£…ã—ã¦ã„ã‚Œã°)
+            // ƒJ[ƒh‚ÌƒŒƒxƒ‹‚ğAŒø‰Ê‚É“n‚·(ILevelAware‚ğÀ‘•‚µ‚Ä‚¢‚ê‚Î)
             CardLevel cardLevelComponent = GetComponent<CardLevel>();
             int cardLevel;
             if(cardLevelComponent != null)
@@ -421,14 +424,14 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
         if (effect != null)
         {
-            MonoBehaviour effectRunner = effect as MonoBehaviour;                           // å¤‰æ•° effect ã‚’ MonoBehaviour ã¨ã—ã¦ effectRunner ã«æ ¼ç´ã™ã‚‹
+            MonoBehaviour effectRunner = effect as MonoBehaviour;                           // •Ï” effect ‚ğ MonoBehaviour ‚Æ‚µ‚Ä effectRunner ‚ÉŠi”[‚·‚é
             if (effectRunner != null)
             {
                 effectRunner.StartCoroutine(RunEffectAndCleanup(effect, effectObj, cardObj, casterTransform, field, dropWorldPos));
             }
             else
             {
-                Debug.LogWarning("[CardDrag] effect ãŒ MonoBehaviour ã‚’ç¶™æ‰¿ã—ã¦ã„ã¾ã›ã‚“");
+                Debug.LogWarning("[CardDrag] effect ‚ª MonoBehaviour ‚ğŒp³‚µ‚Ä‚¢‚Ü‚¹‚ñ");
                 if (field != null) field.ReleaseReservation(dropWorldPos);
                 if (effectObj != null)
                 {
@@ -441,7 +444,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
         {
             if (magicEffectPrefab != null)
             {
-                Debug.LogWarning($"[CardDrag]{magicEffectPrefab.name} ã« ICardEffect ã‚’å®Ÿè£…ã—ãŸã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒã‚ã‚Šã¾ã›ã‚“");
+                Debug.LogWarning($"[CardDrag]{magicEffectPrefab.name} ‚É ICardEffect ‚ğÀ‘•‚µ‚½ƒRƒ“ƒ|[ƒlƒ“ƒg‚ª‚ ‚è‚Ü‚¹‚ñ");
             }
             if (field != null) field.ReleaseReservation(dropWorldPos);
             if (effectObj != null)
@@ -456,20 +459,20 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// é­”æ³•ã®ç™ºå‹•ãƒ»ç ´æ£„ã‚’è¡Œã†
-    /// åŠ¹æœã®å®Œäº†ã‚’å¾…ã£ã¦ã‹ã‚‰æ¼”å‡ºã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¨ã‚«ãƒ¼ãƒ‰æœ¬ä½“ã‚’ã¾ã¨ã‚ã¦ç ´æ£„ã™ã‚‹å‡¦ç†ã§ã™
-    /// å¿…ãšã€Œç”Ÿãã¦ã„ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ(effectRunner)ã€å´ã§å®Ÿè¡Œã•ã›ã‚‹ã“ã¨
+    /// –‚–@‚Ì”­“®E”jŠü‚ğs‚¤
+    /// Œø‰Ê‚ÌŠ®—¹‚ğ‘Ò‚Á‚Ä‚©‚ç‰‰oƒIƒuƒWƒFƒNƒg‚ÆƒJ[ƒh–{‘Ì‚ğ‚Ü‚Æ‚ß‚Ä”jŠü‚·‚éˆ—‚Å‚·
+    /// •K‚¸u¶‚«‚Ä‚¢‚éƒIƒuƒWƒFƒNƒg(effectRunner)v‘¤‚ÅÀs‚³‚¹‚é‚±‚Æ
     /// </summary>
     private IEnumerator RunEffectAndCleanup(ICardEffect effect, GameObject effectObj, GameObject cardObj, Transform caster, DropPlace field, Vector3 targetPosition)
     {
-        // é­”æ³•ã®åŠ¹æœã‚’ç™ºå‹•ã™ã‚‹
+        // –‚–@‚ÌŒø‰Ê‚ğ”­“®‚·‚é
         yield return effect.Activate(caster, field, targetPosition);
 
         yield return null;
         if (field != null) field.ReleaseReservation(targetPosition);
 
 
-        // ç™ºå‹•å¾Œã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã¨ã‚«ãƒ¼ãƒ‰ã‚’ç ´æ£„ã™ã‚‹
+        // ”­“®Œã‚ÉƒGƒtƒFƒNƒg‚ÆƒJ[ƒh‚ğ”jŠü‚·‚é
         if (effectObj != null)
         {
             Destroy(effectObj);
@@ -481,8 +484,8 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ã‚²ãƒ¼ãƒ çµ‚äº†æ™‚ã€ãƒ‰ãƒ©ãƒƒã‚°ä¸­ãƒ»æ¼”å‡ºä¸­ã®ã‚«ãƒ¼ãƒ‰ã‚’ç‰‡ä»˜ã‘ã‚‹ã€‚
-    /// ã™ã§ã«ç™ºå‹•ã—ãŸã‚«ãƒ¼ãƒ‰(effectStarted)ã¯ã€é­”æ³•å´ã«ä»»ã›ã‚‹
+    /// ƒQ[ƒ€I—¹Aƒhƒ‰ƒbƒO’†E‰‰o’†‚ÌƒJ[ƒh‚ğ•Ğ•t‚¯‚éB
+    /// ‚·‚Å‚É”­“®‚µ‚½ƒJ[ƒh(effectStarted)‚ÍA–‚–@‘¤‚É”C‚¹‚é
     /// </summary>
     private void HandleGameEnd()
     {
@@ -493,7 +496,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// ãƒã‚¦ã‚¹ã®ã‚¹ã‚¯ãƒªãƒ¼ãƒ³åº§æ¨™ã‚’ã€å®Ÿéš›ã«å‡ºã‚‹å ´æ‰€ã®ã‚¹ã‚¯ãƒªãƒ¼ãƒ³åº§æ¨™ã«ãšã‚‰ã™
+    /// ƒ}ƒEƒX‚ÌƒXƒNƒŠ[ƒ“À•W‚ğAÀÛ‚Éo‚éêŠ‚ÌƒXƒNƒŠ[ƒ“À•W‚É‚¸‚ç‚·
     /// </summary>
     public Vector2 ToTargetScreen(Vector2 pointerScreen)
     {
@@ -501,7 +504,7 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
     }
 
     /// <summary>
-    /// é…ç½®ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ã®å††ã®åŠå¾„
+    /// ”z’uƒvƒŒƒrƒ…[‚Ì‰~‚Ì”¼Œa
     /// </summary>
     public float GetPreviewRadius()
     {
@@ -520,11 +523,11 @@ public class CardDrag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDrag
 
 
     /// <summary>
-    /// ãƒãƒˆãƒ«SEç”¨
-    /// ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã§ãƒãƒˆãƒ«ã‚¿ã‚¤ãƒ—ã‚’æŒãŸã›ã‚‹
-    /// SEã‚’å‡ºã™ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰ã€BGMMangerã®åŒåã®ãƒ¡ã‚½ãƒƒãƒ‰ã‚’ä½¿ç”¨ã™ã‚‹
+    /// ƒoƒgƒ‹SE—p
+    /// ƒvƒƒpƒeƒB‚Åƒoƒgƒ‹ƒ^ƒCƒv‚ğ‚½‚¹‚é
+    /// SE‚ğo‚·‚½‚ß‚Ìƒƒ\ƒbƒhABGMManger‚Ì“¯–¼‚Ìƒƒ\ƒbƒh‚ğg—p‚·‚é
     /// </summary>
-    /// <param name="clip">ä½¿ç”¨ã™ã‚‹SE</param>
+    /// <param name="clip">g—p‚·‚éSE</param>
     protected void PlaySE(AudioClip clip)
     {
         if (clip == null)
