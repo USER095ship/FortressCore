@@ -49,14 +49,15 @@ public class CardPlacementPreview : MonoBehaviour
         owner = card;
 
         DropPlace field = DropPlace.Current;
-        if(field == null || !field.TryScreenToField(card.ToTargetScreen(pointerScreen), out Vector3 target))
+        DropPlace.PlacementResult result = field.EvaluatePlacement(card, card.ToTargetScreen(pointerScreen), out Vector3 target);
+
+        if (result == DropPlace.PlacementResult.NoGround)
         {
             HideLines();
             return;
         }
 
-        bool valid = field.CanPlaceAt(card, target);
-        Color color = valid ? validColor : invalidColor;
+        Color color = result == DropPlace.PlacementResult.Valid ? validColor : invalidColor;
 
         DrawCircle(field, target, card.GetPreviewRadius(), color);
 
