@@ -1801,6 +1801,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -180.115
       objectReference: {fileID: 0}
+    - target: {fileID: 2300000, guid: 749452c483f72ef47acbba156497acfa, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d70e79f455284a49adbc228ec838bc1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2614,10 +2618,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardPlacementPreview
   lineMaterial: {fileID: 0}
-  validColor: {r: 0.3, g: 1, b: 0.5, a: 0.9}
+  validColor: {r: 0.2980392, g: 0.8509544, b: 1, a: 0.9}
   invalidColor: {r: 1, g: 0.3, b: 0.3, a: 0.9}
   lineWidth: 0.15
-  heightOffset: 0.25
+  heightOffset: 0.3
   circleSegments: 48
   showArc: 1
   arcHeight: 2
@@ -2926,6 +2930,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -189.516
       objectReference: {fileID: 0}
+    - target: {fileID: 2300000, guid: 749452c483f72ef47acbba156497acfa, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0d70e79f455284a49adbc228ec838bc1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -3189,6 +3197,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 6.592
       objectReference: {fileID: 0}
+    - target: {fileID: 2300000, guid: 749452c483f72ef47acbba156497acfa, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 03d34af416d026f42baa07aaddbd0618, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -4387,6 +4399,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.732
       objectReference: {fileID: 0}
+    - target: {fileID: 2300000, guid: 749452c483f72ef47acbba156497acfa, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 03d34af416d026f42baa07aaddbd0618, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
