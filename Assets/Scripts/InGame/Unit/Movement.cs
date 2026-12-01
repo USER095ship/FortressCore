@@ -49,57 +49,46 @@ public class Movement : MonoBehaviour
             return;
         }
 
-        // ターゲットの方向を向く
-        RotateToTarget();
-
         //targetがいたら、自身をtargetの座標まで移動させる
         agent.SetDestination(target.position);
 
-        //もし攻撃範囲内なら移動を止める
+        // 攻撃範囲内:停止してターゲットの方を向く
         if (attack.InRange())
         {
             agent.isStopped = true;
+            RotateTowards(target.position - transform.position);
 
         }
-        //もし攻撃範囲外なら移動させる
+
+        // 攻撃範囲外:移動しながら進行方向を向く
         else
         {
             agent.isStopped = false;
-
-            bool result =
-      agent.SetDestination(target.position);
-
+            RotateTowards(agent.desiredVelocity);
         }
     }
 
 
     /// <summary>
-    /// ターゲットの方向を向く
+    /// 指定した方向へ徐々に向く
     /// </summary>
-    private void RotateToTarget()
+    private void RotateTowards(Vector3 direction)
     {
-        // ターゲットまでの方向を計算
-        Vector3 direction = target.position - transform.position;
-
         // Y方向の高さは無視する
-        // これによってUnitが上下に傾かない
         direction.y = 0f;
 
-        // ターゲットが真横・真下などで方向が0なら終了
+        // 方向がほぼ0なら向きを変えない
         if (direction.sqrMagnitude <= 0.001f)
         {
             return;
         }
 
-        // ターゲットの方向を向くための回転情報をtargetRotationに保存する
-        Quaternion targetRotation =
-            Quaternion.LookRotation(direction);
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
 
-        // Quaternion.Slerpで徐々にターゲットの方向を向く
         transform.rotation = Quaternion.Slerp(
-            transform.rotation, //現在の回転
-            targetRotation, //ターゲット方向を向くための回転
-            rotationSpeed * Time.deltaTime // ターゲットの方向を向く速さ
+            transform.rotation,
+            targetRotation,
+            rotationSpeed * Time.deltaTime
         );
     }
 
