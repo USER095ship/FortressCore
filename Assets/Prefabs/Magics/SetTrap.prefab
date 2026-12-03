@@ -45,4 +45,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapEffect
   trapPrefab: {fileID: 8203533971388030864, guid: ef963fdb83d6edf499ec1d2460085f75, type: 3}
-  spawnOffset: {x: 0, y: 0.1, z: 0}
+  spawnOffset: {x: 0, y: 0.3, z: 0}
+  stunMultiplierByLevel:
+  - 1
+  - 1.5
+  - 2
+  rangeMultiplierByLevel:
+  - 1
+  - 1.3
+  - 1.6

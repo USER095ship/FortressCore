@@ -16,6 +16,7 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats, I
     [Header("回復エフェクト設定")]
     public GameObject healEffectPrefab;
     public float effectDuration = 1.5f;
+    [SerializeField] private Vector3 healEffectOffsetY = new Vector3(0f, 1f, 0f);
 
     [Header("回復範囲設定")]
     public float hitRadius = 0.5f;
@@ -67,7 +68,7 @@ public class HealEffect : MonoBehaviour, ICardEffect, ILevelAware, ICardStats, I
         int power = Mathf.RoundToInt(healPower * LevelUtil.Pick(healMultiplierByLevel, level));
         float radius = hitRadius * radiusMultiplier;
 
-        GameObject impact = Instantiate(healEffectPrefab, targetPosition, Quaternion.identity);        // healEffectPrefabのクローンを作る
+        GameObject impact = Instantiate(healEffectPrefab, targetPosition + healEffectOffsetY, Quaternion.identity);        // healEffectPrefabのクローンを作る
 
         // 11/18追加
         // SE追加

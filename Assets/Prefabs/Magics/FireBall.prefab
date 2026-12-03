@@ -9623,5 +9623,4 @@ MonoBehaviour:
   speed: 10
   hitRadius: 5
   impactEffectPrefab: {fileID: 1956197547661106, guid: 95e851bdbf627b347a2c9abdfd3d61dd, type: 3}
-  hitSE: {fileID: 8300000, guid: 7a94ea17cc7536740a8cf0232042c130, type: 3}
-  seVolume: 1
+  impactEffectOffsetY: {x: 0, y: 0.3, z: 0}

@@ -10,6 +10,7 @@ public class FireballProjectile : MonoBehaviour
 
     [Header("着弾時に出すエフェクト")]
     public GameObject impactEffectPrefab;   // 着弾時に生成するパーティクル
+    [SerializeField] private Vector3 impactEffectOffsetY = new Vector3(0f, 0.3f, 0f);
 
     private int damage;                     // ダメージを格納する変数
     private Vector3 targetPosition;         // 着弾地点
@@ -85,7 +86,7 @@ public class FireballProjectile : MonoBehaviour
 
         if (impactEffectPrefab != null)
         {
-            GameObject impact = Instantiate(impactEffectPrefab, transform.position, Quaternion.identity);     // 着弾時のエフェクトを出す
+            GameObject impact = Instantiate(impactEffectPrefab, transform.position + impactEffectOffsetY, Quaternion.identity);     // 着弾時のエフェクトを出す
             LevelUtil.StyleEffect(impact, effectScale);
             Destroy(impact, 2f);        // 2秒立ったら消す
         }
