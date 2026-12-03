@@ -168,7 +168,7 @@ GameObject:
   - component: {fileID: 7322560821468250361}
   - component: {fileID: -5417876609090676343}
   - component: {fileID: 3488141312633937881}
-  - component: {fileID: -8817638296869206815}
+  - component: {fileID: 6188557464286992473}
   m_Layer: 10
   m_Name: EnemyTower
   m_TagString: Enemy
@@ -324,7 +324,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 376298435241381620, guid: 5ddb7c8482cd5da408885394d3310f93, type: 3}
   rotationSpeed: 10
   ignoreCoreTower: 1
---- !u!114 &-8817638296869206815
+--- !u!114 &6188557464286992473
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -333,9 +333,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7842888822707930003}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b15641599548bd049b24901ebb1a068d, type: 3}
+  m_Script: {fileID: 11500000, guid: 13db182f0076b744fbe8b3afb9c7f5e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TowerHealth
+  m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHP: 300
   hpBar: {fileID: 7952485795678870916}
   deathEffectPrefab: {fileID: 141433446842962269, guid: 3c8959c814479054c878acb0efee1b5b, type: 3}
@@ -343,7 +343,6 @@ MonoBehaviour:
   currentHP: 0
   deathSE: {fileID: 0}
   seVolume: 1
-  takeDamageInterval: 10
 --- !u!1001 &3077910028469172730
 PrefabInstance:
   m_ObjectHideFlags: 0
