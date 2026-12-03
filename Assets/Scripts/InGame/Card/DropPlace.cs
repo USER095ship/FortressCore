@@ -1,39 +1,38 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
-using UnityEngine.SocialPlatforms.GameCenter;
 
 /// <summary>
-/// ƒJ[ƒh‚ğo‚¹‚éêŠ‚ÉƒAƒ^ƒbƒ`‚·‚éƒXƒNƒŠƒvƒg‚Å‚·
+/// ã‚«ãƒ¼ãƒ‰ã‚’å‡ºã›ã‚‹å ´æ‰€ã«ã‚¢ã‚¿ãƒƒãƒã™ã‚‹ã‚¹ã‚¯ãƒªãƒ—ãƒˆã§ã™
 /// </summary>
 public class DropPlace : MonoBehaviour, IDropHandler
 {
 
     public enum PlacementResult
     {
-        NoGround,       // ’n–Ê‚ÉŒõü‚ª“–‚½‚ç‚È‚¢
-        Invalid,        // ’n–Ê‚Í‚ ‚é‚ª’u‚¯‚È‚¢
-        Valid           // ’u‚¯‚é
+        NoGround,       // åœ°é¢ã«å…‰ç·šãŒå½“ãŸã‚‰ãªã„
+        Invalid,        // åœ°é¢ã¯ã‚ã‚‹ãŒç½®ã‘ãªã„
+        Valid           // ç½®ã‘ã‚‹
     }
 
     public static DropPlace Instance { get; private set; }
 
-    [Header("’n–Ê‚Ì”»’è(Raycast)")]
-    [Tooltip("’n–Ê‚ÌƒŒƒCƒ„[")]
+    [Header("åœ°é¢ã®åˆ¤å®š(Raycast)")]
+    [Tooltip("åœ°é¢ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼")]
     [SerializeField] private LayerMask groundLayers;
     [SerializeField] private float maxRayDistance = 300f;
 
-    [Header("’u‚¯‚é”ÍˆÍ‚Ì”»’è(PlacementArea)")]
-    [Tooltip("PlacementArea ‚ğ•t‚¯‚½ƒRƒ‰ƒCƒ_[‚ÌƒŒƒCƒ„[")]
+    [Header("ç½®ã‘ã‚‹ç¯„å›²ã®åˆ¤å®š(PlacementArea)")]
+    [Tooltip("PlacementArea ã‚’ä»˜ã‘ãŸã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼")]
     [SerializeField] private LayerMask placementAreaLayers;
-    [Tooltip("’n–Ê‚Ì“_‚©‚çAã‰º‚É‚Ç‚ê‚¾‚¯—£‚ê‚½”ÍˆÍƒRƒ‰ƒCƒ_[‚Ü‚ÅE‚¤‚©")]
+    [Tooltip("åœ°é¢ã®ç‚¹ã‹ã‚‰ã€ä¸Šä¸‹ã«ã©ã‚Œã ã‘é›¢ã‚ŒãŸç¯„å›²ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã¾ã§æ‹¾ã†ã‹")]
     [SerializeField] private float areaVerticalTolerance = 3f;
-    [Tooltip("‘«Œ³‚Ì‰‰K‚ğA‰½“_‚Å’²‚×‚é‚©")]
+    [Tooltip("è¶³å…ƒã®æ¼”ç¿’ã‚’ã€ä½•ç‚¹ã§èª¿ã¹ã‚‹ã‹")]
     [SerializeField] private int footprintSamples = 8;
 
-    [Header("Œš‘¢•¨‚Ìİ’u§ŒÀ")]
-    [SerializeField] private float buildingSpacing = 1.5f;              // ”¼Œa“à‚É‘¼‚ÌŒš‘¢•¨‚ª‚ ‚é‚©
-    [SerializeField] private LayerMask buildingLayer;                   // Œš‘¢•¨‚ÌƒŒƒCƒ„[
+    [Header("å»ºé€ ç‰©ã®è¨­ç½®åˆ¶é™")]
+    [SerializeField] private float buildingSpacing = 1.5f;              // åŠå¾„å†…ã«ä»–ã®å»ºé€ ç‰©ãŒã‚ã‚‹ã‹
+    [SerializeField] private LayerMask buildingLayer;                   // å»ºé€ ç‰©ã®ãƒ¬ã‚¤ãƒ¤ãƒ¼
 
     private readonly List<Vector3> reservedPositions = new List<Vector3>();
     private readonly Collider[] areaBuffer = new Collider[16];
@@ -45,17 +44,17 @@ public class DropPlace : MonoBehaviour, IDropHandler
     {
         if (Instance != null && Instance != this)
         {
-            Debug.LogWarning("[DropPlace] ƒV[ƒ“‚É•¡”‚ ‚è‚Ü‚·");
+            Debug.LogWarning("[DropPlace] ã‚·ãƒ¼ãƒ³ã«è¤‡æ•°ã‚ã‚Šã¾ã™");
         }
         Instance = this;
 
         if (groundLayers.value == 0)
         {
-            Debug.LogWarning("[DropPlace] GroundLayers ‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning("[DropPlace] GroundLayers ãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
         }
         if (placementAreaLayers.value == 0)
         {
-            Debug.LogWarning("[DropPlace] PlacementAreaLayers ‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.LogWarning("[DropPlace] PlacementAreaLayers ãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
         }
     }
 
@@ -67,13 +66,13 @@ public class DropPlace : MonoBehaviour, IDropHandler
         }
     }
 
-    public void OnDrop(PointerEventData eventData)                      // ƒhƒƒbƒv‚³‚ê‚½‚Æ‚«‚És‚¤ˆ—
+    public void OnDrop(PointerEventData eventData)                      // ãƒ‰ãƒ­ãƒƒãƒ—ã•ã‚ŒãŸã¨ãã«è¡Œã†å‡¦ç†
     {
         if (eventData.pointerDrag == null)
         {
             return;
         }
-        CardDrag card = eventData.pointerDrag.GetComponent<CardDrag>(); // ƒhƒ‰ƒbƒO‚µ‚Ä‚«‚½î•ñ‚©‚çCardDrag‚ğæ“¾
+        CardDrag card = eventData.pointerDrag.GetComponent<CardDrag>(); // ãƒ‰ãƒ©ãƒƒã‚°ã—ã¦ããŸæƒ…å ±ã‹ã‚‰CardDragã‚’å–å¾—
         if (card == null)
         {
             return;
@@ -83,7 +82,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// ƒJ[ƒh‚ğ‚¸‚ç‚µ‚½’n“_‚É’u‚¯‚é‚©‚µ‚ÄA’u‚¯‚é‚È‚ç’u‚­
+    /// ã‚«ãƒ¼ãƒ‰ã‚’ãšã‚‰ã—ãŸåœ°ç‚¹ã«ç½®ã‘ã‚‹ã‹è©¦ã—ã¦ã€ç½®ã‘ã‚‹ãªã‚‰ç½®ã
     /// </summary>
     public bool TryDropCard(CardDrag card, Vector2 pointerScreen)
     {
@@ -118,7 +117,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// ‚»‚ÌêŠ‚ÉƒJ[ƒh‚ğo‚¹‚é‚©
+    /// ãã®å ´æ‰€ã«ã‚«ãƒ¼ãƒ‰ã‚’å‡ºã›ã‚‹ã‹
     /// </summary>
     public bool CanPlaceAt(CardDrag card, Vector3 worldPos)
     {
@@ -141,7 +140,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// ƒtƒB[ƒ‹ƒh‚ÌƒRƒ‰ƒCƒ_[‚Ì”ÍˆÍ“à‚©
+    /// ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã®ç¯„å›²å†…ã‹
     /// </summary>
     private bool IsInsideField(Vector3 pos)
     {
@@ -156,7 +155,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// ‚»‚Ì‰æ–ÊˆÊ’u‚ÉAƒJ[ƒh‚ğ’u‚¯‚é‚©’²‚×‚Ü‚·
+    /// ãã®ç”»é¢ä½ç½®ã«ã€ã‚«ãƒ¼ãƒ‰ã‚’ç½®ã‘ã‚‹ã‹èª¿ã¹ã¾ã™
     /// </summary>
     public PlacementResult EvaluatePlacement(CardDrag card, Vector2 targetScreen, out Vector3 position)
     {
@@ -164,19 +163,19 @@ public class DropPlace : MonoBehaviour, IDropHandler
 
         if (!TryScreenToField(targetScreen, out Vector3 ground))
         {
-            Debug.Log("[Place] ’n–Ê‚É“–‚½‚è‚Ü‚¹‚ñ‚Å‚µ‚½");
+            Debug.Log("[Place] åœ°é¢ã«å½“ãŸã‚Šã¾ã›ã‚“ã§ã—ãŸ");
             return PlacementResult.NoGround;
         }
         position = ground;
 
         if (GameManager.Instance != null && !GameManager.Instance.IsNight)
         {
-            Debug.Log("[Place] –é‚Å‚Í‚ ‚è‚Ü‚¹‚ñ");
+            Debug.Log("[Place] å¤œã§ã¯ã‚ã‚Šã¾ã›ã‚“");
             return PlacementResult.Invalid;
         }
 
         bool groundCheck = IsFootprintPlaceable(ground, card.cardType, card.footprintRadius);
-        Debug.Log($"[Place] ”»’èFƒ][ƒ““à={groundCheck} / ˆÊ’u = {ground}");
+        Debug.Log($"[Place] åˆ¤å®šï¼šã‚¾ãƒ¼ãƒ³å†…={groundCheck} / ä½ç½® = {ground}");
 
         if (!groundCheck)
         {
@@ -192,7 +191,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// ƒXƒNƒŠ[ƒ“À•W‚ğAƒ[ƒ‹ƒhÀ•W‚É•ÏŠ·‚µ‚Ü‚·
+    /// ã‚¹ã‚¯ãƒªãƒ¼ãƒ³åº§æ¨™ã‚’ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã«å¤‰æ›ã—ã¾ã™
     /// </summary>
     public bool TryScreenToField(Vector2 screenPos, out Vector3 worldPos)
     {
@@ -204,7 +203,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
             return false;
         }
 
-        // raycast‚ÅscreenˆÊ’u‚ğFieldˆÊ’u‚É•ÏŠ·‚µ‚Ü‚·
+        // raycastã§screenä½ç½®ã‚’Fieldä½ç½®ã«å¤‰æ›ã—ã¾ã™
         Ray ray = cam.ScreenPointToRay(screenPos);
         if (Physics.Raycast(ray, out RaycastHit hit, maxRayDistance, groundLayers, QueryTriggerInteraction.Ignore))
         {
@@ -265,7 +264,7 @@ public class DropPlace : MonoBehaviour, IDropHandler
             placementAreaLayers,
             QueryTriggerInteraction.Collide);
 
-        Debug.Log($"[Zone] E‚Á‚½ƒRƒ‰ƒCƒ_[” = {count} / ˆÊ’u = {point}");
+        Debug.Log($"[Zone] æ‹¾ã£ãŸã‚³ãƒ©ã‚¤ãƒ€ãƒ¼æ•° = {count} / ä½ç½® = {point}");
 
         bool insideAllowed = false;
 
@@ -289,16 +288,16 @@ public class DropPlace : MonoBehaviour, IDropHandler
     }
 
     /// <summary>
-    /// w’èˆÊ’u‚ÌüˆÍ‚ÉŒš‘¢•¨‚ª‚È‚¯‚ê‚Î true ‚ğ•Ô‚µ‚Ü‚·B
+    /// æŒ‡å®šä½ç½®ã®å‘¨å›²ã«å»ºé€ ç‰©ãŒãªã‘ã‚Œã° true ã‚’è¿”ã—ã¾ã™ã€‚
     /// </summary>
     private bool CanPlaceBuilding(Vector3 position)
     {
-        // w’èˆÊ’u‚ğ’†S‚Ì’e‚Ì’†‚Éw’èƒŒƒCƒ„[‚ÌƒRƒ‰ƒCƒ_[‚ª1‚Â‚Å‚à‚ ‚ê‚Îtrue
+        // æŒ‡å®šä½ç½®ã‚’ä¸­å¿ƒã®å¼¾ã®ä¸­ã«æŒ‡å®šãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ãŒ1ã¤ã§ã‚‚ã‚ã‚Œã°true
         if (Physics.CheckSphere(position, buildingSpacing, buildingLayer))
         {
             return false;
         }
-        // ‹ß‚­‚É—\–ñ‚³‚ê‚Ä‚¢‚é‚©‚ÌŠm”F
+        // è¿‘ãã«äºˆç´„ã•ã‚Œã¦ã„ã‚‹ã‹ã®ç¢ºèª
         float sqrSpacing = buildingSpacing * buildingSpacing;
         foreach (Vector3 reserved in reservedPositions)
         {
@@ -307,16 +306,16 @@ public class DropPlace : MonoBehaviour, IDropHandler
                 return false;
             }
         }
-        // ‘S•”‚ğ”²‚¯‚ê‚ê‚Î’u‚¯‚é
+        // å…¨éƒ¨ã‚’æŠœã‘ã‚Œã‚Œã°ç½®ã‘ã‚‹
         return true;
     }
 
     /// <summary>
-    /// —\–ñ‚ğ‰ğœ‚µ‚Ü‚·B
+    /// äºˆç´„ã‚’è§£é™¤ã—ã¾ã™ã€‚
     /// </summary>
     public void ReleaseReservation(Vector3 position)
     {
-        // ğŒ‚ª¬—§‚·‚é‚à‚Ì‚ğ‘S•”íœB position ‚Æ‚Ì‹——£‚Ì2æ‚ª0.01–¢–‚Ì—\–ñ‚ğíœ@”÷–­‚ÉÀ•W‚¸‚ê‚µ‚Ä‚¢‚½‚Ì‘Îô
+        // æ¡ä»¶ãŒæˆç«‹ã™ã‚‹ã‚‚ã®ã‚’å…¨éƒ¨å‰Šé™¤ã€‚ position ã¨ã®è·é›¢ã®2ä¹—ãŒ0.01æœªæº€ã®äºˆç´„ã‚’å‰Šé™¤ã€€å¾®å¦™ã«åº§æ¨™ãšã‚Œã—ã¦ã„ãŸæ™‚ã®å¯¾ç­–
         reservedPositions.RemoveAll(p => (p - position).sqrMagnitude < 0.01f);
     }
 }

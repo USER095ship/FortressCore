@@ -925,7 +925,7 @@ MonoBehaviour:
   maxPitchUp: 20
   pitchSensitivity: 0.08
   zoomStep: 3
-  zoomInMax: 50
+  zoomInMax: 70
   zoomOutMax: 16
   blockZoomOverCards: 1
   smoothing: 12
@@ -2142,13 +2142,13 @@ MonoBehaviour:
     prefab: {fileID: 4247063497135989214, guid: a0d5c124c6d41414f9c74c43d69e8237, type: 3}
     spawnEffectPrefab: {fileID: 1398362559438276725, guid: d2b05c19ad828da4d9d786f843c5ca4c, type: 3}
     spawnInterval: 43
-    intervalIncrease: 10
+    intervalIncrease: 0
     spawnOnStart: 0
   - enemyName: EnemyMage
     prefab: {fileID: 8768288040511156865, guid: fa7982252aabeba40bcda033e46fc70e, type: 3}
     spawnEffectPrefab: {fileID: 1398362559438276725, guid: d2b05c19ad828da4d9d786f843c5ca4c, type: 3}
     spawnInterval: 17
-    intervalIncrease: 5
+    intervalIncrease: 0
     spawnOnStart: 0
 --- !u!4 &791153847
 Transform:
@@ -4789,13 +4789,13 @@ MonoBehaviour:
     prefab: {fileID: 4247063497135989214, guid: a0d5c124c6d41414f9c74c43d69e8237, type: 3}
     spawnEffectPrefab: {fileID: 1398362559438276725, guid: d2b05c19ad828da4d9d786f843c5ca4c, type: 3}
     spawnInterval: 43
-    intervalIncrease: 10
+    intervalIncrease: 0
     spawnOnStart: 0
   - enemyName: EnemyMage
     prefab: {fileID: 8768288040511156865, guid: fa7982252aabeba40bcda033e46fc70e, type: 3}
     spawnEffectPrefab: {fileID: 1398362559438276725, guid: d2b05c19ad828da4d9d786f843c5ca4c, type: 3}
     spawnInterval: 17
-    intervalIncrease: 5
+    intervalIncrease: 0
     spawnOnStart: 0
 --- !u!4 &1708003287
 Transform:
