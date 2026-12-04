@@ -2628,7 +2628,7 @@ MonoBehaviour:
   validColor: {r: 0.2980392, g: 0.8509544, b: 1, a: 0.9}
   invalidColor: {r: 1, g: 0.3, b: 0.3, a: 0.9}
   lineWidth: 0.15
-  heightOffset: 0.3
+  heightOffset: 1
   circleSegments: 48
   showArc: 1
   arcHeight: 2
