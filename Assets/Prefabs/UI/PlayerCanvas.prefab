@@ -1477,7 +1477,12 @@ MonoBehaviour:
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
   dragScale: 0.6
+  footprintRadius: 0
+  placementOffsetRatio: 0.2
+  previewRadius: 1
   magicEffectPrefab: {fileID: 7654433955288487696, guid: 00faff40a3f366f41a644d3a6a9b9624, type: 3}
+  AppearSE: {fileID: 0}
+  seVolume: 1
 --- !u!1 &2744503109365694692
 GameObject:
   m_ObjectHideFlags: 0
@@ -2915,7 +2920,12 @@ MonoBehaviour:
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
   dragScale: 0.6
+  footprintRadius: 0
+  placementOffsetRatio: 0.2
+  previewRadius: 1
   magicEffectPrefab: {fileID: 1921132177903551095, guid: 5d6a48142ffa0f243b141691a9e7a375, type: 3}
+  AppearSE: {fileID: 0}
+  seVolume: 1
 --- !u!1 &5623751608759918798
 GameObject:
   m_ObjectHideFlags: 0
@@ -4620,7 +4630,12 @@ MonoBehaviour:
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
   dragScale: 0.6
+  footprintRadius: 0
+  placementOffsetRatio: 0.2
+  previewRadius: 1
   magicEffectPrefab: {fileID: 7733088767915612264, guid: 4f450126458e01841b035036879ad0ab, type: 3}
+  AppearSE: {fileID: 0}
+  seVolume: 1
 --- !u!1 &8252925545798056693
 GameObject:
   m_ObjectHideFlags: 0
@@ -5197,7 +5212,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5589,7 +5604,12 @@ MonoBehaviour:
   zoomMoveTime: 0.3
   zoomHoldTime: 0.5
   dragScale: 0.6
+  footprintRadius: 0
+  placementOffsetRatio: 0.2
+  previewRadius: 1
   magicEffectPrefab: {fileID: 6087081256983819970, guid: 2a1d053ae5e2cc64cb6d1ef2888d2c86, type: 3}
+  AppearSE: {fileID: 0}
+  seVolume: 1
 --- !u!1 &9134116787727149310
 GameObject:
   m_ObjectHideFlags: 0

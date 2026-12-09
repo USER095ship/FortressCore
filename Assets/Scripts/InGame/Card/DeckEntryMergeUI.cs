@@ -1,15 +1,15 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// ƒfƒbƒL•\¦‚Ì1s‚É•t‚¯‚éBƒŒƒxƒ‹‚Ì•\¦‚ÆA‡¬ƒ{ƒ^ƒ“‚ğ’S“–‚·‚éB
+/// ãƒ‡ãƒƒã‚­è¡¨ç¤ºã®1è¡Œã«ä»˜ã‘ã‚‹ã€‚ãƒ¬ãƒ™ãƒ«ã®è¡¨ç¤ºã¨ã€åˆæˆãƒœã‚¿ãƒ³ã‚’æ‹…å½“ã™ã‚‹ã€‚
 /// </summary>
 public class DeckEntryMergeUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private Button mergeButton;
-    [Tooltip("ƒ{ƒ^ƒ“‚Ì•¶š(”CˆÓ)BuMerge(2/3)v‚Ì‚æ‚¤‚ÉA¡‚Ì–‡”/•K—v–‡”‚ğo‚·")]
+    [Tooltip("ãƒœã‚¿ãƒ³ã®æ–‡å­—(ä»»æ„)ã€‚ã€ŒMerge(2/3)ã€ã®ã‚ˆã†ã«ã€ä»Šã®æšæ•°/å¿…è¦æšæ•°ã‚’å‡ºã™")]
     [SerializeField] private TMP_Text mergeButtonText;
 
     private CardCount card;
@@ -39,7 +39,7 @@ public class DeckEntryMergeUI : MonoBehaviour
 
         if(mergeButtonText != null)
         {
-            mergeButtonText.text = $"Merge ({cc.count}/{needed})";
+            mergeButtonText.text = $"åˆæˆ ({cc.count}/{needed})";
         }
     }
 
